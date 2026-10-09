@@ -13,8 +13,15 @@ export function ReefField({
   className,
   focusY = 0.5,
   fill = 0.86,
+  fitAbove,
 }: {
   className?: string;
+  /**
+   * Selector for an element in the same section (e.g. the hero copy). When set,
+   * the glyph is sized and centred in the free band between the nav and that
+   * element, so it never sits behind the text on short screens.
+   */
+  fitAbove?: string;
   /** Vertical centre of the glyph, as a fraction of the canvas height. */
   focusY?: number;
   /** Glyph height as a fraction of the canvas height. */
@@ -74,10 +81,23 @@ export function ReefField({
       canvas!.height = Math.round(H * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const gh = Math.min(H * fill, W * 0.7 * (GLYPH_BOX.h / GLYPH_BOX.w));
+      // The vertical band the glyph may occupy, in canvas pixels.
+      let bandTop = 0;
+      let bandH = H;
+      let share = fill;
+      let centre = focusY;
+      const below = fitAbove ? canvas!.closest("section")?.querySelector<HTMLElement>(fitAbove) : null;
+      if (below) {
+        const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 52;
+        bandTop = nav + 12;
+        bandH = Math.max(120, below.offsetTop - bandTop - 16);
+        share = 0.9;
+        centre = 0.5;
+      }
+      const gh = Math.min(bandH * share, W * 0.7 * (GLYPH_BOX.h / GLYPH_BOX.w));
       const gw = gh * (GLYPH_BOX.w / GLYPH_BOX.h);
       const ox = (W - gw) / 2;
-      const oy = Math.max(8, H * focusY - gh / 2);
+      const oy = Math.max(8, bandTop + bandH * centre - gh / 2);
 
       const glyphCount = Math.round(Math.min(4200, Math.max(1500, (gw * gh) / 18)));
       const freeCount = Math.round(glyphCount * 0.12);
@@ -239,7 +259,7 @@ export function ReefField({
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [focusY, fill]);
+  }, [focusY, fill, fitAbove]);
 
   return <canvas ref={ref} className={className} aria-hidden="true" />;
 }

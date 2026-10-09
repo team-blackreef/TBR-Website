@@ -31,7 +31,7 @@
 }
 
 .cols h2 {
-  margin-bottom: 14px;
+  margin-bottom: 6px;
   font-size: 14px;
   font-weight: 600;
   color: var(--white);
@@ -39,10 +39,12 @@
 
 .cols ul {
   display: grid;
-  gap: 10px;
+  gap: 0;
 }
 
 .cols a {
+  display: inline-block;
+  padding-block: 7px;
   color: var(--silver);
   transition: color 0.2s ease;
   overflow-wrap: anywhere;
@@ -61,6 +63,11 @@
   border-top: 1px solid var(--hairline-dark);
   color: var(--silver);
   font-size: 12px;
+}
+
+.legal a {
+  display: inline-block;
+  padding-block: 6px;
 }
 
 .legal a:hover {

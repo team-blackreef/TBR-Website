@@ -66,9 +66,9 @@ untrusted input from the public form.
       per-request nonce, which would make every page dynamic. Risk is low: no
       user content is rendered as HTML and no third-party scripts load. Revisit
       if the site ever renders user-generated content.
-- [ ] **Force HTTPS** (verify on deploy): HSTS and `upgrade-insecure-requests`
-      are set, but the HTTP→HTTPS redirect comes from the host (Vercel does it
-      by default). Check `curl -I http://<domain>` returns a redirect.
+- [x] **Force HTTPS**: `http://team-black-reef.vercel.app` returns `308` to
+      HTTPS, and HSTS is sent. Recheck when a custom domain is added. Last
+      verified 2026-10-09.
 - [x] **Scan dependencies**: `npm audit --omit=dev` reports 0 vulnerabilities.
       The full audit lists 5 high-severity issues in dev-only tooling
       (`braces`, via ESLint); none ship to the browser or server. Last verified
@@ -130,9 +130,10 @@ contact form.
       `/services`, `/about`, `/contact`, `/privacy`. Last verified 2026-10-09.
 - [x] **Canonical tags**: each page sets `alternates.canonical`, resolved
       against `metadataBase`.
-- [ ] **Set `NEXT_PUBLIC_SITE_URL`** (verify on deploy): canonical URLs, the
-      sitemap, robots and JSON-LD all fall back to `http://localhost:3000`
-      until this is set to the real domain in the host's environment.
+- [x] **`NEXT_PUBLIC_SITE_URL` set**: `https://team-black-reef.vercel.app`
+      in Vercel (production). Canonical links, sitemap and robots on the live
+      site use it. Update it when a custom domain is added. Last verified
+      2026-10-09.
 - [x] **`llms.txt`**: `public/llms.txt`. Last verified 2026-10-09.
 - [x] **`robots.txt`**: allows everything except `/api/`, points to the
       sitemap. Last verified 2026-10-09.
@@ -173,8 +174,12 @@ contact form.
 - [x] **Content without JavaScript**: every animated element is fully visible
       in the server markup; hidden start states are only applied by
       JavaScript. Last verified 2026-10-09.
-- [x] **Responsive to 360px**: no horizontal scroll on any page at 360px. Last
-      verified 2026-10-09.
+- [x] **Phones**: no horizontal scroll and no text under 12px on any page at
+      320px (iPhone SE), 393px (iPhone 15) and 430px (Pro Max). The hero reef
+      sizes itself to the space above the headline so it never sits behind
+      text on short screens. Footer links have taller tap areas, and the
+      services sub-nav fades at the edge to show it scrolls. Last verified on
+      the deployed site 2026-10-09 (headless Chromium with touch emulation).
 - [ ] **Screen reader pass** with VoiceOver and NVDA.
 
 ## 5. Performance
@@ -207,5 +212,5 @@ contact form.
       will actually work.
 - [ ] Get consent from everyone shown in photos, including the judge in the
       Hack the Campus photo.
-- [ ] Point the domain at the host and set `NEXT_PUBLIC_SITE_URL`.
+- [ ] Add a custom domain in Vercel and update `NEXT_PUBLIC_SITE_URL` to it.
 - [ ] Submit the sitemap in Google Search Console.

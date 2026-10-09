@@ -38,7 +38,7 @@ export default function Home() {
 function Hero() {
   return (
     <section className={`${s.hero} on-dark`} data-tone="dark" data-hero aria-labelledby="hero-title">
-      <ReefField className={s.field} focusY={0.31} fill={0.4} />
+      <ReefField className={s.field} fitAbove="[data-hero-copy]" />
       <div className={`container ${s.heroCopy}`} data-hero-copy>
         <h1 id="hero-title" className={`display ${s.heroTitle}`}>
           <span className={s.line}>
