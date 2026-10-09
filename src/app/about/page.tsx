@@ -1,0 +1,130 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { PageMotion } from "@/components/Motion";
+import { Rise } from "@/components/Type";
+import { ReefFilm } from "@/components/ReefFilm";
+import { CtaBand } from "@/components/CtaBand";
+import { team } from "@/lib/site";
+import s from "./about.module.css";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Black Reef is a team of five builders in Mauritius who started as Hack the Campus champions at Middlesex University Mauritius and now build software for clients.",
+  alternates: { canonical: "/about" },
+};
+
+const values = [
+  {
+    title: "Small things, done carefully.",
+    text: "Good software is thousands of small decisions made well. We sweat the loading states, the error messages and the edge cases, because that is what people notice.",
+  },
+  {
+    title: "Built to last.",
+    text: "We choose proven, well-supported technology and write code another team could pick up tomorrow. You should never be stuck with us.",
+  },
+  {
+    title: "Plain talk.",
+    text: "Clear quotes, honest timelines, and a straight answer when something is not worth building. No jargon, no surprises on the invoice.",
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageMotion />
+      <section className={`${s.hero} on-dark`} data-tone="dark" aria-labelledby="about-title">
+        <div className="container">
+          <h1 id="about-title" className={`display ${s.title}`}>
+            A small team that builds carefully.
+          </h1>
+          <p className={`lede ${s.lede}`}>
+            We are five builders based in Mauritius. We started as a hackathon team and realised we
+            liked building for other people even more than building for judges.
+          </p>
+        </div>
+      </section>
+
+      <section className={`section on-dark ${s.story}`} data-tone="dark" aria-labelledby="story-title">
+        <div className={`container ${s.storyGrid}`}>
+          <div className={s.storyText}>
+            <Rise className="headline" id="story-title">
+              From a hackathon to a company.
+            </Rise>
+            <div data-reveal="stagger" className={s.paras}>
+              <p>
+                Black Reef started as a student team at Middlesex University Mauritius. At Hack the
+                Campus we designed and built a working product against the clock and took first place.
+              </p>
+              <p>
+                What stayed with us was not the trophy. It was how much a small, focused team can
+                build when everyone owns their part. So we kept going, and set up Black Reef to do the
+                same work for businesses in Mauritius and beyond.
+              </p>
+              <p>
+                The name comes from the reef that surrounds the island: built slowly, from thousands
+                of small pieces, until it is strong enough to hold back the ocean.
+              </p>
+            </div>
+          </div>
+          <div className={s.filmWrap} data-reveal>
+            <ReefFilm className={s.film} />
+          </div>
+        </div>
+      </section>
+
+      <section className="section" data-tone="light" aria-labelledby="team-title">
+        <div className="container">
+          <header className={s.head}>
+            <Rise className="display" id="team-title">
+              The team.
+            </Rise>
+            <p className="lede" data-reveal>
+              Every project is designed and built by the founders. When you work with Black Reef,
+              these are the people you work with.
+            </p>
+          </header>
+          <ul className={s.team} data-reveal="stagger">
+            {team.map((m) => (
+              <li key={m.name} className={s.member}>
+                <div className={s.portrait}>
+                  <Image src={m.photo} alt={`Portrait of ${m.name}`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
+                  <Image
+                    className={s.color}
+                    src={m.photo.replace(".webp", "-color.webp")}
+                    alt=""
+                    width={800}
+                    height={1000}
+                    sizes="(max-width: 640px) 50vw, 20vw"
+                  />
+                </div>
+                <h3 className={s.name}>{m.name}</h3>
+                <p className="muted">{m.role}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section on-mist" data-tone="light" aria-labelledby="values-title">
+        <div className="container">
+          <header className={s.head}>
+            <Rise className="display" id="values-title">
+              How we work.
+            </Rise>
+          </header>
+          <ul className={s.values} data-reveal="stagger">
+            {values.map((v) => (
+              <li key={v.title}>
+                <h3 className="title">{v.title}</h3>
+                <p className="muted">{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand title="Build something with us." />
+    </>
+  );
+}

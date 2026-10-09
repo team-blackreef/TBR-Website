@@ -1,0 +1,194 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { BUDGET_OPTIONS, LIMITS, SERVICE_OPTIONS, validateEnquiry, type FieldErrors } from "@/lib/contact";
+import { site } from "@/lib/site";
+import styles from "./ContactForm.module.css";
+
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; name: string; email: string } | { kind: "error"; message: string };
+
+export function ContactForm() {
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [errors, setErrors] = useState<FieldErrors>({});
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const payload = {
+      name: fd.get("name"),
+      email: fd.get("email"),
+      company: fd.get("company"),
+      service: fd.get("service"),
+      budget: fd.get("budget"),
+      message: fd.get("message"),
+      consent: fd.get("consent") === "on",
+      website: fd.get("website"),
+    };
+
+    const check = validateEnquiry(payload);
+    if (!check.ok) {
+      setErrors(check.errors);
+      const first = Object.keys(check.errors)[0];
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setErrors({});
+    setStatus({ kind: "sending" });
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string; fields?: FieldErrors };
+
+      if (res.ok) {
+        setStatus({ kind: "sent", name: check.value.name, email: check.value.email });
+        form.reset();
+        return;
+      }
+      if (data.error === "not_configured" || data.error === "send_failed") {
+        // Hand the enquiry to the visitor's own email app so it is never lost.
+        const v = check.value;
+        const body = `${v.message}\n\nName: ${v.name}\nCompany: ${v.company || "-"}\nNeeds: ${v.service}\nBudget: ${v.budget || "-"}`;
+        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry: ${v.service}`)}&body=${encodeURIComponent(body)}`;
+        setStatus({
+          kind: "error",
+          message: `We opened your email app with your message filled in. If nothing opened, email us at ${site.email}.`,
+        });
+        return;
+      }
+      if (data.fields) setErrors(data.fields);
+      setStatus({ kind: "error", message: data.error ?? "The message was not sent. Try again, or email us directly." });
+    } catch {
+      setStatus({ kind: "error", message: `The message was not sent because the connection dropped. Try again, or email ${site.email}.` });
+    }
+  }
+
+  if (status.kind === "sent") {
+    return (
+      <div className={styles.sent} role="status">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="2" className={styles.ring} />
+          <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={styles.tick} />
+        </svg>
+        <h2 className="title">Message sent.</h2>
+        <p className="muted">
+          Thanks, {status.name}. We will reply to {status.email} within one business day.
+        </p>
+        <button type="button" className="btn btn-outline" onClick={() => setStatus({ kind: "idle" })}>
+          Send another message
+        </button>
+      </div>
+    );
+  }
+
+  const field = (name: keyof FieldErrors) => ({
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+  });
+  const err = (name: keyof FieldErrors) =>
+    errors[name] ? (
+      <p id={`${name}-error`} className={styles.error}>
+        {errors[name]}
+      </p>
+    ) : null;
+
+  return (
+    <form className={styles.form} onSubmit={onSubmit} noValidate>
+      <div className={styles.row}>
+        <label className={styles.field}>
+          <span>Name</span>
+          <input name="name" autoComplete="name" maxLength={LIMITS.name} required {...field("name")} />
+          {err("name")}
+        </label>
+        <label className={styles.field}>
+          <span>Email</span>
+          <input name="email" type="email" autoComplete="email" maxLength={LIMITS.email} required {...field("email")} />
+          {err("email")}
+        </label>
+      </div>
+
+      <label className={styles.field}>
+        <span>
+          Company <em>optional</em>
+        </span>
+        <input name="company" autoComplete="organization" maxLength={LIMITS.company} {...field("company")} />
+        {err("company")}
+      </label>
+
+      <fieldset className={styles.choices} {...field("service")}>
+        <legend>What do you need?</legend>
+        <div>
+          {SERVICE_OPTIONS.map((opt, i) => (
+            <label key={opt} className={styles.chip}>
+              <input type="radio" name="service" value={opt} defaultChecked={i === 0} />
+              <span>{opt}</span>
+            </label>
+          ))}
+        </div>
+        {err("service")}
+      </fieldset>
+
+      <label className={styles.field}>
+        <span>
+          Budget <em>optional</em>
+        </span>
+        <select name="budget" defaultValue="" {...field("budget")}>
+          <option value="">Choose a range</option>
+          {BUDGET_OPTIONS.map((b) => (
+            <option key={b} value={b}>
+              {b}
+            </option>
+          ))}
+        </select>
+        {err("budget")}
+      </label>
+
+      <label className={styles.field}>
+        <span>About the project</span>
+        <textarea
+          name="message"
+          rows={6}
+          maxLength={LIMITS.message}
+          placeholder="What are you building, who is it for, and when do you need it?"
+          required
+          {...field("message")}
+        />
+        {err("message")}
+      </label>
+
+      {/* Hidden from people; bots tend to fill it in. */}
+      <div className={styles.trap} aria-hidden="true">
+        <label>
+          Website
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
+      <label className={styles.consent}>
+        <input type="checkbox" name="consent" required {...field("consent")} />
+        <span>
+          Black Reef may use these details to reply to this enquiry, as described in the{" "}
+          <Link href="/privacy" className="text-link">
+            privacy policy
+          </Link>
+          .
+        </span>
+      </label>
+      {err("consent")}
+
+      <div className={styles.submit}>
+        <button type="submit" className="btn btn-solid" disabled={status.kind === "sending"}>
+          {status.kind === "sending" ? "Sending…" : "Send message"}
+        </button>
+        <p className={styles.status} role="status" aria-live="polite">
+          {status.kind === "error" ? status.message : ""}
+        </p>
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,221 @@
+.form {
+  display: grid;
+  gap: 24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field > span,
+.choices legend {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--graphite);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px transparent;
+  font-size: 17px;
+  transition:
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  appearance: none;
+}
+
+.field select {
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 12px;
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  background-color: #ececf0;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  background-color: var(--white);
+  box-shadow:
+    inset 0 0 0 1.5px var(--link),
+    0 0 0 4px rgba(0, 102, 204, 0.15);
+}
+
+.field [aria-invalid] {
+  box-shadow: inset 0 0 0 1.5px #c4281c;
+}
+
+.choices {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px #d2d2d7;
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.chip:hover span {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.chip input:checked + span {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: none;
+}
+
+.chip input:active + span {
+  transform: scale(0.97);
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+  color: var(--graphite);
+}
+
+.consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--ink);
+}
+
+.error {
+  font-size: 14px;
+  color: #c4281c;
+}
+
+.submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.submit button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.status {
+  flex: 1;
+  min-width: 200px;
+  font-size: 14px;
+  color: var(--graphite);
+}
+
+.sent {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding-block: 24px;
+}
+
+.sent svg {
+  width: 56px;
+  height: 56px;
+}
+
+.ring {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: draw 0.8s var(--ease-out) forwards;
+}
+
+.tick {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: draw 0.5s var(--ease-out) 0.5s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

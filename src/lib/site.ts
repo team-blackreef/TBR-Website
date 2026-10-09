@@ -1,0 +1,172 @@
+// Company details and shared copy. Edit here; every page reads from this file.
+
+export const site = {
+  name: "Black Reef",
+  legalName: "Black Reef Ltd", // TODO: confirm once registration with the CBRD is complete
+  brn: "", // TODO: Business Registration Number, shown in the footer once issued
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  email: "hello@teamblackreef.com", // TODO: confirm the real inbox
+  instagram: "https://www.instagram.com/teamblackreef",
+  instagramHandle: "@teamblackreef",
+  location: "Mauritius",
+  description:
+    "Black Reef is a software studio in Mauritius. We design and build websites, mobile apps and custom software for businesses that want it done properly.",
+} as const;
+
+export const nav = [
+  { href: "/services", label: "Services" },
+  { href: "/#process", label: "Process" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const services = [
+  {
+    id: "websites",
+    name: "Websites",
+    summary: "Fast, considered websites that make your business look as good as it is.",
+    detail:
+      "From a five-page company site to an online shop, we design the site around what your visitors came to do, then build it to load quickly on any phone and rank properly in search.",
+    includes: [
+      "Company and marketing sites",
+      "Online shops and booking",
+      "Content you can edit yourself",
+      "Search, speed and accessibility built in",
+    ],
+    fit: "Businesses launching, rebranding, or replacing a site that no longer reflects them.",
+  },
+  {
+    id: "apps",
+    name: "Mobile apps",
+    summary: "iOS and Android apps, designed for the hand and built to last.",
+    detail:
+      "We design the app with you screen by screen, build it for both platforms, and take it through App Store and Google Play review so it reaches your customers.",
+    includes: [
+      "iOS and Android from one codebase",
+      "Accounts, payments and notifications",
+      "App Store and Google Play submission",
+      "Analytics to see how it is used",
+    ],
+    fit: "Products where customers come back often: ordering, bookings, loyalty, communities.",
+  },
+  {
+    id: "software",
+    name: "Custom software",
+    summary:
+      "Internal tools, dashboards, portals and integrations that replace spreadsheets and busywork.",
+    detail:
+      "If your team copies data between systems or runs the business from a shared spreadsheet, we can build the tool that does it for you, with the right people seeing the right data.",
+    includes: [
+      "Admin panels and dashboards",
+      "Customer and supplier portals",
+      "Connections between the tools you already use",
+      "Roles, permissions and audit trails",
+    ],
+    fit: "Teams that have outgrown spreadsheets or are paying for software that almost fits.",
+  },
+  {
+    id: "design",
+    name: "Product design",
+    summary: "Research, UX and interface design, ready to build or hand to your team.",
+    detail:
+      "We work out how the product should behave before deciding how it should look, and deliver clickable prototypes and a design system your developers can use.",
+    includes: [
+      "User flows and wireframes",
+      "Interface design and prototypes",
+      "Design systems",
+      "Usability reviews of existing products",
+    ],
+    fit: "Founders validating an idea, or teams whose product works but is hard to use.",
+  },
+  {
+    id: "care",
+    name: "Care and support",
+    summary: "Hosting, updates and improvements after launch, so nothing goes stale.",
+    detail:
+      "Software needs looking after. We keep it hosted, patched and backed up, fix what breaks, and keep improving it as your business changes.",
+    includes: [
+      "Hosting, monitoring and backups",
+      "Security and dependency updates",
+      "Bug fixes with agreed response times",
+      "A monthly block of improvement hours",
+    ],
+    fit: "Anything we have built, and existing products that need a dependable team.",
+  },
+] as const;
+
+export const steps = [
+  {
+    name: "Talk",
+    text: "A free call to understand what you need, and whether we are the right team for it.",
+  },
+  {
+    name: "Scope",
+    text: "A written proposal with a fixed scope, timeline and price. You know the cost before anything starts.",
+  },
+  {
+    name: "Design",
+    text: "You see and approve how it looks and works before we write production code.",
+  },
+  {
+    name: "Build",
+    text: "Weekly releases you can open and click through, not status reports.",
+  },
+  {
+    name: "Launch",
+    text: "We ship it, watch it closely in the first weeks, and stay on for support.",
+  },
+] as const;
+
+export const commitments = [
+  {
+    title: "The price is agreed upfront.",
+    text: "The quote you approve is the price you pay. It only changes if you change what we are building, and you agree that in writing first.",
+  },
+  {
+    title: "You own everything.",
+    text: "The code, designs, domains and accounts are yours from day one. No lock-in, no hostage hosting.",
+  },
+  {
+    title: "One team, start to finish.",
+    text: "The people on your first call are the people who design and build your product. Nothing is passed down a chain.",
+  },
+  {
+    title: "Mauritius-based, working anywhere.",
+    text: "We work with clients on the island and abroad, and keep our hours overlapping with yours.",
+  },
+] as const;
+
+export const faqs = [
+  {
+    q: "How much does a project cost?",
+    a: "It depends on what you need built. After a short call we send a written proposal with a fixed price, so you know the full cost before deciding. The call and the proposal are free.",
+  },
+  {
+    q: "How long does it take?",
+    a: "A company website usually takes three to six weeks. Apps and custom software usually take two to four months. Your proposal includes a timeline with dates for each stage.",
+  },
+  {
+    q: "Who owns the code and designs?",
+    a: "You do. Everything we make for you is transferred to you, and the accounts it runs on are registered in your name.",
+  },
+  {
+    q: "Can you take over an existing website or app?",
+    a: "Yes. We start with a short review of the code and hosting, tell you what we found, and then quote for the fixes or improvements you choose.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "We watch the product closely in the first weeks and fix anything that comes up. After that, you can move to a monthly care plan or call us when you need us.",
+  },
+  {
+    q: "Do you work with clients outside Mauritius?",
+    a: "Yes. We work remotely with clients abroad, using video calls, shared boards and weekly releases, and keep part of our day aligned with your time zone.",
+  },
+] as const;
+
+export const team = [
+  { name: "Caellum", role: "Co-founder", photo: "/team/caellum.webp" },
+  { name: "Dhruv", role: "Co-founder", photo: "/team/dhruv.webp" },
+  { name: "Josh", role: "Co-founder", photo: "/team/josh.webp" },
+  { name: "Kshitij", role: "Co-founder", photo: "/team/kshitij.webp" },
+  { name: "Oleg", role: "Co-founder", photo: "/team/oleg.webp" },
+] as const;
