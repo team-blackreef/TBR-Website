@@ -1,17 +1,13 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { lastModified } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    { path: "", priority: 1 },
-    { path: "/services", priority: 0.9 },
-    { path: "/about", priority: 0.7 },
-    { path: "/contact", priority: 0.8 },
-    { path: "/privacy", priority: 0.3 },
-  ];
-  return routes.map((r) => ({
-    url: `${site.url}${r.path}`,
+  const priority = { "/": 1, "/services": 0.9, "/contact": 0.8, "/about": 0.7, "/privacy": 0.3 };
+  return Object.entries(lastModified).map(([path, date]) => ({
+    url: path === "/" ? site.url : `${site.url}${path}`,
+    lastModified: date,
     changeFrequency: "monthly",
-    priority: r.priority,
+    priority: priority[path as keyof typeof priority],
   }));
 }

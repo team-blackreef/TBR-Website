@@ -10,16 +10,21 @@ import { Chevron } from "@/components/Chevron";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
 import { commitments, services, steps } from "@/lib/site";
+import { homeGraph, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import s from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Black Reef | Software studio in Mauritius" },
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Black Reef | Web, app and software development in Mauritius",
+  description:
+    "Black Reef is a software studio in Mauritius. We design and build websites, mobile apps and custom software, with a fixed price agreed before work begins.",
+  path: "/",
+});
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeGraph} />
       <PageMotion />
       <Hero />
       <Manifesto />

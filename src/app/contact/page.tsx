@@ -2,18 +2,21 @@ import type { Metadata } from "next";
 import { PageMotion } from "@/components/Motion";
 import { ContactForm } from "@/components/ContactForm";
 import { site } from "@/lib/site";
+import { contactGraph, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import s from "./contact.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact us for a fixed-price quote",
   description:
     "Tell Black Reef about your website, app or software project. We reply within one business day with next steps and, after a short call, a fixed quote.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={contactGraph} />
       <PageMotion />
       <section className={s.page} data-tone="light" aria-labelledby="contact-title">
         <div className={`container ${s.grid}`}>

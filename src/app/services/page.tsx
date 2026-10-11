@@ -4,14 +4,16 @@ import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
 import { CtaBand } from "@/components/CtaBand";
 import { services } from "@/lib/site";
+import { pageMetadata, servicesGraph } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import s from "./services.module.css";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "Website, app and software development services",
   description:
     "Websites, mobile apps, custom software, product design and ongoing support from Black Reef, a software studio in Mauritius. Fixed quotes before any work begins.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 const models = [
   {
@@ -29,6 +31,7 @@ const models = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={servicesGraph} />
       <PageMotion />
       <section className={s.hero} data-tone="light" aria-labelledby="services-title">
         <div className="container">

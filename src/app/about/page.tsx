@@ -5,14 +5,16 @@ import { Rise } from "@/components/Type";
 import { ReefFilm } from "@/components/ReefFilm";
 import { CtaBand } from "@/components/CtaBand";
 import { team } from "@/lib/site";
+import { aboutGraph, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import s from "./about.module.css";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About our team in Mauritius",
   description:
     "Black Reef is a team of five builders in Mauritius who started as Hack the Campus champions at Middlesex University Mauritius and now build software for clients.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const values = [
   {
@@ -32,6 +34,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutGraph} />
       <PageMotion />
       <section className={`${s.hero} on-dark`} data-tone="dark" aria-labelledby="about-title">
         <div className="container">
@@ -88,7 +91,7 @@ export default function AboutPage() {
             {team.map((m) => (
               <li key={m.name} className={s.member}>
                 <div className={s.portrait}>
-                  <Image src={m.photo} alt={`Portrait of ${m.name}`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
+                  <Image src={m.photo} alt={`${m.name}, ${m.role.toLowerCase()} of Black Reef`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
                   <Image
                     className={s.color}
                     src={m.photo.replace(".webp", "-color.webp")}

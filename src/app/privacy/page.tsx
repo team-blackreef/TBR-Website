@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import { PageMotion } from "@/components/Motion";
 import { site } from "@/lib/site";
+import { pageMetadata, privacyGraph } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import s from "./privacy.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
   description: "How Black Reef collects, uses and protects personal data, in line with the Mauritius Data Protection Act 2017.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const UPDATED = "9 October 2026";
 
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={privacyGraph} />
       <PageMotion />
       <article className={s.page} data-tone="light">
         <div className={`container ${s.wrap}`}>

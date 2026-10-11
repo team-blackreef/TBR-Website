@@ -122,10 +122,15 @@ contact form.
       an absolute title. Checked in the rendered HTML for all five pages. Last
       verified 2026-10-09.
 - [x] **Meta descriptions**: every page sets its own. Last verified 2026-10-09.
-- [x] **Open Graph and Twitter images**: `src/app/opengraph-image.png` and
-      `twitter-image.png` (1200×630). Last verified 2026-10-09.
-- [x] **Structured data**: fixed `Organization` JSON-LD in the root layout.
-      Last verified 2026-10-09.
+- [x] **Open Graph and Twitter images**: `public/og.png` (1200×630) with alt
+      text, set on every page by `pageMetadata()` in `src/lib/seo.ts`. Each
+      page has its own `og:title`, `og:url` and description. Last verified
+      2026-10-11.
+- [x] **Structured data**: built in `src/lib/seo.ts`. Every page carries a
+      `ProfessionalService` (the business, with founders and contact point) and
+      a `WebSite`; the home page adds `FAQPage`; `/services` lists each
+      `Service`; `/about` lists each team member as a `Person`; subpages carry
+      a `BreadcrumbList`. Last verified 2026-10-11.
 - [x] **Exactly one `<h1>` per page**: checked in the browser on `/`,
       `/services`, `/about`, `/contact`, `/privacy`. Last verified 2026-10-09.
 - [x] **Canonical tags**: each page sets `alternates.canonical`, resolved
@@ -136,7 +141,9 @@ contact form.
 - [x] **`llms.txt`**: `public/llms.txt`. Last verified 2026-10-09.
 - [x] **`robots.txt`**: allows everything except `/api/`, points to the
       sitemap. Last verified 2026-10-09.
-- [x] **`sitemap.xml`**: lists the five public pages. Last verified 2026-10-09.
+- [x] **`sitemap.xml`**: lists the five public pages with `<lastmod>` dates
+      from `lastModified` in `src/lib/seo.ts`; bump a date when that page's
+      content changes. Last verified 2026-10-11.
 - [x] **Favicon and touch icon**: `src/app/icon.svg`, `src/app/apple-icon.png`.
 - [x] **`lang` attribute**: `<html lang="en">`.
 - [x] **Alt text**: every `<img>` has an `alt`. Content images are described;
@@ -217,4 +224,7 @@ contact form.
       `NEXT_PUBLIC_SITE_URL` points at it. Security headers, the cross-origin
       `403` on `/api/contact` and the custom 404 rechecked on the domain.
       Last verified 2026-10-11.
-- [ ] Submit the sitemap in Google Search Console.
+- [x] Submit the sitemap in Google Search Console: submitted 2026-10-11
+      (first status "Couldn't fetch" is normal; recheck it reads as Success).
+- [ ] Set up a Google Business Profile, add the site to Bing Webmaster
+      Tools, and add a LinkedIn company page to `sameAs` in `src/lib/seo.ts`.
