@@ -200,8 +200,19 @@ contact form.
       `/media/*` is cached for a year.
 - [x] **Animations pause off-screen**: the hero canvas stops when scrolled away
       or the tab is hidden.
-- [ ] **Lighthouse on the deployed site**: run on mobile for `/` and record
-      the scores here.
+- [x] **Lighthouse on the deployed site** (Lighthouse 12.8.2, headless
+      Chrome, live `www.teamblackreef.com`), as Performance / Accessibility /
+      Best practices / SEO:
+      - `/` mobile 97 / 96 / 100 / 100 (LCP 2.5 s, TBT 110 ms, CLS 0)
+      - `/` desktop 100 / 96 / 100 / 100 (LCP 0.5 s)
+      - `/services` mobile 98 / 100 / 100 / 100
+      - `/about` mobile 97 / 100 / 100 / 100
+      - `/contact` mobile 98 / 100 / 100 / 100
+      - `/privacy` mobile 99 / 100 / 100 / 100
+      The home page's accessibility deduction is the manifesto's scroll-scrubbed
+      words, which Lighthouse measures at their 14% starting opacity before
+      any scroll. With reduced motion they are fully visible. Last verified
+      2026-10-11.
 
 ## 6. Before launch
 
