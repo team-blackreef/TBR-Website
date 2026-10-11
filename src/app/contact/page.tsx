@@ -47,6 +47,14 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a href={site.linkedin} className="text-link" target="_blank" rel="noopener noreferrer">
+                    Team BlackReef
+                  </a>
+                </dd>
+              </div>
+              <div>
                 <dt>Based in</dt>
                 <dd>{site.location}, working with clients worldwide</dd>
               </div>

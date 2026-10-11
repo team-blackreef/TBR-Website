@@ -65,6 +65,11 @@ export async function Footer() {
                     Instagram
                   </a>
                 </li>
+                <li>
+                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </li>
               </ul>
             </div>
           </nav>

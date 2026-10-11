@@ -87,7 +87,7 @@ export const siteGraph = {
         url: `${site.url}/contact`,
         availableLanguage: "English",
       },
-      sameAs: [site.instagram],
+      sameAs: [site.instagram, site.linkedin],
     },
     {
       "@type": "WebSite",

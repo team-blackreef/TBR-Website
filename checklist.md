@@ -237,5 +237,6 @@ contact form.
       Last verified 2026-10-11.
 - [x] Submit the sitemap in Google Search Console: submitted 2026-10-11
       (first status "Couldn't fetch" is normal; recheck it reads as Success).
-- [ ] Set up a Google Business Profile, add the site to Bing Webmaster
-      Tools, and add a LinkedIn company page to `sameAs` in `src/lib/seo.ts`.
+- [ ] Set up a Google Business Profile and add the site to Bing Webmaster
+      Tools. (LinkedIn company page added to the footer, contact page and
+      `sameAs` on 2026-10-11.)

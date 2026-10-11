@@ -8,6 +8,7 @@ export const site = {
   email: "contact@teamblackreef.com",
   instagram: "https://www.instagram.com/teamblackreef",
   instagramHandle: "@teamblackreef",
+  linkedin: "https://www.linkedin.com/company/145281722/",
   location: "Mauritius",
   description:
     "Black Reef is a software studio in Mauritius. We design and build websites, mobile apps and custom software for businesses that want it done properly.",
