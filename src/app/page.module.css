@@ -756,14 +756,14 @@
   transform: scale(0.86);
 }
 
-.step h3,
-.step p {
-  transition: opacity 0.5s ease;
+/* Unlit steps change colour, not opacity: graphite on white is 5.07:1, so the
+   text stays readable (WCAG AA) before the line reaches it. */
+.step h3 {
+  transition: color 0.5s ease;
 }
 
-.step[data-active="false"] h3,
-.step[data-active="false"] p {
-  opacity: 0.35;
+.step[data-active="false"] h3 {
+  color: var(--graphite);
 }
 
 /* Champions */

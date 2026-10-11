@@ -203,16 +203,18 @@ contact form.
 - [x] **Lighthouse on the deployed site** (Lighthouse 12.8.2, headless
       Chrome, live `www.teamblackreef.com`), as Performance / Accessibility /
       Best practices / SEO:
-      - `/` mobile 97 / 96 / 100 / 100 (LCP 2.5 s, TBT 110 ms, CLS 0)
-      - `/` desktop 100 / 96 / 100 / 100 (LCP 0.5 s)
+      - `/` mobile 97 / 100 / 100 / 100 (LCP 2.5 s, TBT 110 ms, CLS 0)
+      - `/` desktop 100 / 100 / 100 / 100 (LCP 0.5 s)
       - `/services` mobile 98 / 100 / 100 / 100
       - `/about` mobile 97 / 100 / 100 / 100
       - `/contact` mobile 98 / 100 / 100 / 100
       - `/privacy` mobile 99 / 100 / 100 / 100
-      The home page's accessibility deduction is the manifesto's scroll-scrubbed
-      words, which Lighthouse measures at their 14% starting opacity before
-      any scroll. With reduced motion they are fully visible. Last verified
-      2026-10-11.
+      The home page's accessibility deduction was contrast in two scroll
+      effects: unread manifesto words started at 14% opacity and unlit
+      process steps at 35%. Manifesto words now start at 40% (about 3.7:1,
+      above the 3:1 needed for large text) and unlit steps switch the heading
+      to graphite instead of fading. Accessibility is now 100 on every page.
+      Last verified 2026-10-11.
 
 ## 6. Before launch
 

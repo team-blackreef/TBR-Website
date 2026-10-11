@@ -154,7 +154,7 @@ function scrubWords() {
     const section = pin.parentElement ?? pin;
     gsap.fromTo(
       words,
-      { opacity: 0.14 },
+      { opacity: 0.4 }, // 0.4 keeps unread words above 3:1 contrast (WCAG AA large text)
       {
         opacity: 1,
         ease: "none",
