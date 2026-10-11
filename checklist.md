@@ -66,9 +66,9 @@ untrusted input from the public form.
       per-request nonce, which would make every page dynamic. Risk is low: no
       user content is rendered as HTML and no third-party scripts load. Revisit
       if the site ever renders user-generated content.
-- [x] **Force HTTPS**: `http://team-black-reef.vercel.app` returns `308` to
-      HTTPS, and HSTS is sent. Recheck when a custom domain is added. Last
-      verified 2026-10-09.
+- [x] **Force HTTPS**: `http://` on both `teamblackreef.com` and
+      `www.teamblackreef.com` returns `308` to HTTPS, the apex redirects to
+      `www`, and HSTS is sent. Last verified on the custom domain 2026-10-11.
 - [x] **Scan dependencies**: `npm audit --omit=dev` reports 0 vulnerabilities.
       The full audit lists 5 high-severity issues in dev-only tooling
       (`braces`, via ESLint); none ship to the browser or server. Last verified
@@ -130,10 +130,9 @@ contact form.
       `/services`, `/about`, `/contact`, `/privacy`. Last verified 2026-10-09.
 - [x] **Canonical tags**: each page sets `alternates.canonical`, resolved
       against `metadataBase`.
-- [x] **`NEXT_PUBLIC_SITE_URL` set**: `https://team-black-reef.vercel.app`
-      in Vercel (production). Canonical links, sitemap and robots on the live
-      site use it. Update it when a custom domain is added. Last verified
-      2026-10-09.
+- [x] **`NEXT_PUBLIC_SITE_URL` set**: `https://www.teamblackreef.com` in
+      Vercel (production). Canonical links, `og:url`, sitemap and robots on the
+      live site use it. Last verified 2026-10-11.
 - [x] **`llms.txt`**: `public/llms.txt`. Last verified 2026-10-09.
 - [x] **`robots.txt`**: allows everything except `/api/`, points to the
       sitemap. Last verified 2026-10-09.
@@ -199,12 +198,13 @@ contact form.
 
 ## 6. Before launch
 
-- [ ] Confirm the inbox `hello@teamblackreef.com` exists, or change
-      `site.email` in `src/lib/site.ts` (also update `public/llms.txt`).
-- [ ] Create a Resend account, verify the sending domain, and set
-      `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` in the host.
-      Until then the form opens the visitor's email app with the message
-      filled in. Send one real test enquiry after deploying.
+- [ ] Set up `contact@teamblackreef.com` (the site, `public/llms.txt` and
+      `CONTACT_TO_EMAIL` all use it as of 2026-10-11) as a forward in Namecheap
+      and confirm a test email arrives.
+- [ ] **Contact form email**: Resend account created, `teamblackreef.com`
+      verified, and `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and
+      `CONTACT_FROM_EMAIL` set in Vercel production (2026-10-11). Remaining:
+      send one real test enquiry through `/contact` and confirm it arrives.
 - [ ] Confirm team roles. Everyone is listed as "Co-founder" in
       `src/lib/site.ts`; replace with real titles if wanted.
 - [ ] Confirm the timelines in the FAQ (3-6 weeks for websites, 2-4 months for
@@ -212,5 +212,9 @@ contact form.
       will actually work.
 - [ ] Get consent from everyone shown in photos, including the judge in the
       Hack the Campus photo.
-- [ ] Add a custom domain in Vercel and update `NEXT_PUBLIC_SITE_URL` to it.
+- [x] Add a custom domain in Vercel and update `NEXT_PUBLIC_SITE_URL` to it:
+      `www.teamblackreef.com` serves production, the apex redirects to it, and
+      `NEXT_PUBLIC_SITE_URL` points at it. Security headers, the cross-origin
+      `403` on `/api/contact` and the custom 404 rechecked on the domain.
+      Last verified 2026-10-11.
 - [ ] Submit the sitemap in Google Search Console.
