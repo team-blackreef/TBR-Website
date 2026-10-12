@@ -165,7 +165,7 @@ export const faqs = [
   },
 ] as const;
 
-// fullName and linkedin feed the founder structured data; add them as each founder sends theirs.
+// fullName and linkedin feed the founder structured data.
 type Member = { name: string; fullName?: string; linkedin?: string; role: string; photo: string };
 
 export const team: readonly Member[] = [
@@ -176,7 +176,13 @@ export const team: readonly Member[] = [
     role: "Co-founder",
     photo: "/team/caellum.webp",
   },
-  { name: "Dhruv", role: "Co-founder", photo: "/team/dhruv.webp" },
+  {
+    name: "Dhruv",
+    fullName: "Dhruv Bisht",
+    linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
+    role: "Co-founder",
+    photo: "/team/dhruv.webp",
+  },
   {
     name: "Josh",
     fullName: "Joshua Wang",
