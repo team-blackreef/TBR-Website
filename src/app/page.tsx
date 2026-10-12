@@ -18,9 +18,9 @@ import { JsonLd } from "@/components/JsonLd";
 import s from "./page.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Team Black Reef | Web, app and software development in Mauritius",
+  title: "Team BlackReef | Web, app and software development in Mauritius",
   description:
-    "Team Black Reef is a software studio in Mauritius. We design and build websites, mobile apps and custom software, with a fixed price agreed before work begins.",
+    "Team BlackReef is a software studio in Mauritius. We design and build websites, mobile apps and custom software, with a fixed price agreed before work begins.",
   path: "/",
 });
 
@@ -58,7 +58,7 @@ function Hero() {
           </span>
         </h1>
         <p className={`lede ${s.heroLede}`}>
-          Team Black Reef is a software studio in Mauritius. We design and build websites, mobile apps
+          Team BlackReef is a software studio in Mauritius. We design and build websites, mobile apps
           and custom software for businesses that want it done right the first time.
         </p>
         <div className={s.heroActions}>
@@ -76,7 +76,7 @@ function Hero() {
 
 function Manifesto() {
   return (
-    <section className={`${s.manifesto} on-dark`} data-tone="dark" aria-label="Why we are called Team Black Reef">
+    <section className={`${s.manifesto} on-dark`} data-tone="dark" aria-label="Why we are called Team BlackReef">
       <div className={s.manifestoPin} data-pin>
         <div className="container">
           <ScrubWords className={s.manifestoText}>
@@ -320,7 +320,7 @@ function Origin() {
             We started by winning.
           </Rise>
           <p className="lede" data-reveal>
-            Team Black Reef began as a hackathon team at Middlesex University Mauritius. We came second
+            Team BlackReef began as a hackathon team at Middlesex University Mauritius. We came second
             at Hack the Campus and won first place at Finnovate Hackathon 2026, then decided to
             keep building, this time for clients. The founders are{" "}
             {team.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.
@@ -331,7 +331,7 @@ function Origin() {
         <div className={s.photoFrame} data-parallax-img>
           <Image
             src="/media/group.webp"
-            alt="Four Team Black Reef founders working through a printed brief at Finnovate Hackathon, behind their team sign, with other teams working in the hall."
+            alt="Four Team BlackReef founders working through a printed brief at Finnovate Hackathon, behind their team sign, with other teams working in the hall."
             width={1600}
             height={1224}
             sizes="100vw"

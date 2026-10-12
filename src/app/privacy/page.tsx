@@ -7,7 +7,7 @@ import s from "./privacy.module.css";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
-  description: "How Team Black Reef collects, uses and protects personal data, in line with the Mauritius Data Protection Act 2017.",
+  description: "How Team BlackReef collects, uses and protects personal data, in line with the Mauritius Data Protection Act 2017.",
   path: "/privacy",
 });
 
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
 
             <h2>Who we are</h2>
             <p>
-              {site.legalName} (&ldquo;Team Black Reef&rdquo;, &ldquo;we&rdquo;) is a software studio based
+              {site.legalName} (&ldquo;Team BlackReef&rdquo;, &ldquo;we&rdquo;) is a software studio based
               in {site.location}. We are the controller of the personal data described here, under
               the Mauritius Data Protection Act 2017. You can reach us about anything in this policy
               at <a href={`mailto:${site.email}`}>{site.email}</a>.

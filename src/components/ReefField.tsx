@@ -6,7 +6,7 @@ import { GLYPH_BOX, GLYPH_PATH } from "./Logo";
 /**
  * "A reef isn't one thing. It's thousands of small things."
  * Thousands of grains of light drift in and settle into the reef glyph, then
- * the glyph shrinks into the round Team Black Reef badge (the grains settle
+ * the glyph shrinks into the round Team BlackReef badge (the grains settle
  * to solid white). They scatter from the pointer and drift apart as the hero scrolls
  * away. Reduced motion draws the finished badge once and stops.
  */

@@ -1,7 +1,7 @@
 // Company details and shared copy. Edit here; every page reads from this file.
 
 export const site = {
-  name: "Team Black Reef",
+  name: "Team BlackReef",
   legalName: "Black Reef Ltd", // TODO: confirm once registration with the CBRD is complete
   brn: "", // TODO: Business Registration Number, shown in the footer once issued
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -12,7 +12,7 @@ export const site = {
   gaId: "G-1D2G1J50MX", // Google Analytics 4 measurement ID
   location: "Mauritius",
   description:
-    "Team Black Reef is a software studio in Mauritius. We design and build websites, mobile apps and custom software for businesses that want it done properly.",
+    "Team BlackReef is a software studio in Mauritius. We design and build websites, mobile apps and custom software for businesses that want it done properly.",
 } as const;
 
 export const nav = [

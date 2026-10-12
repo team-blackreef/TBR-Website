@@ -9,7 +9,7 @@ import s from "./contact.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Contact us for a fixed-price quote",
   description:
-    "Tell Team Black Reef about your website, app or software project. We reply within one business day with next steps and, after a short call, a fixed quote.",
+    "Tell Team BlackReef about your website, app or software project. We reply within one business day with next steps and, after a short call, a fixed quote.",
   path: "/contact",
 });
 

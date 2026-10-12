@@ -36,9 +36,9 @@ export function Nav() {
   return (
     <header className={styles.header} data-header data-tone="dark" data-open={open || undefined}>
       <nav className={styles.bar} aria-label="Main">
-        <Link href="/" className={styles.brand} aria-label="Team Black Reef, home">
+        <Link href="/" className={styles.brand} aria-label="Team BlackReef, home">
           <Glyph className={styles.glyph} />
-          <span>Team Black Reef</span>
+          <span>Team BlackReef</span>
         </Link>
 
         <ul className={styles.links}>
