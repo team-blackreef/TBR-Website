@@ -6,6 +6,7 @@ import { SiteMotion } from "@/components/Motion";
 import { site } from "@/lib/site";
 import { siteGraph } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { Analytics } from "@/components/Analytics";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <SiteMotion />
         <JsonLd data={siteGraph} />
+        <Analytics />
       </body>
     </html>
   );

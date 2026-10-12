@@ -63,6 +63,7 @@ export const siteGraph = {
       "@type": "ProfessionalService",
       "@id": orgId,
       name: site.name,
+      alternateName: ["Team Black Reef", "Black Reef Mauritius"],
       legalName: site.legalName,
       url: site.url,
       logo: `${site.url}/brand/badge.png`,
@@ -79,7 +80,11 @@ export const siteGraph = {
         "Product design",
         "UX design",
       ],
-      founder: team.map((m) => ({ "@type": "Person", name: m.name })),
+      founder: team.map((m) => ({
+        "@type": "Person",
+        name: m.fullName ?? m.name,
+        ...(m.linkedin && { sameAs: [m.linkedin] }),
+      })),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",

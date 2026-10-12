@@ -9,6 +9,7 @@ export const site = {
   instagram: "https://www.instagram.com/teamblackreef",
   instagramHandle: "@teamblackreef",
   linkedin: "https://www.linkedin.com/company/teamblackreef/",
+  gaId: "G-1D2G1J50MX", // Google Analytics 4 measurement ID
   location: "Mauritius",
   description:
     "Black Reef is a software studio in Mauritius. We design and build websites, mobile apps and custom software for businesses that want it done properly.",
@@ -164,10 +165,31 @@ export const faqs = [
   },
 ] as const;
 
-export const team = [
-  { name: "Caellum", role: "Co-founder", photo: "/team/caellum.webp" },
+// fullName and linkedin feed the founder structured data; add them as each founder sends theirs.
+type Member = { name: string; fullName?: string; linkedin?: string; role: string; photo: string };
+
+export const team: readonly Member[] = [
+  {
+    name: "Caellum",
+    fullName: "Caellum Buys",
+    linkedin: "https://www.linkedin.com/in/caellum-buys/",
+    role: "Co-founder",
+    photo: "/team/caellum.webp",
+  },
   { name: "Dhruv", role: "Co-founder", photo: "/team/dhruv.webp" },
-  { name: "Josh", role: "Co-founder", photo: "/team/josh.webp" },
-  { name: "Kshitij", role: "Co-founder", photo: "/team/kshitij.webp" },
+  {
+    name: "Josh",
+    fullName: "Joshua Wang",
+    linkedin: "https://www.linkedin.com/in/joshua-wangmy/",
+    role: "Co-founder",
+    photo: "/team/josh.webp",
+  },
+  {
+    name: "Kshitij",
+    fullName: "Kshitij Jha",
+    linkedin: "https://www.linkedin.com/in/kshitij-jha2006/",
+    role: "Co-founder",
+    photo: "/team/kshitij.webp",
+  },
   { name: "Oleg", role: "Co-founder", photo: "/team/oleg.webp" },
-] as const;
+];

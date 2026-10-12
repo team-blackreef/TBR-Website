@@ -12,7 +12,7 @@ import { AppWidget } from "@/components/widgets/AppWidget";
 import { InvoiceWidget } from "@/components/widgets/InvoiceWidget";
 import w from "@/components/widgets/widgets.module.css";
 import { CtaBand } from "@/components/CtaBand";
-import { commitments, services, steps } from "@/lib/site";
+import { commitments, services, steps, team } from "@/lib/site";
 import { homeGraph, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import s from "./page.module.css";
@@ -322,7 +322,8 @@ function Origin() {
           <p className="lede" data-reveal>
             Black Reef began as a hackathon team at Middlesex University Mauritius. We came second
             at Hack the Campus and won first place at Finnovate Hackathon 2026, then decided to
-            keep building, this time for clients.
+            keep building, this time for clients. The founders are{" "}
+            {team.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.
           </p>
         </header>
       </div>

@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "9 October 2026";
+const UPDATED = "12 October 2026";
 
 export default function PrivacyPage() {
   return (
@@ -27,9 +27,9 @@ export default function PrivacyPage() {
 
           <div className={s.body}>
             <p className={s.summary}>
-              The short version: this website sets no cookies and runs no analytics or advertising
-              trackers. We only collect what you choose to send us, and we only use it to reply to
-              you.
+              The short version: we use Google Analytics to count visits and run no advertising
+              trackers. Beyond that, we only collect what you choose to send us, and we only use it to
+              reply to you.
             </p>
 
             <h2>Who we are</h2>
@@ -93,10 +93,20 @@ export default function PrivacyPage() {
               Mauritius.
             </p>
 
+            <h2>Visit statistics</h2>
+            <p>
+              We use Google Analytics to see how many people visit, which pages they read and roughly
+              where they come from. Google processes this data for us and may transfer it outside
+              Mauritius. We do not use it for advertising. You can block it with a browser extension
+              or Google&rsquo;s opt-out add-on at{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout">tools.google.com/dlpage/gaoptout</a>.
+            </p>
+
             <h2>Cookies</h2>
             <p>
-              This website does not set cookies. If that ever changes, we will update this policy and
-              ask for your consent first where the law requires it.
+              The only cookies this website sets are Google Analytics&rsquo; <code>_ga</code> and{" "}
+              <code>_ga_*</code>, which last up to two years. You can delete or block them in your
+              browser settings without affecting how the site works.
             </p>
 
             <h2>Changes</h2>
