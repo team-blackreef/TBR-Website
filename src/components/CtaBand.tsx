@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BrandMark } from "./BrandMark";
 import { site } from "@/lib/site";
 import { Rise } from "./Type";
 import styles from "./CtaBand.module.css";
@@ -7,8 +7,8 @@ import styles from "./CtaBand.module.css";
 export function CtaBand({ title = "Have something in mind?" }: { title?: string }) {
   return (
     <section className={`section on-dark ${styles.band}`} data-tone="dark" aria-labelledby="cta-title">
-      <div className={styles.badge} data-spin aria-hidden="true">
-        <Image src="/brand/badge.svg" alt="" width={560} height={550} unoptimized />
+      <div className={styles.badge} data-spin data-drift="0.08" aria-hidden="true">
+        <BrandMark glow={false} />
       </div>
       <div className={`container ${styles.inner}`}>
         <Rise className="display" id="cta-title">

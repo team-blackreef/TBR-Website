@@ -16,7 +16,7 @@ Copy `.env.example` to `.env.local` and fill it in (see the file for what each v
 - `src/app/*`: pages (`/`, `/services`, `/about`, `/contact`, `/privacy`) and `api/contact`.
 - `src/components/ReefField.tsx`: the particle reef in the hero.
 - `src/components/Motion.tsx`: scroll choreography. Elements opt in with `data-*` attributes (`data-reveal`, `data-rise`, `data-parallax`, `data-clip`, ...). Content is fully visible without JavaScript or with reduced motion.
-- `public/`: brand marks, team portraits (`-color` versions show on hover), the launch film.
+- `public/`: brand marks, team portraits (`-color` versions show on hover), the origin photo.
 - `Assets/`: original source media, not served.
 
 Launch status and compliance notes: `checklist.md`.

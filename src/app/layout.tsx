@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Unbounded } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SiteMotion } from "@/components/Motion";
@@ -12,6 +12,14 @@ const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-archivo",
+  display: "swap",
+});
+
+// Display face: very heavy, rounded, wide. Headlines only, always uppercase.
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["800", "900"],
+  variable: "--font-unbounded",
   display: "swap",
 });
 
@@ -47,13 +55,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#000000",
-  colorScheme: "light",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={`${archivo.variable} ${unbounded.variable}`}>
       <body>
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
+          <filter id="ink" x="-10%" y="-30%" width="120%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="2" seed="7" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+        <div className="grain" aria-hidden="true" />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

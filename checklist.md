@@ -110,14 +110,14 @@ contact form.
 ## 3. Production-credibility signals
 
 - [x] **View-source isn't empty**: all pages are statically prerendered server
-      components; the client components are islands (nav, hero canvas, film,
+      components; the client components are islands (nav, hero canvas,
       form, motion). With JavaScript disabled `/services` still renders 3,500+
       characters of content. Last verified 2026-10-09.
 - [x] **Custom 404 page**: `src/app/not-found.tsx`, returns status `404`,
       `noindex`. Last verified 2026-10-09.
-- [x] **Fonts load without a flash**: Archivo (with its width axis) is
-      self-hosted at build time by `next/font/google` with metric-matched
-      fallback.
+- [x] **Fonts load without a flash**: Archivo (with its width axis) and
+      Unbounded (800/900, headlines) are self-hosted at build time by
+      `next/font/google` with metric-matched fallback. No CSP change needed.
 - [x] **Unique page titles**: template `"%s | Black Reef"`; the home page uses
       an absolute title. Checked in the rendered HTML for all five pages. Last
       verified 2026-10-09.
@@ -148,8 +148,7 @@ contact form.
 - [x] **`lang` attribute**: `<html lang="en">`.
 - [x] **Alt text**: every `<img>` has an `alt`. Content images are described;
       the colour copy of each portrait (shown on hover) and the CTA badge use
-      `alt=""` because they duplicate or decorate. The film has an
-      `aria-label`. Checked in the browser on all pages. Last verified
+      `alt=""` because they duplicate or decorate. Checked in the browser on all pages. Last verified
       2026-10-09.
 - [x] **No console errors**: no errors on any page while scrolling the full
       length, or across client-side navigation (`/` → `/about` → `/services`
@@ -162,9 +161,12 @@ contact form.
 
 ## 4. Accessibility
 
-- [x] **Colour contrast meets WCAG AA**: every text/background pair is at
-      least 4.6:1 (body grey on mist is the lowest, 4.66:1). Last verified
-      2026-10-09.
+- [x] **Colour contrast meets WCAG AA**: the site is white on black. Body and
+      muted text is 74% white on black (about 11.5:1), the weakest text token
+      (`--fg-faint`, 60% white) is 7.4:1, errors are 8:1. The scroll-lit
+      manifesto words still start at 40% opacity (about 3.7:1, large text).
+      Computed from the tokens in `globals.css`, not re-run through an
+      automated checker after the 2026-10-12 reskin.
 - [x] **Keyboard**: skip link first, then a logical order through nav and
       form; every focused element shows a visible ring. FAQ uses native
       `<details>`. The mobile menu closes on Escape. Last verified on
@@ -173,8 +175,15 @@ contact form.
       with `aria-describedby`, fields get `aria-invalid`, and focus moves to
       the first problem. The send status is announced through `role="status"`.
       Last verified 2026-10-09.
+- [x] **Interactive service widgets** (`src/components/widgets/`): real
+      buttons, `role="tablist"` with arrow/Home/End keys, `aria-pressed`
+      filters, 44px touch targets, visible focus rings and `aria-live` status
+      messages. Default state renders without JavaScript; reduced motion
+      removes the count-up, auto-advance and transitions. Clicked through in
+      headless Chromium at 1440, 768 and 360px on 2026-10-12; not tested with a
+      screen reader.
 - [x] **Reduced motion respected**: smooth scrolling, the scroll scenes, the
-      particle animation and the film autoplay are all off with
+      particle animation and the phone demo cycling are all off with
       `prefers-reduced-motion: reduce`, and no content stays hidden (0 hidden
       animated elements). Last verified 2026-10-09.
 - [x] **Content without JavaScript**: every animated element is fully visible
@@ -195,9 +204,9 @@ contact form.
 - [x] **JavaScript**: about 230 KB gzipped on the home page, of which GSAP,
       ScrollTrigger and Lenis are the largest additions to React and Next.
       Last verified 2026-10-09.
-- [x] **Media**: portraits are WebP (≈ 35-55 KB each); the film is a 3.4 MB
-      faststart MP4 that loads metadata only and plays only while on screen;
-      `/media/*` is cached for a year.
+- [x] **Media**: portraits and the origin photo are WebP (about 15-90 KB
+      each). There is no video on the site (removed 2026-10-12);
+      `/media/*` is still cached for a year because `origin.webp` lives there.
 - [x] **Animations pause off-screen**: the hero canvas stops when scrolled away
       or the tab is hidden.
 - [x] **Lighthouse on the deployed site** (Lighthouse 12.8.2, headless
@@ -214,7 +223,9 @@ contact form.
       process steps at 35%. Manifesto words now start at 40% (about 3.7:1,
       above the 3:1 needed for large text) and unlit steps switch the heading
       to graphite instead of fading. Accessibility is now 100 on every page.
-      Last verified 2026-10-11.
+      Last verified 2026-10-11. **Not re-run after the 2026-10-12 black
+      reskin** (new display font, grain overlay, SVG ink filter): recheck on
+      deploy.
 
 ## 6. Before launch
 
@@ -230,8 +241,9 @@ contact form.
 - [ ] Confirm the timelines in the FAQ (3-6 weeks for websites, 2-4 months for
       apps) and the "reply within one business day" promise match how the team
       will actually work.
-- [ ] Get consent from everyone shown in photos, including the judge in the
-      Hack the Campus photo.
+- [ ] Get consent from everyone shown in photos, including everyone visible in
+      the Finnovate Hackathon team photo on the home page (`public/media/origin.webp`),
+      such as the people working behind the team.
 - [x] Add a custom domain in Vercel and update `NEXT_PUBLIC_SITE_URL` to it:
       `www.teamblackreef.com` serves production, the apex redirects to it, and
       `NEXT_PUBLIC_SITE_URL` points at it. Security headers, the cross-origin

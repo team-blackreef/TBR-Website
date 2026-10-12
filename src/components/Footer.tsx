@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { Glyph } from "./Logo";
+import { BrandMark } from "./BrandMark";
 import { services, site } from "@/lib/site";
 import styles from "./Footer.module.css";
 
@@ -18,7 +18,7 @@ export async function Footer() {
       <div className="container">
         <div className={styles.top}>
           <div className={styles.brand}>
-            <Glyph className={styles.glyph} />
+            <BrandMark className={styles.badge} />
             <p>
               A software studio in {site.location}.
               <br />

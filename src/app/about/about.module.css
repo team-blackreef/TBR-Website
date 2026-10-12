@@ -48,22 +48,19 @@
   display: grid;
   gap: 20px;
   max-width: 34em;
-  color: var(--silver);
+  color: var(--fg-muted);
   font-size: 1.1875rem;
   line-height: 1.55;
 }
 
-.filmWrap {
+.markWrap {
   justify-self: center;
-  width: min(360px, 80vw);
-  aspect-ratio: 9 / 16;
-  border-radius: 40px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px var(--hairline-dark);
+  width: min(320px, 70vw);
 }
 
-.film {
-  height: 100%;
+.mark {
+  width: 100%;
+  filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.35));
 }
 
 .head {
@@ -89,7 +86,8 @@
   margin-bottom: 16px;
   border-radius: 22px;
   overflow: hidden;
-  background: var(--mist);
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .portrait img {
@@ -116,10 +114,11 @@
 }
 
 .name {
-  font-size: 1.3125rem;
-  font-weight: 800;
-  font-variation-settings: "wdth" 118;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
 
 .values {
@@ -133,7 +132,8 @@
   gap: 14px;
   align-content: start;
   padding-top: 28px;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--fg);
+  box-shadow: 0 -8px 24px -12px rgba(255, 255, 255, 0.35);
 }
 
 @media (max-width: 1024px) {

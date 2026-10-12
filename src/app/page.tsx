@@ -3,11 +3,14 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { PageMotion } from "@/components/Motion";
 import { ReefField } from "@/components/ReefField";
-import { ReefFilm } from "@/components/ReefFilm";
 import { Rise, ScrubWords } from "@/components/Type";
 import { Glyph } from "@/components/Logo";
 import { Chevron } from "@/components/Chevron";
 import { Faq } from "@/components/Faq";
+import { WebsiteWidget } from "@/components/widgets/WebsiteWidget";
+import { AppWidget } from "@/components/widgets/AppWidget";
+import { InvoiceWidget } from "@/components/widgets/InvoiceWidget";
+import w from "@/components/widgets/widgets.module.css";
 import { CtaBand } from "@/components/CtaBand";
 import { commitments, services, steps } from "@/lib/site";
 import { homeGraph, pageMetadata } from "@/lib/seo";
@@ -28,11 +31,11 @@ export default function Home() {
       <PageMotion />
       <Hero />
       <Manifesto />
-      <FilmScene />
+      <HandScene />
       <Services />
       <Marquee />
       <Process />
-      <Champions />
+      <Origin />
       <Commitments />
       <Faq />
       <CtaBand />
@@ -43,9 +46,10 @@ export default function Home() {
 function Hero() {
   return (
     <section className={`${s.hero} on-dark`} data-tone="dark" data-hero aria-labelledby="hero-title">
-      <ReefField className={s.field} fitAbove="[data-hero-copy]" />
+      <div className={s.bloom} data-hero-layer="0.22" aria-hidden="true" />
+      <ReefField className={s.field} layer="0.12" fitAbove="[data-hero-copy]" />
       <div className={`container ${s.heroCopy}`} data-hero-copy>
-        <h1 id="hero-title" className={`display ${s.heroTitle}`}>
+        <h1 id="hero-title" className={`display glitch ${s.heroTitle}`}>
           <span className={s.line}>
             <span>Software,</span>
           </span>{" "}
@@ -84,20 +88,14 @@ function Manifesto() {
   );
 }
 
-function FilmScene() {
+function HandScene() {
   return (
-    <section className={`${s.film} on-dark`} data-tone="dark" data-film aria-labelledby="film-title">
-      <div className={`container ${s.filmStage}`} data-pin>
-        <div className={s.filmCopy} data-film-copy>
-          <h2 id="film-title" className="headline">
-            Made for the hand.
-          </h2>
-        </div>
-        <div className={s.device} data-film-device>
-          <ReefFilm />
-          <span className={s.bezel} data-film-frame aria-hidden="true" />
-        </div>
-        <div className={`${s.filmCopy} ${s.filmAside}`} data-film-copy>
+    <section className={`${s.hand} on-dark`} data-tone="dark" aria-labelledby="hand-title">
+      <div className={`container ${s.handStage}`}>
+        <h2 id="hand-title" className={`headline ${s.handTitle}`} data-reveal>
+          Made for the hand.
+        </h2>
+        <div className={s.handAside} data-reveal>
           <p className="lede">
             Most of your customers will meet you on a phone. We design for that first: thumbs, small
             screens and patchy signal, then scale up to the desktop.
@@ -106,8 +104,81 @@ function FilmScene() {
             Mobile apps <Chevron />
           </Link>
         </div>
+        <AppDemo />
       </div>
     </section>
+  );
+}
+
+/** A light phone that cycles through three screens. Pure CSS: it pauses on hover or focus, and with reduced motion shows the first. */
+function AppDemo() {
+  return (
+    <div
+      className={`${w.widget} ${s.demo}`}
+      role="img"
+      aria-label="Preview of a restaurant booking app, then order tracking, then an invoice dashboard"
+      tabIndex={0}
+    >
+      <span className={w.island} aria-hidden="true" />
+      <div className={s.demoScreen} aria-hidden="true">
+        <div className={`${s.screen} ${s.screenBook}`}>
+          <p className={w.kicker}>Corail Kitchen</p>
+          <p className={s.demoTitle}>Book a table</p>
+          <ul className={s.demoChips}>
+            <li>Fri 14</li>
+            <li data-on>Sat 15</li>
+            <li>Sun 16</li>
+          </ul>
+          <ul className={s.demoSlots}>
+            {["18:30", "19:00", "19:30", "20:00", "20:30", "21:00"].map((t) => (
+              <li key={t} data-on={t === "19:30" || undefined}>
+                {t}
+              </li>
+            ))}
+          </ul>
+          <p className={w.kicker}>2 guests · lagoon terrace</p>
+          <span className={s.demoBtn}>Book a table</span>
+        </div>
+
+        <div className={`${s.screen} ${s.screenTrack}`}>
+          <p className={w.kicker}>Order 1042</p>
+          <p className={s.demoTitle}>On its way</p>
+          <div className={w.progress}>
+            <span style={{ transform: "scaleX(0.75)" }} />
+          </div>
+          <ul className={s.demoSteps}>
+            <li data-state="done">Confirmed</li>
+            <li data-state="done">Prepared</li>
+            <li data-state="now">Out for delivery</li>
+            <li>Delivered</li>
+          </ul>
+        </div>
+
+        <div className={`${s.screen} ${s.screenInvoices}`}>
+          <p className={w.kicker}>Invoices · this month</p>
+          <p className={s.demoTitle}>Rs 69,500 paid</p>
+          <div className={s.demoBars}>
+            {[100, 26, 15, 44, 20].map((h, i) => (
+              <span key={i} data-open={i === 1 || i === 2 || i === 4 || undefined} style={{ "--h": `${h}%` } as React.CSSProperties} />
+            ))}
+          </div>
+          <ul className={s.demoRows}>
+            <li>
+              <span>Lagoon Supplies</span>
+              <em>Paid</em>
+            </li>
+            <li>
+              <span>Port Louis Print</span>
+              <em data-open>Due</em>
+            </li>
+            <li>
+              <span>Moka Logistics</span>
+              <em data-open>Overdue</em>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -129,85 +200,26 @@ function Services() {
         <div className={s.bento} data-reveal="stagger">
           <article className={`${s.tile} ${s.tileWeb}`} data-spotlight>
             <TileText service={web} />
-            <div className={s.browser} aria-hidden="true">
-              <div className={s.browserBar}>
-                <span className={s.dots}>
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className={s.url}>yourcompany.mu</span>
-              </div>
-              <div className={s.browserBody}>
-                <div className={s.siteNav}>
-                  <b>Corail Kitchen</b>
-                  <span>Menu</span>
-                  <span>Visit</span>
-                  <span className={s.siteBtn}>Book</span>
-                </div>
-                <p className={s.siteHero}>Dinner by the lagoon, booked in seconds.</p>
-                <div className={s.siteRow}>
-                  <span />
-                  <span />
-                  <span />
-                </div>
-              </div>
+            <div className={s.mock}>
+              <WebsiteWidget />
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileApps} on-dark`} data-spotlight>
+          <article className={`${s.tile} ${s.tileApps}`} data-spotlight>
             <TileText service={apps} />
-            <div className={s.phone} aria-hidden="true">
-              <div className={s.phoneScreen}>
-                <span className={s.island} />
-                <p className={s.appLabel}>Order 1042</p>
-                <p className={s.appTitle}>On its way</p>
-                <div className={s.track}>
-                  <span />
-                </div>
-                <ul className={s.appSteps}>
-                  <li data-done>Confirmed</li>
-                  <li data-done>Prepared</li>
-                  <li data-now>Out for delivery</li>
-                  <li>Delivered</li>
-                </ul>
-              </div>
+            <div className={s.mock}>
+              <AppWidget />
             </div>
           </article>
 
           <article className={`${s.tile} ${s.tileSoftware}`} data-spotlight>
             <TileText service={software} />
-            <div className={s.dash} aria-hidden="true">
-              <div className={s.dashHead}>
-                <b>Invoices</b>
-                <span>This month</span>
-              </div>
-              <div className={s.bars}>
-                {[42, 64, 38, 80, 56, 92, 70].map((h, i) => (
-                  <span key={i} style={{ "--h": `${h}%`, "--i": i } as React.CSSProperties} />
-                ))}
-              </div>
-              <ul className={s.rows}>
-                <li>
-                  <span>Lagoon Supplies</span>
-                  <span>Rs 48,200</span>
-                  <em data-state="paid">Paid</em>
-                </li>
-                <li>
-                  <span>Port Louis Print</span>
-                  <span>Rs 12,950</span>
-                  <em data-state="due">Due</em>
-                </li>
-                <li>
-                  <span>Moka Logistics</span>
-                  <span>Rs 7,400</span>
-                  <em data-state="late">Overdue</em>
-                </li>
-              </ul>
+            <div className={s.mock}>
+              <InvoiceWidget />
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileSmall}`} data-spotlight>
+          <article className={`${s.tile} ${s.tileDesign}`} data-spotlight>
             <TileText service={design} />
             <div className={s.select} aria-hidden="true">
               <span className={s.selectBox}>
@@ -221,7 +233,7 @@ function Services() {
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileSmall}`} data-spotlight>
+          <article className={`${s.tile} ${s.tileCare}`} data-spotlight>
             <TileText service={care} />
             <div className={s.pulse} aria-hidden="true">
               {Array.from({ length: 30 }, (_, i) => (
@@ -299,32 +311,35 @@ function Process() {
   );
 }
 
-function Champions() {
+function Origin() {
   return (
-    <section className={`section on-dark ${s.champions}`} data-tone="dark" aria-labelledby="champions-title">
+    <section className={`section on-dark ${s.origin}`} data-tone="dark" aria-labelledby="origin-title">
       <div className="container">
         <header className={s.sectionHead}>
-          <Rise className="display" id="champions-title">
+          <Rise className="display" id="origin-title">
             We started by winning.
           </Rise>
           <p className="lede" data-reveal>
-            Black Reef began as a hackathon team at Middlesex University Mauritius. We took first
-            place at Hack the Campus, then decided to keep building, this time for clients.
+            Black Reef began as a hackathon team at Middlesex University Mauritius. We came second
+            at Hack the Campus and won first place at Finnovate Hackathon 2026, then decided to
+            keep building, this time for clients.
           </p>
         </header>
       </div>
-      <figure className={s.photo} data-clip>
-        <Image
-          src="/media/champions.webp"
-          alt="Three Black Reef founders in matching robes and straw hats holding the Hack the Campus champions trophy, next to a member of the judging panel."
-          width={1600}
-          height={900}
-          sizes="100vw"
-        />
+      <figure className={s.photo} data-reveal>
+        <div className={s.photoFrame} data-parallax-img>
+          <Image
+            src="/media/origin.webp"
+            alt="Four Black Reef founders smiling at a long table of laptops during a hackathon, with other teams working behind them."
+            width={1600}
+            height={900}
+            sizes="100vw"
+          />
+        </div>
       </figure>
       <div className="container">
         <p className={s.caption} data-reveal>
-          Hack the Campus champions, Middlesex University Mauritius.{" "}
+          Finnovate Hackathon 2026 winners.{" "}
           <Link href="/about" className="text-link">
             Meet the team <Chevron />
           </Link>

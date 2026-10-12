@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
-import { ReefFilm } from "@/components/ReefFilm";
+import { BrandMark } from "@/components/BrandMark";
 import { CtaBand } from "@/components/CtaBand";
 import { team } from "@/lib/site";
 import { aboutGraph, pageMetadata } from "@/lib/seo";
@@ -12,7 +12,7 @@ import s from "./about.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "About our team in Mauritius",
   description:
-    "Black Reef is a team of five builders in Mauritius who started as Hack the Campus champions at Middlesex University Mauritius and now build software for clients.",
+    "Black Reef is a team of five builders in Mauritius who started as Finnovate Hackathon 2026 winners and Hack the Campus runners-up and now build software for clients.",
   path: "/about",
 });
 
@@ -56,11 +56,13 @@ export default function AboutPage() {
             </Rise>
             <div data-reveal="stagger" className={s.paras}>
               <p>
-                Black Reef started as a student team at Middlesex University Mauritius. At Hack the
-                Campus we designed and built a working product against the clock and took first place.
+                Black Reef started as a student team at Middlesex University Mauritius. We came second
+                at Hack the Campus, a capture-the-flag competition, and won first place at Finnovate
+                Hackathon 2026, where we designed and built a working product against the clock in
+                72 hours.
               </p>
               <p>
-                What stayed with us was not the trophy. It was how much a small, focused team can
+                What stayed with us was not the placings. It was how much a small, focused team can
                 build when everyone owns their part. So we kept going, and set up Black Reef to do the
                 same work for businesses in Mauritius and beyond.
               </p>
@@ -70,8 +72,8 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className={s.filmWrap} data-reveal>
-            <ReefFilm className={s.film} />
+          <div className={s.markWrap} data-reveal data-drift="0.08">
+            <BrandMark className={s.mark} />
           </div>
         </div>
       </section>
@@ -89,7 +91,7 @@ export default function AboutPage() {
           </header>
           <ul className={s.team} data-reveal="stagger">
             {team.map((m) => (
-              <li key={m.name} className={s.member}>
+              <li key={m.name} className={s.member} data-drift={["0.03", "0.07", "0.03", "0.07", "0.03"][team.indexOf(m)] ?? "0.03"}>
                 <div className={s.portrait}>
                   <Image src={m.photo} alt={`${m.name}, ${m.role.toLowerCase()} of Black Reef`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
                   <Image

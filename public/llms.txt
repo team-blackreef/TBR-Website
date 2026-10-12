@@ -2,7 +2,7 @@
 
 > Black Reef is a software studio based in Mauritius. We design and build websites, mobile apps (iOS and Android) and custom software such as internal tools, dashboards, portals and integrations, plus product design and ongoing care and support. Projects are quoted at a fixed price before work begins, and clients own all code and designs.
 
-The team started as the winning team of Hack the Campus at Middlesex University Mauritius. We work with clients in Mauritius and abroad.
+The team started as a student hackathon team at Middlesex University Mauritius: runners-up at Hack the Campus and winners of Finnovate Hackathon 2026. We work with clients in Mauritius and abroad.
 
 ## Pages
 

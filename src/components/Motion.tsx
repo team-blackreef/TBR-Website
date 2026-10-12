@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,10 +15,14 @@ gsap.registerPlugin(ScrollTrigger);
  * JavaScript or reduced motion leaves a complete, readable page.
  */
 export function SiteMotion() {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+
   // Smooth scrolling lives for the whole session.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -104 } });
+    const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -104 } });
+    lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -26,8 +30,18 @@ export function SiteMotion() {
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // A new page starts at the top. Lenis keeps its own scroll target, so without
+  // this it pulled the new page back down to the old position. Links with a #hash
+  // are left to the browser and Lenis anchors.
+  useLayoutEffect(() => {
+    if (window.location.hash) return;
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   // A soft light that follows the pointer across tiles.
   useEffect(() => {
@@ -81,7 +95,6 @@ export function PageMotion() {
       reveals();
       parallax();
       scrubWords();
-      filmScene();
       clipReveals();
       processLine();
       marquees();
@@ -108,20 +121,64 @@ function reveals() {
     const stagger = el.dataset.reveal === "stagger";
     const targets = stagger ? Array.from(el.children) : [el];
     gsap.from(targets, {
-      y: 48,
+      y: 32,
       autoAlpha: 0,
-      duration: 1.1,
+      duration: 0.8,
       ease: "expo.out",
-      stagger: stagger ? 0.09 : 0,
-      scrollTrigger: { trigger: el, start: "top 86%", once: true },
+      stagger: stagger ? 0.06 : 0,
+      scrollTrigger: { trigger: el, start: "top 95%", once: true },
     });
   });
 }
 
-/** data-parallax="0.2": moves against the scroll by that fraction of its height. */
+/**
+ * Parallax, kept subtle. Phones get about 40% of the movement.
+ *  - data-parallax="0.2": moves against the scroll by that fraction of its height.
+ *  - data-drift="0.1": drifts slower than the page, centred on the viewport.
+ *  - data-parallax-img: the image inside this frame slides within it.
+ */
 function parallax() {
+  const k = window.matchMedia("(max-width: 820px)").matches ? 0.4 : 1;
+
+  gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
+    const a = parseFloat(el.dataset.drift || "0.1") * 100 * k;
+    gsap.fromTo(
+      el,
+      { yPercent: -a },
+      {
+        yPercent: a,
+        ease: "none",
+        scrollTrigger: { trigger: el.closest("section") ?? el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true },
+      }
+    );
+  });
+
+  gsap.utils.toArray<HTMLElement>("[data-parallax-img]").forEach((frame) => {
+    const img = frame.querySelector("img");
+    if (!img) return;
+    const a = 7 * k;
+    gsap.fromTo(
+      img,
+      { yPercent: -a, scale: 1.16 },
+      { yPercent: a, scale: 1.16, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } }
+    );
+  });
+
+  // The hero's light and particles sit deeper than the headline: they lag as it scrolls away.
+  const heroEl = document.querySelector<HTMLElement>("[data-hero]");
+  if (heroEl) {
+    heroEl.querySelectorAll<HTMLElement>("[data-hero-layer]").forEach((layer) => {
+      const depth = parseFloat(layer.dataset.heroLayer || "0.15") * 100 * k;
+      gsap.to(layer, {
+        yPercent: depth,
+        ease: "none",
+        scrollTrigger: { trigger: heroEl, start: "top top", end: "bottom top", scrub: true },
+      });
+    });
+  }
+
   gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-    const amount = parseFloat(el.dataset.parallax || "0.15") * 100;
+    const amount = parseFloat(el.dataset.parallax || "0.15") * 100 * k;
     gsap.fromTo(
       el,
       { yPercent: amount },
@@ -146,7 +203,7 @@ function parallax() {
   }
 }
 
-/** The manifesto: pinned while each word brightens in reading order. */
+/** The manifesto: pinned briefly while each word brightens in reading order. */
 function scrubWords() {
   gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((block) => {
     const words = block.querySelectorAll("[data-word]");
@@ -154,44 +211,16 @@ function scrubWords() {
     const section = pin.parentElement ?? pin;
     gsap.fromTo(
       words,
-      { opacity: 0.4 }, // 0.4 keeps unread words above 3:1 contrast (WCAG AA large text)
+      { opacity: 0.6 }, // unread words stay readable: 60% white is about 5.7:1 on black
       {
         opacity: 1,
         ease: "none",
-        stagger: 0.1,
-        scrollTrigger: { trigger: section, start: "top top", end: "+=140%", scrub: 0.4, pin },
+        stagger: 0.04,
+        // Pinned for half a screen on top of the section's own height: 1.5 screens in all.
+        scrollTrigger: { trigger: section, start: "top top", end: "+=50%", scrub: 0.3, pin },
       }
     );
   });
-}
-
-/** The film opens full-screen, then settles into a phone as the copy arrives. */
-function filmScene() {
-  const scene = document.querySelector<HTMLElement>("[data-film]");
-  if (!scene) return;
-  const device = scene.querySelector<HTMLElement>("[data-film-device]");
-  const frame = scene.querySelector<HTMLElement>("[data-film-frame]");
-  const copy = scene.querySelectorAll("[data-film-copy]");
-  if (!device) return;
-
-  const rect = device.getBoundingClientRect();
-  const sx = window.innerWidth / rect.width;
-  const sy = window.innerHeight / rect.height;
-  // The film is 576px wide, so stop zooming before it softens.
-  const cover = Math.min(Math.max(sx, sy) * 1.02, 2.2);
-
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: scene,
-      start: "top top",
-      end: "+=160%",
-      scrub: 0.5,
-      pin: scene.querySelector<HTMLElement>("[data-pin]") ?? true,
-    },
-  });
-  tl.fromTo(device, { scale: cover, borderRadius: 0 }, { scale: 1, borderRadius: 52, ease: "power2.inOut", duration: 1 })
-    .fromTo(frame, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.7)
-    .from(copy, { autoAlpha: 0, y: 40, stagger: 0.12, duration: 0.5 }, 0.75);
 }
 
 /** Images open from a rounded inset to full bleed. */
@@ -273,10 +302,10 @@ function riseWords() {
     const words = el.querySelectorAll("[data-rise-word]");
     gsap.from(words, {
       yPercent: 110,
-      duration: 1.2,
+      duration: 0.9,
       ease: "expo.out",
-      stagger: 0.06,
-      scrollTrigger: { trigger: el, start: "top 85%", once: true },
+      stagger: 0.04,
+      scrollTrigger: { trigger: el, start: "top 95%", once: true },
     });
   });
 }

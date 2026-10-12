@@ -1,7 +1,7 @@
 .band {
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid var(--hairline-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 .inner {
@@ -33,14 +33,12 @@
   top: 50%;
   width: min(62vw, 640px);
   margin-top: max(-31vw, -320px);
-  opacity: 0.14;
+  opacity: 0.2;
   pointer-events: none;
 }
 
-.badge img {
+.badge > span {
   width: 100%;
-  height: auto;
-  filter: invert(1);
 }
 
 @media (max-width: 820px) {

@@ -5,17 +5,26 @@ import { GLYPH_BOX, GLYPH_PATH } from "./Logo";
 
 /**
  * "A reef isn't one thing. It's thousands of small things."
- * Thousands of grains drift in and settle into the reef glyph, breathe, scatter
- * from the pointer, and drift apart again as the hero scrolls away.
- * Reduced motion draws the settled glyph once and stops.
+ * Thousands of grains of light drift in and settle into the reef glyph, then
+ * the glyph shrinks into the round Team Black Reef badge (the grains settle
+ * to solid white). They scatter from the pointer and drift apart as the hero scrolls
+ * away. Reduced motion draws the finished badge once and stops.
  */
+const BADGE_SRC = "/brand/badge.png"; // black shapes on transparent; only the alpha is used
+const BADGE_RIM = 0.52; // fraction of the badge radius where rim, text and ring start
+const BRAND = [255, 255, 255] as const; // the logo is white: keep in step with --brand
+const MORPH_AT = 4200; // ms after start when the glyph begins to become the badge
+const MORPH_FOR = 2400;
 export function ReefField({
   className,
+  layer,
   focusY = 0.5,
   fill = 0.86,
   fitAbove,
 }: {
   className?: string;
+  /** Parallax depth for the hero (see Motion.tsx data-hero-layer). */
+  layer?: string;
   /**
    * Selector for an element in the same section (e.g. the hero copy). When set,
    * the glyph is sized and centred in the free band between the nav and that
@@ -43,8 +52,11 @@ export function ReefField({
     let n = 0;
     // Struct-of-arrays: position, velocity, home, and per-grain character.
     let x = new Float32Array(0);
-    let y = x, vx = x, vy = x, hx = x, hy = x, k = x, a = x, s = x, ph = x, dx = x, dy = x;
-    let free = new Uint8Array(0);
+    let y = x, vx = x, vy = x, hx = x, hy = x, bx = x, by = x, k = x, a = x, s = x, ph = x, dx = x, dy = x;
+    let glyphN = 0; // particles [0, glyphN) form the glyph, the rest form the badge rim
+    let badge: HTMLImageElement | null = null;
+    // The rim and lettering, drawn crisp over the grains once they settle.
+    let rim: { c: HTMLCanvasElement; x: number; y: number; d: number } | null = null;
 
     const pointer = { x: -9999, y: -9999 };
     let scatter = 0;
@@ -62,13 +74,47 @@ export function ReefField({
       o.translate(0, GLYPH_BOX.h);
       o.scale(0.1, -0.1);
       o.fill(new Path2D(GLYPH_PATH));
-      const data = o.getImageData(0, 0, off.width, off.height).data;
+      return scatterIn(o.getImageData(0, 0, off.width, off.height), count, () => true);
+    }
+
+    /** Rim, lettering and ring of the badge, as points in a d x d box. */
+    function sampleBadge(d: number, count: number) {
+      if (!badge) return [];
+      const off = document.createElement("canvas");
+      off.width = off.height = Math.ceil(d);
+      const o = off.getContext("2d", { willReadFrequently: true })!;
+      const ih = d * (badge.naturalHeight / badge.naturalWidth);
+      o.drawImage(badge, 0, (d - ih) / 2, d, ih);
+      const r = d / 2;
+      return scatterIn(o.getImageData(0, 0, off.width, off.height), count, (px, py) =>
+        Math.hypot(px - r, py - r) > r * BADGE_RIM,
+      );
+    }
+
+    /** The badge's rim and lettering as a white, pixel-sharp layer (the inner disc is cut out). */
+    function makeRim(d: number, x: number, y: number) {
+      const c = document.createElement("canvas");
+      c.width = c.height = Math.round(d * dpr);
+      const o = c.getContext("2d")!;
+      const ih = c.width * (badge!.naturalHeight / badge!.naturalWidth);
+      o.drawImage(badge!, 0, (c.width - ih) / 2, c.width, ih);
+      o.globalCompositeOperation = "destination-out";
+      o.beginPath();
+      o.arc(c.width / 2, c.width / 2, (c.width / 2) * BADGE_RIM, 0, Math.PI * 2);
+      o.fill();
+      o.globalCompositeOperation = "source-in";
+      o.fillStyle = "#fff";
+      o.fillRect(0, 0, c.width, c.width);
+      return { c, x, y, d };
+    }
+
+    function scatterIn(img: ImageData, count: number, ok: (px: number, py: number) => boolean) {
       const pts: number[] = [];
-      let guard = count * 30;
+      let guard = count * 40;
       while (pts.length < count * 2 && guard-- > 0) {
-        const px = Math.random() * off.width;
-        const py = Math.random() * off.height;
-        if (data[((py | 0) * off.width + (px | 0)) * 4 + 3] > 128) pts.push(px, py);
+        const px = Math.random() * img.width;
+        const py = Math.random() * img.height;
+        if (img.data[((py | 0) * img.width + (px | 0)) * 4 + 3] > 128 && ok(px, py)) pts.push(px, py);
       }
       return pts;
     }
@@ -98,37 +144,60 @@ export function ReefField({
       const gw = gh * (GLYPH_BOX.w / GLYPH_BOX.h);
       const ox = (W - gw) / 2;
       const oy = Math.max(8, bandTop + bandH * centre - gh / 2);
+      const cx = W / 2;
+      const cy = oy + gh / 2;
 
-      const glyphCount = Math.round(Math.min(4200, Math.max(1500, (gw * gh) / 18)));
-      const freeCount = Math.round(glyphCount * 0.12);
-      const pts = sampleGlyph(gw, gh, glyphCount);
-      const g = pts.length / 2;
-      n = g + freeCount;
+      // The badge is a circle in the same band; its glyph is about 40% of its width.
+      const D = Math.min(bandH * share, W * 0.82, gh * 1.15);
+      const bgw = D * 0.4;
+      const bgh = bgw * (GLYPH_BOX.h / GLYPH_BOX.w);
+
+      // Fewer grains on small screens.
+      const small = W < 640;
+      const cap = small ? 3000 : 6500;
+      const glyphCount = Math.round(Math.min(cap, Math.max(1200, (gw * gh) / 11)));
+      const gp = sampleGlyph(gw, gh, glyphCount);
+      const bgp = sampleGlyph(bgw, bgh, gp.length / 2);
+      const rp = sampleBadge(D, Math.round(glyphCount * (small ? 1.1 : 1.3)));
+      rim = badge ? makeRim(D, cx - D / 2, cy - D / 2) : null;
+      glyphN = gp.length / 2;
+      const ringN = badge ? rp.length / 2 : Math.round(glyphCount * 0.12);
+      n = glyphN + ringN;
 
       const old = { x, y };
       x = new Float32Array(n); y = new Float32Array(n);
       vx = new Float32Array(n); vy = new Float32Array(n);
       hx = new Float32Array(n); hy = new Float32Array(n);
+      bx = new Float32Array(n); by = new Float32Array(n);
       k = new Float32Array(n); a = new Float32Array(n);
       s = new Float32Array(n); ph = new Float32Array(n);
       dx = new Float32Array(n); dy = new Float32Array(n);
-      free = new Uint8Array(n);
 
-      const cx = W / 2;
-      const cy = oy + gh / 2;
       const reach = Math.hypot(W, H) * 0.6;
+      const bcx = cx - D / 2;
+      const bcy = cy - D / 2;
 
       for (let i = 0; i < n; i++) {
-        const isFree = i >= g;
-        free[i] = isFree ? 1 : 0;
-        hx[i] = isFree ? Math.random() * W : ox + pts[i * 2];
-        hy[i] = isFree ? Math.random() * H : oy + pts[i * 2 + 1];
+        const isGlyph = i < glyphN;
+        if (isGlyph) {
+          hx[i] = ox + gp[i * 2];
+          hy[i] = oy + gp[i * 2 + 1];
+          bx[i] = cx - bgw / 2 + bgp[i * 2];
+          by[i] = cy - bgh / 2 + bgp[i * 2 + 1];
+        } else {
+          const j = i - glyphN;
+          // Until they become the rim, these drift as a loose haze.
+          hx[i] = Math.random() * W;
+          hy[i] = Math.random() * H;
+          bx[i] = badge ? bcx + rp[j * 2] : hx[i];
+          by[i] = badge ? bcy + rp[j * 2 + 1] : hy[i];
+        }
         k[i] = 0.018 + Math.random() * 0.04;
-        a[i] = isFree ? 0.15 + Math.random() * 0.35 : 0.45 + Math.random() * 0.55;
-        s[i] = Math.random() < 0.08 ? 2 : Math.random() < 0.5 ? 1.4 : 1;
+        a[i] = isGlyph ? 0.85 + Math.random() * 0.15 : 0.7 + Math.random() * 0.3;
+        s[i] = Math.random() < 0.15 ? 2.6 : Math.random() < 0.6 ? 2 : 1.5;
         ph[i] = Math.random() * Math.PI * 2;
         // Direction each grain flies when the hero scrolls away.
-        const ang = Math.atan2(hy[i] - cy, hx[i] - cx) + (Math.random() - 0.5) * 0.9;
+        const ang = Math.atan2(by[i] - cy, bx[i] - cx) + (Math.random() - 0.5) * 0.9;
         const dist = reach * (0.3 + Math.random() * 0.9);
         dx[i] = Math.cos(ang) * dist;
         dy[i] = Math.sin(ang) * dist - H * 0.15;
@@ -137,8 +206,8 @@ export function ReefField({
           x[i] = old.x[i];
           y[i] = old.y[i];
         } else if (reduced) {
-          x[i] = hx[i];
-          y[i] = hy[i];
+          x[i] = bx[i];
+          y[i] = by[i];
         } else {
           // Start as a loose cloud spread well beyond the glyph.
           const r = reach * (0.35 + Math.random() * 0.75);
@@ -151,22 +220,35 @@ export function ReefField({
 
     function draw(time: number) {
       ctx!.clearRect(0, 0, W, H);
-      ctx!.fillStyle = "#fff";
+      ctx!.globalCompositeOperation = "source-over";
       const t = time / 1000;
       const ramp = Math.min(1, (time - start) / 2600);
+      const raw = reduced ? 1 : Math.min(1, Math.max(0, (time - start - MORPH_AT) / MORPH_FOR));
+      const m = raw * raw * (3 - 2 * raw); // smoothstep: glyph -> badge
       const sc = scatter * scatter;
       const R = Math.max(70, W * 0.08);
       const R2 = R * R;
+      // Grains brighten to solid white as they settle: the glyph first, the rim as it forms.
+      const mix = (u: number) =>
+        `rgb(${Math.round(255 + (BRAND[0] - 255) * u)},${Math.round(255 + (BRAND[1] - 255) * u)},${Math.round(255 + (BRAND[2] - 255) * u)})`;
+      const glyphColour = mix(Math.min(1, ramp * ramp));
+      const rimColour = mix(m);
 
       for (let i = 0; i < n; i++) {
+        const isGlyph = i < glyphN;
+        if (i === 0) ctx!.fillStyle = glyphColour;
+        else if (i === glyphN) ctx!.fillStyle = rimColour;
         let tx: number;
         let ty: number;
-        if (free[i]) {
-          tx = hx[i] + Math.sin(t * 0.15 + ph[i]) * 30;
-          ty = hy[i] + Math.cos(t * 0.12 + ph[i]) * 22;
+        if (isGlyph) {
+          tx = hx[i] + (bx[i] - hx[i]) * m + Math.sin(t * 0.9 + ph[i]) * 0.9 + dx[i] * sc;
+          ty = hy[i] + (by[i] - hy[i]) * m + Math.cos(t * 0.7 + ph[i]) * 0.9 + dy[i] * sc;
         } else {
-          tx = hx[i] + Math.sin(t * 0.9 + ph[i]) * 0.9 + dx[i] * sc;
-          ty = hy[i] + Math.cos(t * 0.7 + ph[i]) * 0.9 + dy[i] * sc;
+          // The haze drifts, then each grain takes its place on the rim.
+          const driftX = hx[i] + Math.sin(t * 0.15 + ph[i]) * 30;
+          const driftY = hy[i] + Math.cos(t * 0.12 + ph[i]) * 22;
+          tx = driftX + (bx[i] - driftX) * m + dx[i] * sc;
+          ty = driftY + (by[i] - driftY) * m + dy[i] * sc;
         }
 
         const kk = k[i] * (0.35 + ramp * 0.65);
@@ -188,10 +270,22 @@ export function ReefField({
         x[i] += vx[i];
         y[i] += vy[i];
 
-        ctx!.globalAlpha = a[i] * (free[i] ? 1 : 1 - sc * 0.6);
+        ctx!.globalAlpha = a[i] * (1 - sc * 0.6);
         ctx!.fillRect(x[i], y[i], s[i], s[i]);
       }
       ctx!.globalAlpha = 1;
+      ctx!.globalCompositeOperation = "source-over";
+
+      // Once the grains have settled the rim and lettering sharpen, so the badge reads clearly.
+      if (rim) {
+        const k = Math.min(1, Math.max(0, (m - 0.55) / 0.45));
+        const a = k * k * 0.95 * (1 - Math.min(1, scatter * 1.6));
+        if (a > 0.01) {
+          ctx!.globalAlpha = a;
+          ctx!.drawImage(rim.c, rim.x, rim.y, rim.d, rim.d);
+          ctx!.globalAlpha = 1;
+        }
+      }
     }
 
     function loop(time: number) {
@@ -213,6 +307,16 @@ export function ReefField({
 
     build(false);
     if (reduced) draw(0);
+
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (cancelled) return;
+      badge = img;
+      build(!reduced);
+      if (reduced) draw(0);
+    };
+    img.src = BADGE_SRC;
 
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : pause()));
     io.observe(canvas);
@@ -250,6 +354,7 @@ export function ReefField({
     onScroll();
 
     return () => {
+      cancelled = true;
       pause();
       io.disconnect();
       ro.disconnect();
@@ -261,5 +366,5 @@ export function ReefField({
     };
   }, [focusY, fill, fitAbove]);
 
-  return <canvas ref={ref} className={className} aria-hidden="true" />;
+  return <canvas ref={ref} className={className} data-hero-layer={layer} aria-hidden="true" />;
 }

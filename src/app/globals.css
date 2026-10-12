@@ -1,15 +1,18 @@
 :root {
-  --black: #000;
-  --white: #fff;
-  --mist: #f5f5f7;
-  --ink: #1d1d1f;
-  --graphite: #6e6e73;
-  --graphite-mist: #616166;
-  --silver: #a1a1a6;
-  --hairline: rgba(0, 0, 0, 0.1);
-  --hairline-dark: rgba(255, 255, 255, 0.16);
-  --link: #0066cc;
-  --link-dark: #2997ff;
+  /* The reel palette: black, with white used as light. Hierarchy is opacity. */
+  --bg: #000;
+  --fg: #fff;
+  --fg-muted: rgba(255, 255, 255, 0.74); /* 11:1 on black */
+  --fg-faint: rgba(255, 255, 255, 0.6); /* 7.4:1 on black */
+  --line: rgba(255, 255, 255, 0.16);
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --brand: #fff; /* every use of the logo: nav, hero, footer, marquee, favicon. Black, white and greys only. */
+  --error: #fff; /* errors are marked by text and an underline, not colour */
+
+  --glow-sm: 0 0 12px rgba(255, 255, 255, 0.35);
+  --glow-md: 0 0 28px rgba(255, 255, 255, 0.28), 0 0 80px rgba(255, 255, 255, 0.12);
+  --glow-text: 0 0 0.3em rgba(255, 255, 255, 0.14);
 
   --gutter: clamp(16px, 4vw, 40px);
   --measure: 1180px;
@@ -18,6 +21,7 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --font: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 }
 
 *,
@@ -41,8 +45,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--black);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.5;
@@ -53,7 +57,7 @@ body {
 }
 
 main {
-  background: var(--white);
+  background: var(--bg);
 }
 
 img,
@@ -98,18 +102,18 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--link);
+  outline: 2px solid var(--fg);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 .on-dark :focus-visible {
-  outline-color: var(--link-dark);
+  outline-color: var(--fg);
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--fg);
+  color: var(--fg);
 }
 
 /* Layout */
@@ -126,65 +130,123 @@ select {
 }
 
 .on-dark {
-  background: var(--black);
-  color: var(--white);
+  background: var(--bg);
+  color: var(--fg);
 }
 
 .on-mist {
-  background: var(--mist);
+  background: var(--surface);
 }
 
-/* Type. Archivo's width axis carries the brand: expanded for display, normal for reading. */
+/* Type. Archivo carries the reading; Unbounded (very heavy, rounded) carries
+   the headlines, always uppercase. */
 
 .display,
 .headline,
 .title {
-  font-weight: 800;
-  font-variation-settings: "wdth" 118;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .display {
-  font-size: clamp(3rem, 8.6vw, 7.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.75rem, 4.2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .headline {
-  font-size: clamp(2.375rem, 5.6vw, 4.5rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
 }
 
 .title {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* A faint ink bleed on the hero headline only (the #ink filter lives in
+   layout.tsx). Pure SVG filter, no JS, off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .glitch {
+    filter: url(#ink);
+  }
 }
 
 .lede {
   font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
   line-height: 1.4;
   letter-spacing: -0.01em;
-  color: var(--graphite);
+  color: var(--fg-muted);
   max-width: 34em;
   text-wrap: pretty;
 }
 
-.on-dark .lede {
-  color: var(--silver);
-}
-
-.on-mist .lede {
-  color: var(--graphite-mist);
-}
-
 .muted {
-  color: var(--graphite);
+  color: var(--fg-muted);
 }
 
-.on-dark .muted {
-  color: var(--silver);
+/* Light, grain and bloom */
+
+.glow {
+  text-shadow: var(--glow-text);
+}
+
+.glow-box {
+  box-shadow: var(--glow-md);
+}
+
+/* A fixed film-grain veil over the whole page. The texture is a tiny inline
+   SVG noise tile, so it costs no request. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grain {
+    animation: grain 0.9s steps(6) infinite;
+  }
+}
+
+@keyframes grain {
+  0% { background-position: 0 0; }
+  20% { background-position: -40px 25px; }
+  40% { background-position: 30px -50px; }
+  60% { background-position: -70px -20px; }
+  80% { background-position: 50px 60px; }
+  100% { background-position: 0 0; }
+}
+
+/* The Team Black Reef badge, filled with the brand colour (white). */
+.brand-mark {
+  display: block;
+  aspect-ratio: 1206 / 1187;
+  background: var(--brand);
+  -webkit-mask: url("/brand/badge.svg") center / contain no-repeat;
+  mask: url("/brand/badge.svg") center / contain no-repeat;
+}
+
+.brand-mark-glow {
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.4));
+}
+
+/* A radial bloom behind a hero or key moment. */
+.bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 45% at 50% 42%, rgba(255, 255, 255, 0.13), transparent 70%);
 }
 
 /* Buttons and links */
@@ -214,52 +276,40 @@ select {
 }
 
 .btn-solid {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: var(--glow-sm);
 }
 
 .btn-solid:hover {
-  background: #3a3a3c;
-}
-
-.on-dark .btn-solid {
-  background: var(--white);
-  color: var(--black);
-}
-
-.on-dark .btn-solid:hover {
-  background: #d9d9de;
+  background: #e6e6e6;
+  box-shadow: var(--glow-md);
 }
 
 .btn-outline {
   background: transparent;
-  color: inherit;
-  box-shadow: inset 0 0 0 1.5px currentColor;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
 }
 
 .btn-outline:hover {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-.on-dark .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1.5px var(--fg), var(--glow-sm);
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--link);
-  font-weight: 500;
-}
-
-.on-dark .text-link {
-  color: var(--link-dark);
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 4px;
 }
 
 .text-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--fg);
 }
 
 .text-link svg {
@@ -286,8 +336,8 @@ select {
   z-index: 100;
   padding: 10px 16px;
   border-radius: 999px;
-  background: var(--white);
-  color: var(--black);
+  background: var(--fg);
+  color: var(--bg);
   font-weight: 600;
   transform: translateY(-150%);
 }
@@ -312,8 +362,9 @@ select {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  /* Padding keeps the glow from being clipped to the mask edge. */
+  padding: 0.12em 0.3em 0.2em;
+  margin: -0.12em -0.3em -0.2em;
 }
 
 .rise-mask > span {
@@ -333,7 +384,7 @@ select {
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.14),
     transparent 60%
   );
   opacity: 0;
