@@ -124,16 +124,17 @@
 .values {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(24px, 4vw, 56px);
+  gap: 20px;
 }
 
 .values li {
   display: grid;
   gap: 14px;
   align-content: start;
-  padding-top: 28px;
-  border-top: 1px solid var(--fg);
-  box-shadow: 0 -8px 24px -12px rgba(255, 255, 255, 0.35);
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 @media (max-width: 1024px) {
