@@ -191,5 +191,11 @@ export const team: readonly Member[] = [
     role: "Co-founder",
     photo: "/team/kshitij.webp",
   },
-  { name: "Oleg", role: "Co-founder", photo: "/team/oleg.webp" },
+  {
+    name: "Oleg",
+    fullName: "Oleg Narainen",
+    linkedin: "https://www.linkedin.com/in/oleg-narainen-071123365/",
+    role: "Co-founder",
+    photo: "/team/oleg.webp",
+  },
 ];
