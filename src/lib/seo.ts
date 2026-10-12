@@ -17,7 +17,7 @@ export const lastModified = {
 type Path = keyof typeof lastModified;
 
 const ogImage = {
-  url: "/og.png",
+  url: "/og.png?v=2",
   width: 1200,
   height: 630,
   alt: "Team Black Reef, a software studio in Mauritius",
@@ -67,7 +67,7 @@ export const siteGraph = {
       legalName: site.legalName,
       url: site.url,
       logo: `${site.url}/brand/badge.png`,
-      image: `${site.url}/og.png`,
+      image: `${site.url}/og.png?v=2`,
       email: site.email,
       description: site.description,
       slogan: "Software, built properly.",
