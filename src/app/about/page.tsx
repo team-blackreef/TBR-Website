@@ -12,7 +12,7 @@ import s from "./about.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "About our team in Mauritius",
   description:
-    "Black Reef is a team of five builders in Mauritius who started as Finnovate Hackathon 2026 winners and Hack the Campus runners-up and now build software for clients.",
+    "Team Black Reef is a team of five builders in Mauritius who started as Finnovate Hackathon 2026 winners and Hack the Campus runners-up and now build software for clients.",
   path: "/about",
 });
 
@@ -56,14 +56,14 @@ export default function AboutPage() {
             </Rise>
             <div data-reveal="stagger" className={s.paras}>
               <p>
-                Black Reef started as a student team at Middlesex University Mauritius. We came second
+                Team Black Reef started as a student team at Middlesex University Mauritius. We came second
                 at Hack the Campus, a capture-the-flag competition, and won first place at Finnovate
                 Hackathon 2026, where we designed and built a working product against the clock in
                 72 hours.
               </p>
               <p>
                 What stayed with us was not the placings. It was how much a small, focused team can
-                build when everyone owns their part. So we kept going, and set up Black Reef to do the
+                build when everyone owns their part. So we kept going, and set up Team Black Reef to do the
                 same work for businesses in Mauritius and beyond.
               </p>
               <p>
@@ -85,7 +85,7 @@ export default function AboutPage() {
               The team.
             </Rise>
             <p className="lede" data-reveal>
-              Every project is designed and built by the founders. When you work with Black Reef,
+              Every project is designed and built by the founders. When you work with Team Black Reef,
               these are the people you work with.
             </p>
           </header>
@@ -93,7 +93,7 @@ export default function AboutPage() {
             {team.map((m) => (
               <li key={m.name} className={s.member} data-drift={["0.03", "0.07", "0.03", "0.07", "0.03"][team.indexOf(m)] ?? "0.03"}>
                 <div className={s.portrait}>
-                  <Image src={m.photo} alt={`${m.fullName ?? m.name}, ${m.role.toLowerCase()} of Black Reef`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
+                  <Image src={m.photo} alt={`${m.fullName ?? m.name}, ${m.role.toLowerCase()} of Team Black Reef`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
                   <Image
                     className={s.color}
                     src={m.photo.replace(".webp", "-color.webp")}

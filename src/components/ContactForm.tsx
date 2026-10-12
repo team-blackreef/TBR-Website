@@ -172,7 +172,7 @@ export function ContactForm() {
       <label className={styles.consent}>
         <input type="checkbox" name="consent" required {...field("consent")} />
         <span>
-          Black Reef may use these details to reply to this enquiry, as described in the{" "}
+          Team Black Reef may use these details to reply to this enquiry, as described in the{" "}
           <Link href="/privacy" className="text-link">
             privacy policy
           </Link>

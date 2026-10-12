@@ -20,7 +20,7 @@ const ogImage = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Black Reef, a software studio in Mauritius",
+  alt: "Team Black Reef, a software studio in Mauritius",
 };
 
 export function pageMetadata({
@@ -63,7 +63,7 @@ export const siteGraph = {
       "@type": "ProfessionalService",
       "@id": orgId,
       name: site.name,
-      alternateName: ["Team Black Reef", "Black Reef Mauritius"],
+      alternateName: ["Black Reef", "TeamBlackReef", "Black Reef Mauritius"],
       legalName: site.legalName,
       url: site.url,
       logo: `${site.url}/brand/badge.png`,
@@ -132,7 +132,7 @@ function webPage(type: string, name: string, path: Path, extra: object = {}) {
 export const homeGraph = {
   "@context": "https://schema.org",
   "@graph": [
-    webPage("WebPage", "Black Reef", "/"),
+    webPage("WebPage", "Team Black Reef", "/"),
     {
       "@type": "FAQPage",
       mainEntity: faqs.map((f) => ({

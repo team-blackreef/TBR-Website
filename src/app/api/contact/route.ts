@@ -42,7 +42,7 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   if (origin && host && originHost(origin) !== host) {
-    return json({ error: "This form can only be sent from the Black Reef website." }, 403);
+    return json({ error: "This form can only be sent from the Team Black Reef website." }, 403);
   }
 
   if (!request.headers.get("content-type")?.includes("application/json")) {
