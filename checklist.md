@@ -101,7 +101,7 @@ contact form.
       have someone qualified confirm it before launch, and confirm the 24-month
       retention period and the email provider's transfer safeguards.
 - [ ] **Company details in the footer**: `src/lib/site.ts` holds `legalName`
-      ("Team BlackReef Ltd") and an empty `brn`. Once the company is
+      ("Black Reef Ltd", to confirm) and an empty `brn`. Once the company is
       registered, fill in the Business Registration Number; the footer then
       switches from "Based in Mauritius" to "Registered in Mauritius, BRN …".
 - [ ] **Register with the Data Protection Office** if the company is required
