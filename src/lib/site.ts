@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Team BlackReef",
-  legalName: "Black Reef Ltd", // TODO: confirm once registration with the CBRD is complete
+  legalName: "Team BlackReef Ltd",
   brn: "", // TODO: Business Registration Number, shown in the footer once issued
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   email: "contact@teamblackreef.com",
