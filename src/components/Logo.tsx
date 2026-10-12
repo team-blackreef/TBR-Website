@@ -3,7 +3,7 @@ export const GLYPH_PATH =
 // Path coordinates are potrace units: draw with translate(0 636) scale(.1 -.1) in a 586x636 box.
 export const GLYPH_BOX = { w: 586, h: 636 } as const;
 
-// The reef glyph from the Black Reef badge, traced to a single path.
+// The reef glyph from the Team BlackReef badge, traced to a single path.
 export function Glyph({ className, title }: { className?: string; title?: string }) {
   return (
     <svg

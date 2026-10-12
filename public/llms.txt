@@ -1,6 +1,6 @@
-# Team Black Reef
+# Team BlackReef
 
-> Team Black Reef is a software studio based in Mauritius. We design and build websites, mobile apps (iOS and Android) and custom software such as internal tools, dashboards, portals and integrations, plus product design and ongoing care and support. Projects are quoted at a fixed price before work begins, and clients own all code and designs.
+> Team BlackReef is a software studio based in Mauritius. We design and build websites, mobile apps (iOS and Android) and custom software such as internal tools, dashboards, portals and integrations, plus product design and ongoing care and support. Projects are quoted at a fixed price before work begins, and clients own all code and designs.
 
 The team started as a student hackathon team at Middlesex University Mauritius: runners-up at Hack the Campus and winners of Finnovate Hackathon 2026. We work with clients in Mauritius and abroad.
 
@@ -8,7 +8,7 @@ The team started as a student hackathon team at Middlesex University Mauritius: 
 
 - [Home](/): overview, how a project runs, commitments and FAQ
 - [Services](/services): websites, mobile apps, custom software, product design, care and support, and the two ways to work with us
-- [About](/about): the team and how Team Black Reef started
+- [About](/about): the team and how Team BlackReef started
 - [Contact](/contact): start a project; replies within one business day
 - [Privacy policy](/privacy): what personal data we collect and why
 

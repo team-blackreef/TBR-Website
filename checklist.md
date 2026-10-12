@@ -1,6 +1,6 @@
-# Black Reef website: launch checklist
+# Team BlackReef website: launch checklist
 
-Security, compliance and launch-readiness for the Black Reef company site
+Security, compliance and launch-readiness for the Team BlackReef company site
 (Next.js 16, App Router, statically prerendered). Each item gives its current
 state and the date it was last checked against the code or a running build.
 Tick an item only when it is satisfied. Re-check anything marked
@@ -101,7 +101,7 @@ contact form.
       have someone qualified confirm it before launch, and confirm the 24-month
       retention period and the email provider's transfer safeguards.
 - [ ] **Company details in the footer**: `src/lib/site.ts` holds `legalName`
-      ("Black Reef Ltd", to confirm) and an empty `brn`. Once the company is
+      ("Team BlackReef Ltd") and an empty `brn`. Once the company is
       registered, fill in the Business Registration Number; the footer then
       switches from "Based in Mauritius" to "Registered in Mauritius, BRN …".
 - [ ] **Register with the Data Protection Office** if the company is required
@@ -118,7 +118,7 @@ contact form.
 - [x] **Fonts load without a flash**: Archivo (with its width axis) and
       Unbounded (800/900, headlines) are self-hosted at build time by
       `next/font/google` with metric-matched fallback. No CSP change needed.
-- [x] **Unique page titles**: template `"%s | Black Reef"`; the home page uses
+- [x] **Unique page titles**: template `"%s | Team BlackReef"`; the home page uses
       an absolute title. Checked in the rendered HTML for all five pages. Last
       verified 2026-10-09.
 - [x] **Meta descriptions**: every page sets its own. Last verified 2026-10-09.

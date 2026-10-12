@@ -1,6 +1,6 @@
-# Black Reef website
+# Team BlackReef website
 
-Company site for Black Reef, a software studio in Mauritius. Next.js 16 (App Router), plain CSS modules, GSAP + Lenis for scroll motion.
+Company site for Team BlackReef, a software studio in Mauritius. Next.js 16 (App Router), plain CSS modules, GSAP + Lenis for scroll motion.
 
 ```bash
 npm install

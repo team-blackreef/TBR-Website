@@ -11,7 +11,7 @@ import s from "./services.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Website, app and software development services",
   description:
-    "Websites, mobile apps, custom software, product design and ongoing support from Team Black Reef, a software studio in Mauritius. Fixed quotes before any work begins.",
+    "Websites, mobile apps, custom software, product design and ongoing support from Team BlackReef, a software studio in Mauritius. Fixed quotes before any work begins.",
   path: "/services",
 });
 

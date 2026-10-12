@@ -27,8 +27,8 @@ const unbounded = Unbounded({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Team Black Reef | Web, app and software development in Mauritius",
-    template: "%s | Team Black Reef",
+    default: "Team BlackReef | Web, app and software development in Mauritius",
+    template: "%s | Team BlackReef",
   },
   description: site.description,
   applicationName: site.name,
@@ -43,12 +43,12 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_MU",
     url: "/",
-    title: "Team Black Reef | Web, app and software development in Mauritius",
+    title: "Team BlackReef | Web, app and software development in Mauritius",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Team Black Reef | Web, app and software development in Mauritius",
+    title: "Team BlackReef | Web, app and software development in Mauritius",
     description: site.description,
   },
   formatDetection: { telephone: false },
