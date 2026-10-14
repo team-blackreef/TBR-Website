@@ -170,38 +170,38 @@ type Member = { name: string; fullName?: string; linkedin?: string; role: string
 
 export const team: readonly Member[] = [
   {
-    name: "Caellum",
-    fullName: "Caellum Buys",
-    linkedin: "https://www.linkedin.com/in/caellum-buys/",
-    role: "Co-founder",
-    photo: "/team/caellum.webp",
-  },
-  {
-    name: "Dhruv",
-    fullName: "Dhruv Bisht",
-    linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
-    role: "Co-founder",
-    photo: "/team/dhruv.webp",
-  },
-  {
-    name: "Josh",
-    fullName: "Joshua Wang",
-    linkedin: "https://www.linkedin.com/in/joshua-wangmy/",
-    role: "Co-founder",
-    photo: "/team/josh.webp",
-  },
-  {
     name: "Kshitij",
     fullName: "Kshitij Jha",
     linkedin: "https://www.linkedin.com/in/kshitij-jha2006/",
-    role: "Co-founder",
+    role: "Co-founder & CEO",
     photo: "/team/kshitij.webp",
   },
   {
     name: "Oleg",
     fullName: "Oleg Narainen",
     linkedin: "https://www.linkedin.com/in/oleg-narainen-071123365/",
-    role: "Co-founder",
+    role: "Co-founder & CTO",
     photo: "/team/oleg.webp",
+  },
+  {
+    name: "Caellum",
+    fullName: "Caellum Buys",
+    linkedin: "https://www.linkedin.com/in/caellum-buys/",
+    role: "Co-founder & COO",
+    photo: "/team/caellum.webp",
+  },
+  {
+    name: "Josh",
+    fullName: "Joshua Wang",
+    linkedin: "https://www.linkedin.com/in/joshua-wangmy/",
+    role: "Co-founder & CFO",
+    photo: "/team/josh.webp",
+  },
+  {
+    name: "Dhruv",
+    fullName: "Dhruv Bisht",
+    linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
+    role: "Co-founder & CRO",
+    photo: "/team/dhruv.webp",
   },
 ];

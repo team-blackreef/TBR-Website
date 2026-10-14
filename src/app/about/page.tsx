@@ -93,7 +93,7 @@ export default function AboutPage() {
             {team.map((m) => (
               <li key={m.name} className={s.member} data-drift={["0.03", "0.07", "0.03", "0.07", "0.03"][team.indexOf(m)] ?? "0.03"}>
                 <div className={s.portrait}>
-                  <Image src={m.photo} alt={`${m.fullName ?? m.name}, ${m.role.toLowerCase()} of Team BlackReef`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
+                  <Image src={m.photo} alt={`${m.fullName ?? m.name}, ${m.role} of Team BlackReef`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
                   <Image
                     className={s.color}
                     src={m.photo.replace(".webp", "-color.webp")}
