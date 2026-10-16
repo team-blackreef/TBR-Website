@@ -14,7 +14,7 @@ The badge sits on a white disc on purpose. Dark-mode mail apps put transparent P
 
 ## Rules of thumb
 
-- Full signature on new emails, the short Reply version on replies and forwards.
+- One signature for everything: new emails, replies and forwards.
 - Sign off with "Kind regards," (new contacts, proposals, invoices), "Best," (default), "Thanks," (you asked for something) or "Speak soon," (a call is booked). First name under it, nothing else.
 - No disclaimers, quotes, emoji or banner images under the signature.
 - Out of office points to contact@teamblackreef.com, with the same one-business-day promise as the website.
