@@ -2,7 +2,7 @@
 
 Signatures, sign-offs and the out-of-office reply for everyone at Team BlackReef.
 
-The builder lives here: https://claude.ai/artifact/GnTBgYah49mw6uYHdQ8oPZ (pick your name, copy, paste into your mail app). It also has the install steps for Gmail, Outlook and Apple Mail.
+Each person's signature files, install steps and the out-of-office text were handed out as a zip (TeamBlackReef Email Kit). If someone joins or changes title, the signature HTML is a plain table with inline styles, so copy an existing one and edit the text.
 
 ## The badge
 

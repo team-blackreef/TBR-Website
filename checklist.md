@@ -253,7 +253,7 @@ contact form.
       (first status "Couldn't fetch" is normal; recheck it reads as Success).
 - [ ] **Email signatures**: once `public/email/badge.png` is live on
       `www.teamblackreef.com`, everyone installs their signature from the
-      builder linked in `email/README.md` and sends a test email to a phone.
+      email kit zip and sends a test email to a phone.
 - [ ] Set up a Google Business Profile and add the site to Bing Webmaster
       Tools. (LinkedIn company page added to the footer, contact page and
       `sameAs` on 2026-10-11.)
