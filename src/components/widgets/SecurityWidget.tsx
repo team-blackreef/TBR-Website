@@ -437,7 +437,7 @@ export function SecurityWidget() {
   const off = LAYERS.filter((l) => !on[l.id]).length;
 
   return (
-    <div className={`${styles.widget} ${styles.dash}`}>
+    <div className={`${styles.widget} ${styles.dash} ${styles.guard}`}>
       <div className={styles.dashHead}>
         <b>Lab server</b>
         <span className={styles.guardStats}>
@@ -450,7 +450,7 @@ export function SecurityWidget() {
 
       <div ref={arenaRef} className={styles.arena} data-breach={breach ? "" : undefined} onClick={attackAt}>
         <canvas ref={canvasRef} aria-hidden="true" />
-        {mounted && !used && <span className={styles.arenaTip}>Click anywhere to attack</span>}
+        {mounted && !used && <span className={styles.arenaTip}>Click or tap to attack</span>}
       </div>
 
       <p className={styles.story}>{story}</p>

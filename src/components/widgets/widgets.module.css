@@ -857,9 +857,46 @@
   color: var(--w-muted);
 }
 
+/* Phones: the map runs edge to edge across the card and the controls stack. */
 @media (max-width: 520px) {
+  .guard {
+    gap: 12px;
+    padding: 16px;
+  }
+
   .arena {
     aspect-ratio: 1;
+    margin-inline: -16px;
+    border-radius: 0;
+    box-shadow:
+      inset 0 1px 0 var(--w-line),
+      inset 0 -1px 0 var(--w-line);
+  }
+
+  .story {
+    min-height: 0;
+  }
+
+  .guardControls {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .guardControls .filters {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .guardControls .chip {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .guardControls > button {
+    width: 100%;
   }
 }
 
