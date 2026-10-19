@@ -1,4 +1,4 @@
-/* The three interactive service widgets are the only light surfaces on the black
+/* The interactive service widgets are the only light surfaces on the black
    page, so they read as real product screens. Greys only; Archivo, not the
    display face. */
 
@@ -787,6 +787,112 @@
   .rows li .ghostSpace {
     display: none;
   }
+}
+
+/* Security: a firewall console */
+
+.rules,
+.log {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--w-line);
+}
+
+.switch {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.switch span {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: #d2d2d7;
+  transition: background-color 0.2s ease;
+}
+
+.switch span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.switch[aria-checked="true"] span {
+  background: var(--w-dark);
+}
+
+.switch[aria-checked="true"] span::after {
+  transform: translateX(16px);
+}
+
+.logHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--w-muted);
+}
+
+.logHead i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--w-muted);
+}
+
+.logHead i[data-live] {
+  background: var(--w-dark);
+  animation: live 1.6s ease-in-out infinite;
+}
+
+@keyframes live {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  border-top: 1px solid var(--w-line);
+  font-size: 13px;
+  animation: panelIn 0.35s var(--ease-out);
+}
+
+.log li:first-child {
+  border-top: 0;
+}
+
+.log .status {
+  min-width: 72px;
+  text-align: center;
 }
 
 /* Reduced motion: no transitions, count-up or auto-advance (the script checks too). */

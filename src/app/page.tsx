@@ -10,6 +10,7 @@ import { Faq } from "@/components/Faq";
 import { WebsiteWidget } from "@/components/widgets/WebsiteWidget";
 import { AppWidget } from "@/components/widgets/AppWidget";
 import { InvoiceWidget } from "@/components/widgets/InvoiceWidget";
+import { SecurityWidget } from "@/components/widgets/SecurityWidget";
 import w from "@/components/widgets/widgets.module.css";
 import { CtaBand } from "@/components/CtaBand";
 import { commitments, services, steps, team } from "@/lib/site";
@@ -233,25 +234,19 @@ function Services() {
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileSecurity}`} data-spotlight>
-            <TileText service={security} />
-            <div className={s.wall} aria-hidden="true">
-              {[6, 7, 6, 7].map((count, row) => (
-                <div key={row} className={s.wallRow}>
-                  {Array.from({ length: count }, (_, i) => (
-                    <span key={i} style={{ "--i": i + row } as React.CSSProperties} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </article>
-
           <article className={`${s.tile} ${s.tileCare}`} data-spotlight>
             <TileText service={care} />
             <div className={s.pulse} aria-hidden="true">
               {Array.from({ length: 30 }, (_, i) => (
                 <span key={i} style={{ "--i": i } as React.CSSProperties} />
               ))}
+            </div>
+          </article>
+
+          <article className={`${s.tile} ${s.tileSecurity}`} data-spotlight>
+            <TileText service={security} />
+            <div className={s.mock}>
+              <SecurityWidget />
             </div>
           </article>
         </div>
