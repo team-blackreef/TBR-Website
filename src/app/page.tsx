@@ -234,19 +234,19 @@ function Services() {
             </div>
           </article>
 
+          <article className={`${s.tile} ${s.tileSecurity}`} data-spotlight>
+            <TileText service={security} />
+            <div className={s.mock}>
+              <SecurityWidget />
+            </div>
+          </article>
+
           <article className={`${s.tile} ${s.tileCare}`} data-spotlight>
             <TileText service={care} />
             <div className={s.pulse} aria-hidden="true">
               {Array.from({ length: 30 }, (_, i) => (
                 <span key={i} style={{ "--i": i } as React.CSSProperties} />
               ))}
-            </div>
-          </article>
-
-          <article className={`${s.tile} ${s.tileSecurity}`} data-spotlight>
-            <TileText service={security} />
-            <div className={s.mock}>
-              <SecurityWidget />
             </div>
           </article>
         </div>

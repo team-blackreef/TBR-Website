@@ -428,12 +428,18 @@
   min-height: 380px;
 }
 
-.tileCare {
-  grid-column: span 2;
+/* Text beside the console, so the full-width tile does not stretch it. */
+.tileSecurity {
+  grid-column: span 6;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-rows: auto;
+  column-gap: clamp(28px, 4vw, 64px);
+  align-items: start;
 }
 
-.tileSecurity {
-  grid-column: span 4;
+.tileCare {
+  grid-column: span 6;
+  min-height: 240px;
 }
 
 .tileText {
@@ -746,17 +752,14 @@
     grid-column: span 6;
   }
 
-  .tileDesign {
+  .tileDesign,
+  .tileSecurity {
     grid-column: span 3;
-  }
-
-  .tileCare {
-    grid-column: span 3;
-    min-height: 380px;
   }
 
   .tileSecurity {
-    grid-column: span 6;
+    grid-template-columns: none;
+    grid-template-rows: auto 1fr;
   }
 
   .process {
