@@ -83,7 +83,6 @@ export async function POST(request: Request) {
     `Email: ${e.email}`,
     `Company: ${e.company || "Not given"}`,
     `Needs: ${e.service}`,
-    `Budget: ${e.budget || "Not given"}`,
     "",
     e.message,
   ].join("\n");

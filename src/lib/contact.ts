@@ -1,7 +1,6 @@
 // Shared between the contact form and the API route so both enforce the same rules.
 
-export const SERVICE_OPTIONS = ["Website", "Mobile app", "Custom software", "Product design", "Care and support", "Not sure yet"] as const;
-export const BUDGET_OPTIONS = ["Under Rs 100,000", "Rs 100,000 to 300,000", "Rs 300,000 to 1,000,000", "Over Rs 1,000,000", "Not sure yet"] as const;
+export const SERVICE_OPTIONS = ["Website", "Mobile app", "Custom software", "Product design", "Cybersecurity", "Care and support", "Not sure yet"] as const;
 
 export const LIMITS = { name: 100, email: 254, company: 120, message: 5000, messageMin: 10 } as const;
 
@@ -10,7 +9,6 @@ export type Enquiry = {
   email: string;
   company: string;
   service: (typeof SERVICE_OPTIONS)[number];
-  budget: (typeof BUDGET_OPTIONS)[number] | "";
   message: string;
   consent: boolean;
 };
@@ -29,7 +27,6 @@ export function validateEnquiry(input: unknown): { ok: true; value: Enquiry } | 
   const email = str(body.email);
   const company = str(body.company);
   const service = str(body.service);
-  const budget = str(body.budget);
   const message = str(body.message);
   const consent = body.consent === true;
 
@@ -42,8 +39,6 @@ export function validateEnquiry(input: unknown): { ok: true; value: Enquiry } | 
   if (company.length > LIMITS.company) errors.company = `Keep the company name under ${LIMITS.company} characters.`;
 
   if (!(SERVICE_OPTIONS as readonly string[]).includes(service)) errors.service = "Choose what you need.";
-
-  if (budget && !(BUDGET_OPTIONS as readonly string[]).includes(budget)) errors.budget = "Choose a budget from the list.";
 
   if (message.length < LIMITS.messageMin) errors.message = "Tell us a little about the project, at least a sentence.";
   else if (message.length > LIMITS.message) errors.message = `Keep the message under ${LIMITS.message} characters.`;
@@ -58,7 +53,6 @@ export function validateEnquiry(input: unknown): { ok: true; value: Enquiry } | 
       email,
       company,
       service: service as Enquiry["service"],
-      budget: budget as Enquiry["budget"],
       message,
       consent,
     },

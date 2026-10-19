@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { BUDGET_OPTIONS, LIMITS, SERVICE_OPTIONS, validateEnquiry, type FieldErrors } from "@/lib/contact";
+import { LIMITS, SERVICE_OPTIONS, validateEnquiry, type FieldErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
 import styles from "./ContactForm.module.css";
 
@@ -21,7 +21,6 @@ export function ContactForm() {
       email: fd.get("email"),
       company: fd.get("company"),
       service: fd.get("service"),
-      budget: fd.get("budget"),
       message: fd.get("message"),
       consent: fd.get("consent") === "on",
       website: fd.get("website"),
@@ -53,7 +52,7 @@ export function ContactForm() {
       if (data.error === "not_configured" || data.error === "send_failed") {
         // Hand the enquiry to the visitor's own email app so it is never lost.
         const v = check.value;
-        const body = `${v.message}\n\nName: ${v.name}\nCompany: ${v.company || "-"}\nNeeds: ${v.service}\nBudget: ${v.budget || "-"}`;
+        const body = `${v.message}\n\nName: ${v.name}\nCompany: ${v.company || "-"}\nNeeds: ${v.service}`;
         window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry: ${v.service}`)}&body=${encodeURIComponent(body)}`;
         setStatus({
           kind: "error",
@@ -132,21 +131,6 @@ export function ContactForm() {
         </div>
         {err("service")}
       </fieldset>
-
-      <label className={styles.field}>
-        <span>
-          Budget <em>optional</em>
-        </span>
-        <select name="budget" defaultValue="" {...field("budget")}>
-          <option value="">Choose a range</option>
-          {BUDGET_OPTIONS.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
-        {err("budget")}
-      </label>
 
       <label className={styles.field}>
         <span>About the project</span>

@@ -30,8 +30,7 @@ untrusted input from the public form.
       `src/lib/contact.ts` is shared by the form and the route. Last verified
       2026-10-09 with curl:
       - name 1-100 characters, email ≤ 254 and email-shaped, company ≤ 120
-      - `service` must be one of the fixed options; `budget` empty or one of
-        the fixed options
+      - `service` must be one of the fixed options
       - message 10-5000 characters; `consent` must be `true`
       - non-JSON content type → `415`; malformed JSON → `400`; body over 16 KB
         → `413`; invalid fields → `400` with per-field messages
@@ -90,7 +89,8 @@ contact form.
       form linking to the policy; the server rejects submissions without it.
       Last verified 2026-10-09.
 - [x] **Data minimisation**: the form asks for name, email and message;
-      company and budget are optional. Enquiries are emailed, not stored. The
+      company is optional; there is no budget field, since price is discussed
+      on the first call. Enquiries are emailed, not stored. The
       IP address is held in memory for rate limiting only. Last verified in
       code 2026-10-09.
 - [x] **No cookies, analytics or trackers**: no cookies are set, no

@@ -183,7 +183,7 @@ function AppDemo() {
 }
 
 function Services() {
-  const [web, apps, software, design, care] = services;
+  const [web, apps, software, design, security, care] = services;
   return (
     <section className="section on-mist" data-tone="light" aria-labelledby="services-title">
       <div className="container">
@@ -230,6 +230,19 @@ function Services() {
                 <i />
               </span>
               <span className={s.cursor} />
+            </div>
+          </article>
+
+          <article className={`${s.tile} ${s.tileSecurity}`} data-spotlight>
+            <TileText service={security} />
+            <div className={s.wall} aria-hidden="true">
+              {[6, 7, 6, 7].map((count, row) => (
+                <div key={row} className={s.wallRow}>
+                  {Array.from({ length: count }, (_, i) => (
+                    <span key={i} style={{ "--i": i + row } as React.CSSProperties} />
+                  ))}
+                </div>
+              ))}
             </div>
           </article>
 

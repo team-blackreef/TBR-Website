@@ -11,7 +11,7 @@ import s from "./services.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "Website, app and software development services",
   description:
-    "Websites, mobile apps, custom software, product design and ongoing support from Team BlackReef, a software studio in Mauritius. Fixed quotes before any work begins.",
+    "Websites, mobile apps, custom software, product design, cybersecurity and ongoing support from Team BlackReef, a software studio in Mauritius. Fixed quotes before any work begins.",
   path: "/services",
 });
 
@@ -39,7 +39,7 @@ export default function ServicesPage() {
             Everything it takes to ship.
           </h1>
           <p className="lede">
-            Design, engineering and support under one roof. Pick one service or all five: either way
+            Design, engineering and support under one roof. Pick one service or all six: either way
             you get one team, one plan and one price agreed before we begin.
           </p>
         </div>

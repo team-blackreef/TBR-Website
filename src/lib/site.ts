@@ -81,6 +81,20 @@ export const services = [
     fit: "Founders validating an idea, or teams whose product works but is hard to use.",
   },
   {
+    id: "security",
+    name: "Cybersecurity",
+    summary: "Firewalls, access control, backups and reviews that keep your servers, network and data protected.",
+    detail:
+      "If your business runs its own server or holds sensitive records, we lock it down, control who can get in, and make sure you can recover when something goes wrong. We write down what we change, which helps you show how you protect personal data under the Data Protection Act.",
+    includes: [
+      "Firewalls, network and server protection",
+      "Access control and secure remote access",
+      "Tested backups and recovery plans",
+      "Monitoring, alerts and regular security reviews",
+    ],
+    fit: "Clinics, labs, accountants and offices that keep sensitive records on their own servers or networks.",
+  },
+  {
     id: "care",
     name: "Care and support",
     summary: "Hosting, updates and improvements after launch, so nothing goes stale.",
@@ -154,6 +168,10 @@ export const faqs = [
   {
     q: "Can you take over an existing website or app?",
     a: "Yes. We start with a short review of the code and hosting, tell you what we found, and then quote for the fixes or improvements you choose.",
+  },
+  {
+    q: "Can you work on a server that holds patient or client records?",
+    a: "Yes. We agree the scope in writing, use only the access we need, and plan changes around your working hours so nothing stops without warning. We are a small team, not a 24/7 security centre or a certified auditor, so if you need formal certification or round-the-clock cover we will tell you and help you find it.",
   },
   {
     q: "What happens after launch?",

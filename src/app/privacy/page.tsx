@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "12 October 2026";
+const UPDATED = "19 October 2026";
 
 export default function PrivacyPage() {
   return (
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
               <li>
                 <strong>Enquiries.</strong> When you use the contact form or email us, we receive your
                 name, email address, and anything you choose to include: company name, the service you
-                need, a budget range and your message.
+                need and your message.
               </li>
               <li>
                 <strong>Technical logs.</strong> Our hosting provider keeps standard server logs, such

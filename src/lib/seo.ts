@@ -7,11 +7,11 @@ import { faqs, services, site, team } from "@/lib/site";
 
 // Bump when page content changes; used for <lastmod> in the sitemap.
 export const lastModified = {
-  "/": "2026-10-11",
-  "/services": "2026-10-11",
+  "/": "2026-10-19",
+  "/services": "2026-10-19",
   "/about": "2026-10-11",
-  "/contact": "2026-10-11",
-  "/privacy": "2026-10-09",
+  "/contact": "2026-10-19",
+  "/privacy": "2026-10-19",
 } as const;
 
 type Path = keyof typeof lastModified;
@@ -79,6 +79,8 @@ export const siteGraph = {
         "Custom software development",
         "Product design",
         "UX design",
+        "Cybersecurity",
+        "Network security",
       ],
       founder: team.map((m) => ({
         "@type": "Person",

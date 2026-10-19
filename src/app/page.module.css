@@ -428,9 +428,10 @@
   min-height: 380px;
 }
 
+.tileSecurity,
 .tileCare {
-  grid-column: span 6;
-  min-height: 240px;
+  grid-column: span 3;
+  min-height: 320px;
 }
 
 .tileText {
@@ -542,6 +543,43 @@
 
 .tileDesign:hover .cursor {
   transform: translate(-40px, -6px);
+}
+
+/* Security mock: a wall of bricks with a light sweeping across it. */
+
+.wall {
+  align-self: end;
+  display: grid;
+  gap: 4px;
+}
+
+.wallRow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  height: 16px;
+}
+
+.wallRow:nth-child(even) {
+  grid-template-columns: 0.5fr repeat(5, 1fr) 0.5fr;
+}
+
+.wallRow span {
+  border-radius: 2px;
+  border: 1px solid var(--fg);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+  animation: guard 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 140ms);
+}
+
+@keyframes guard {
+  0%,
+  100% {
+    background: transparent;
+  }
+  50% {
+    background: var(--fg);
+  }
 }
 
 /* Care mock: a heartbeat of thin lines. */
@@ -743,13 +781,18 @@
     grid-column: span 6;
   }
 
-  .tileDesign {
+  .tileDesign,
+  .tileSecurity {
     grid-column: span 3;
   }
 
-  .tileCare {
-    grid-column: span 3;
+  .tileDesign {
     min-height: 380px;
+  }
+
+  .tileCare {
+    grid-column: span 6;
+    min-height: 240px;
   }
 
   .process {
@@ -784,6 +827,7 @@
   }
 
   .tileDesign,
+  .tileSecurity,
   .tileCare {
     grid-column: span 6;
     min-height: 0;
