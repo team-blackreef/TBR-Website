@@ -38,27 +38,3 @@ export const invoices: Invoice[] = [
 export const stateLabel: Record<InvoiceState, string> = { paid: "Paid", due: "Due", late: "Overdue" };
 
 export const formatRs = (n: number) => `Rs ${Math.round(n).toLocaleString("en-US")}`;
-
-export type RuleId = "remote" | "records" | "login" | "backup";
-
-export const rules: { id: RuleId; label: string }[] = [
-  { id: "remote", label: "Block remote desktop from the internet" },
-  { id: "records", label: "Lab records on the staff network only" },
-  { id: "login", label: "Two-step login for admins" },
-  { id: "backup", label: "Nightly encrypted backup" },
-];
-
-export type Outcome = "blocked" | "allowed" | "risk";
-
-// Each event is checked by one rule, or by none for ordinary traffic.
-// `safe` is what happens with the rule on, `risk` what happens with it off.
-export const traffic: { rule: RuleId | null; text: string; safe: string; risk: string }[] = [
-  { rule: "remote", text: "203.0.113.7 tried remote desktop", safe: "Blocked", risk: "Got in" },
-  { rule: null, text: "Reception PC opened a lab report", safe: "Allowed", risk: "Allowed" },
-  { rule: "records", text: "Unknown laptop asked for lab records", safe: "Blocked", risk: "Got in" },
-  { rule: "login", text: "Admin login from a new device", safe: "Code sent", risk: "No check" },
-  { rule: null, text: "Analyser uploaded 24 results", safe: "Allowed", risk: "Allowed" },
-  { rule: "remote", text: "198.51.100.23 scanned for open ports", safe: "Blocked", risk: "Got in" },
-  { rule: "backup", text: "02:00 backup to offsite storage", safe: "Done", risk: "Skipped" },
-  { rule: null, text: "Doctor's portal fetched a report", safe: "Allowed", risk: "Allowed" },
-];
