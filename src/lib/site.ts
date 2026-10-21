@@ -184,7 +184,7 @@ export const faqs = [
 ] as const;
 
 // fullName and linkedin feed the founder structured data.
-type Member = { name: string; fullName?: string; linkedin?: string; role: string; photo: string };
+type Member = { name: string; fullName?: string; linkedin?: string; website?: string; role: string; photo: string };
 
 export const team: readonly Member[] = [
   {
@@ -198,6 +198,7 @@ export const team: readonly Member[] = [
     name: "Oleg",
     fullName: "Oleg Narainen",
     linkedin: "https://www.linkedin.com/in/oleg-narainen-071123365/",
+    website: "https://olegnar.com",
     role: "Co-founder & CTO",
     photo: "/team/oleg.webp",
   },
