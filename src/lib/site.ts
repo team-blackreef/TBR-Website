@@ -195,6 +195,13 @@ export const team: readonly Member[] = [
     photo: "/team/kshitij.webp",
   },
   {
+    name: "Dhruv",
+    fullName: "Dhruv Bisht",
+    linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
+    role: "Co-founder & CIO",
+    photo: "/team/dhruv.webp",
+  },
+  {
     name: "Oleg",
     fullName: "Oleg Narainen",
     linkedin: "https://www.linkedin.com/in/oleg-narainen-071123365/",
@@ -215,12 +222,5 @@ export const team: readonly Member[] = [
     linkedin: "https://www.linkedin.com/in/joshua-wangmy/",
     role: "Co-founder & CFO",
     photo: "/team/josh.webp",
-  },
-  {
-    name: "Dhruv",
-    fullName: "Dhruv Bisht",
-    linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
-    role: "Co-founder & CRO",
-    photo: "/team/dhruv.webp",
   },
 ];
