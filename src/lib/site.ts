@@ -188,13 +188,6 @@ type Member = { name: string; fullName?: string; linkedin?: string; website?: st
 
 export const team: readonly Member[] = [
   {
-    name: "Kshitij",
-    fullName: "Kshitij Jha",
-    linkedin: "https://www.linkedin.com/in/kshitij-jha2006/",
-    role: "Co-founder & CEO",
-    photo: "/team/kshitij.webp",
-  },
-  {
     name: "Dhruv",
     fullName: "Dhruv Bisht",
     linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
@@ -222,5 +215,12 @@ export const team: readonly Member[] = [
     linkedin: "https://www.linkedin.com/in/joshua-wangmy/",
     role: "Co-founder & CFO",
     photo: "/team/josh.webp",
+  },
+  {
+    name: "Kshitij",
+    fullName: "Kshitij Jha",
+    linkedin: "https://www.linkedin.com/in/kshitij-jha2006/",
+    role: "Co-founder & POO",
+    photo: "/team/kshitij.webp",
   },
 ];
