@@ -32,8 +32,8 @@ export default function Home() {
       <JsonLd data={homeGraph} />
       <PageMotion />
       <Hero />
-      <HandScene />
       <Services />
+      <HandScene />
       <Problems />
       <Marquee />
       <Process />
