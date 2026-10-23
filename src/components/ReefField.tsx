@@ -15,6 +15,13 @@ const BADGE_RIM = 0.52; // fraction of the badge radius where rim, text and ring
 const BRAND = [255, 255, 255] as const; // the logo is white: keep in step with --brand
 const MORPH_AT = 4200; // ms after start when the glyph begins to become the badge
 const MORPH_FOR = 2400;
+// Grains are drawn in three opacity groups (by index) so the canvas changes
+// state a handful of times per frame instead of once per grain.
+const GLYPH_ALPHA = [0.88, 0.94, 1];
+const RIM_ALPHA = [0.72, 0.86, 1];
+// Fade the field out toward the bottom (was a CSS mask, which phones recomposite every frame).
+const FADE_FROM = 0.55;
+const FADE_TO = 0.96;
 export function ReefField({
   className,
   layer,
@@ -45,14 +52,16 @@ export function ReefField({
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const small = window.innerWidth < 640;
+    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
 
     let W = 0;
     let H = 0;
     let n = 0;
     // Struct-of-arrays: position, velocity, home, and per-grain character.
     let x = new Float32Array(0);
-    let y = x, vx = x, vy = x, hx = x, hy = x, bx = x, by = x, k = x, a = x, s = x, ph = x, dx = x, dy = x;
+    let y = x, vx = x, vy = x, hx = x, hy = x, bx = x, by = x, k = x, s = x, ph = x, dx = x, dy = x;
+    let fade: CanvasGradient | null = null;
     let glyphN = 0; // particles [0, glyphN) form the glyph, the rest form the badge rim
     let badge: HTMLImageElement | null = null;
     // The rim and lettering, drawn crisp over the grains once they settle.
@@ -126,6 +135,9 @@ export function ReefField({
       canvas!.width = Math.round(W * dpr);
       canvas!.height = Math.round(H * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fade = ctx!.createLinearGradient(0, H * FADE_FROM, 0, H * FADE_TO);
+      fade.addColorStop(0, "rgba(0,0,0,0)");
+      fade.addColorStop(1, "#000");
 
       // The vertical band the glyph may occupy, in canvas pixels.
       let bandTop = 0;
@@ -153,12 +165,11 @@ export function ReefField({
       const bgh = bgw * (GLYPH_BOX.h / GLYPH_BOX.w);
 
       // Fewer grains on small screens.
-      const small = W < 640;
-      const cap = small ? 3000 : 6500;
+      const cap = W < 640 ? 1800 : 6500;
       const glyphCount = Math.round(Math.min(cap, Math.max(1200, (gw * gh) / 11)));
       const gp = sampleGlyph(gw, gh, glyphCount);
       const bgp = sampleGlyph(bgw, bgh, gp.length / 2);
-      const rp = sampleBadge(D, Math.round(glyphCount * (small ? 1.1 : 1.3)));
+      const rp = sampleBadge(D, Math.round(glyphCount * (W < 640 ? 1.1 : 1.3)));
       rim = badge ? makeRim(D, cx - D / 2, cy - D / 2) : null;
       glyphN = gp.length / 2;
       const ringN = badge ? rp.length / 2 : Math.round(glyphCount * 0.12);
@@ -169,7 +180,7 @@ export function ReefField({
       vx = new Float32Array(n); vy = new Float32Array(n);
       hx = new Float32Array(n); hy = new Float32Array(n);
       bx = new Float32Array(n); by = new Float32Array(n);
-      k = new Float32Array(n); a = new Float32Array(n);
+      k = new Float32Array(n);
       s = new Float32Array(n); ph = new Float32Array(n);
       dx = new Float32Array(n); dy = new Float32Array(n);
 
@@ -193,7 +204,6 @@ export function ReefField({
           by[i] = badge ? bcy + rp[j * 2 + 1] : hy[i];
         }
         k[i] = 0.018 + Math.random() * 0.04;
-        a[i] = isGlyph ? 0.85 + Math.random() * 0.15 : 0.7 + Math.random() * 0.3;
         s[i] = Math.random() < 0.15 ? 2.6 : Math.random() < 0.6 ? 2 : 1.5;
         ph[i] = Math.random() * Math.PI * 2;
         // Direction each grain flies when the hero scrolls away.
@@ -236,8 +246,6 @@ export function ReefField({
 
       for (let i = 0; i < n; i++) {
         const isGlyph = i < glyphN;
-        if (i === 0) ctx!.fillStyle = glyphColour;
-        else if (i === glyphN) ctx!.fillStyle = rimColour;
         let tx: number;
         let ty: number;
         if (isGlyph) {
@@ -269,12 +277,21 @@ export function ReefField({
         vy[i] = (vy[i] + ay) * 0.86;
         x[i] += vx[i];
         y[i] += vy[i];
+      }
 
-        ctx!.globalAlpha = a[i] * (1 - sc * 0.6);
-        ctx!.fillRect(x[i], y[i], s[i], s[i]);
+      const dim = 1 - sc * 0.6;
+      const groups = [
+        [0, glyphN, glyphColour, GLYPH_ALPHA],
+        [glyphN, n, rimColour, RIM_ALPHA],
+      ] as const;
+      for (const [from, to, colour, alphas] of groups) {
+        ctx!.fillStyle = colour;
+        for (let g = 0; g < 3; g++) {
+          ctx!.globalAlpha = alphas[g] * dim;
+          for (let i = from + g; i < to; i += 3) ctx!.fillRect(x[i], y[i], s[i], s[i]);
+        }
       }
       ctx!.globalAlpha = 1;
-      ctx!.globalCompositeOperation = "source-over";
 
       // Once the grains have settled the rim and lettering sharpen, so the badge reads clearly.
       if (rim) {
@@ -285,6 +302,13 @@ export function ReefField({
           ctx!.drawImage(rim.c, rim.x, rim.y, rim.d, rim.d);
           ctx!.globalAlpha = 1;
         }
+      }
+
+      if (fade) {
+        ctx!.globalCompositeOperation = "destination-out";
+        ctx!.fillStyle = fade;
+        ctx!.fillRect(0, H * FADE_FROM, W, H * (1 - FADE_FROM));
+        ctx!.globalCompositeOperation = "source-over";
       }
     }
 

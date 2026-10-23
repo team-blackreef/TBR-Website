@@ -171,7 +171,7 @@ select {
 
 /* A faint ink bleed on the hero headline only (the #ink filter lives in
    layout.tsx). Pure SVG filter, no JS, off for reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .glitch {
     filter: url(#ink);
   }
@@ -213,9 +213,17 @@ select {
   background-size: 160px 160px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Phones get still grain without blending: a full-screen blended layer that
+   moves every frame is the costliest thing on the page for a mobile GPU. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .grain {
     animation: grain 0.9s steps(6) infinite;
+  }
+}
+
+@media (hover: none) {
+  .grain {
+    mix-blend-mode: normal;
   }
 }
 
