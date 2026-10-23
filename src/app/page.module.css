@@ -869,9 +869,10 @@
 
 @media (max-width: 640px) {
   /* A fixed height turns the frame portrait on phones and crops the group down to one face. */
+  /* The whole photo on phones: the frame takes the photo's own shape. */
   .photoFrame {
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1040 / 694;
   }
 
   .tile {

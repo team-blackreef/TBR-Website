@@ -154,7 +154,8 @@ function parallax() {
 
   gsap.utils.toArray<HTMLElement>("[data-parallax-img]").forEach((frame) => {
     const img = frame.querySelector("img");
-    if (!img) return;
+    // On phones the frame fits the photo exactly, so zooming it to slide would crop it again.
+    if (!img || k < 1) return;
     const a = 7 * k;
     gsap.fromTo(
       img,
