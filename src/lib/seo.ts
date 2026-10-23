@@ -4,17 +4,24 @@
 
 import type { Metadata } from "next";
 import { faqs, services, site, team } from "@/lib/site";
+import { servicePages } from "@/lib/servicePages";
 
 // Bump when page content changes; used for <lastmod> in the sitemap.
 export const lastModified = {
-  "/": "2026-10-19",
-  "/services": "2026-10-19",
+  "/": "2026-10-23",
+  "/services": "2026-10-23",
   "/about": "2026-10-11",
   "/contact": "2026-10-19",
   "/privacy": "2026-10-19",
+  "/services/websites": "2026-10-23",
+  "/services/apps": "2026-10-23",
+  "/services/software": "2026-10-23",
+  "/services/design": "2026-10-23",
+  "/services/security": "2026-10-23",
+  "/services/care": "2026-10-23",
 } as const;
 
-type Path = keyof typeof lastModified;
+export type Path = keyof typeof lastModified;
 
 const ogImage = {
   url: "/og.png?v=2",
@@ -153,11 +160,11 @@ export const servicesGraph = {
     breadcrumbs("Services", "/services"),
     ...services.map((sv) => ({
       "@type": "Service",
-      "@id": `${site.url}/services#${sv.id}`,
+      "@id": `${site.url}/services/${sv.id}#service`,
       name: sv.name,
       serviceType: sv.name,
       description: `${sv.summary} ${sv.detail}`,
-      url: `${site.url}/services#${sv.id}`,
+      url: `${site.url}/services/${sv.id}`,
       provider: { "@id": orgId },
       areaServed: [{ "@type": "Country", name: "Mauritius" }, "Worldwide"],
     })),
@@ -191,3 +198,42 @@ export const privacyGraph = {
   "@context": "https://schema.org",
   "@graph": [webPage("WebPage", "Privacy policy", "/privacy"), breadcrumbs("Privacy policy", "/privacy")],
 };
+
+/** A service page: the service itself, where it sits, and its questions. */
+export function servicePageGraph(id: (typeof services)[number]["id"]) {
+  const sv = services.find((s) => s.id === id)!;
+  const page = servicePages[id];
+  const path = `/services/${id}` as Path;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      webPage("WebPage", page.title, path),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Services", item: url("/services") },
+          { "@type": "ListItem", position: 3, name: sv.name, item: url(path) },
+        ],
+      },
+      {
+        "@type": "Service",
+        "@id": `${url(path)}#service`,
+        name: page.title,
+        serviceType: sv.name,
+        description: page.description,
+        url: url(path),
+        provider: { "@id": orgId },
+        areaServed: [{ "@type": "Country", name: "Mauritius" }, "Worldwide"],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: page.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+}

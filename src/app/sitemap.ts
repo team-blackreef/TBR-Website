@@ -8,6 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: path === "/" ? site.url : `${site.url}${path}`,
     lastModified: date,
     changeFrequency: "monthly",
-    priority: priority[path as keyof typeof priority],
+    priority: priority[path as keyof typeof priority] ?? 0.8, // service pages
   }));
 }

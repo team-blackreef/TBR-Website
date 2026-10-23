@@ -106,7 +106,7 @@ function Problems() {
         <ul className={s.problemList} data-reveal="stagger">
           {problems.map((p) => (
             <li key={p.said}>
-              <Link href={`/services#${p.service}`} className={s.problem}>
+              <Link href={`/services/${p.service}`} className={s.problem}>
                 <q className={s.said}>{p.said}</q>
                 <span className={s.fix}>
                   <Chevron />
@@ -133,7 +133,7 @@ function HandScene() {
             Most of your customers will meet you on a phone. We design for that first: thumbs, small
             screens and patchy signal, then scale up to the desktop.
           </p>
-          <Link href="/services#apps" className="text-link">
+          <Link href="/services/apps" className="text-link">
             Mobile apps <Chevron />
           </Link>
         </div>
@@ -292,7 +292,7 @@ function TileText({ service }: { service: (typeof services)[number] }) {
     <div className={s.tileText}>
       <h3 className="title">{service.name}</h3>
       <p>{service.summary}</p>
-      <Link href={`/services#${service.id}`} className="text-link">
+      <Link href={`/services/${service.id}`} className="text-link">
         Learn more<span className="sr-only"> about {service.name.toLowerCase()}</span> <Chevron />
       </Link>
     </div>

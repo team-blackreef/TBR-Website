@@ -7,7 +7,13 @@ The team started as a student hackathon team at Middlesex University Mauritius: 
 ## Pages
 
 - [Home](/): overview, how a project runs, commitments and FAQ
-- [Services](/services): websites, mobile apps, custom software, product design, care and support, and the two ways to work with us
+- [Services](/services): websites, mobile apps, custom software, product design, cybersecurity, care and support, and the two ways to work with us
+  - [Website design and development in Mauritius](/services/websites)
+  - [Mobile app development in Mauritius](/services/apps)
+  - [Custom software development in Mauritius](/services/software)
+  - [UI/UX and product design in Mauritius](/services/design)
+  - [Cybersecurity for businesses in Mauritius](/services/security)
+  - [Website and app maintenance in Mauritius](/services/care)
 - [About](/about): the team and how Team BlackReef started
 - [Contact](/contact): start a project; replies within one business day
 - [Privacy policy](/privacy): what personal data we collect and why

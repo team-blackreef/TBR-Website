@@ -32,7 +32,7 @@ export async function Footer() {
               <ul>
                 {services.map((s) => (
                   <li key={s.id}>
-                    <Link href={`/services#${s.id}`}>{s.name}</Link>
+                    <Link href={`/services/${s.id}`}>{s.name}</Link>
                   </li>
                 ))}
               </ul>

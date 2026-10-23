@@ -1,8 +1,8 @@
-import { faqs } from "@/lib/site";
+import { faqs as siteFaqs } from "@/lib/site";
 import { Rise } from "./Type";
 import styles from "./Faq.module.css";
 
-export function Faq() {
+export function Faq({ faqs = siteFaqs }: { faqs?: readonly { q: string; a: string }[] }) {
   return (
     <section className="section on-mist" data-tone="light" aria-labelledby="faq-title">
       <div className={`container ${styles.wrap}`}>
