@@ -85,7 +85,7 @@ export const siteGraph = {
       founder: team.map((m) => ({
         "@type": "Person",
         name: m.fullName ?? m.name,
-        ...(m.linkedin && { sameAs: [m.linkedin] }),
+        sameAs: [m.linkedin, m.website, m.github, m.instagram].filter(Boolean),
       })),
       contactPoint: {
         "@type": "ContactPoint",

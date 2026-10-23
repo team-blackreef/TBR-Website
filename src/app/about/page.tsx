@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
 import { BrandMark } from "@/components/BrandMark";
@@ -7,6 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { team } from "@/lib/site";
 import { aboutGraph, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { TeamCard } from "./TeamCard";
 import s from "./about.module.css";
 
 export const metadata: Metadata = pageMetadata({
@@ -92,15 +92,7 @@ export default function AboutPage() {
           <ul className={s.team} data-reveal="stagger">
             {team.map((m) => (
               <li key={m.name} className={s.member} data-drift={["0.03", "0.07", "0.03", "0.07", "0.03"][team.indexOf(m)] ?? "0.03"}>
-                {m.website ? (
-                  <a className={s.portrait} href={m.website} target="_blank" rel="noopener noreferrer">
-                    <Portrait m={m} />
-                  </a>
-                ) : (
-                  <div className={s.portrait}>
-                    <Portrait m={m} />
-                  </div>
-                )}
+                <TeamCard m={m} />
                 <h3 className={s.name}>{m.name}</h3>
                 <p className="muted">{m.role}</p>
               </li>
@@ -128,22 +120,6 @@ export default function AboutPage() {
       </section>
 
       <CtaBand title="Build something with us." />
-    </>
-  );
-}
-
-function Portrait({ m }: { m: (typeof team)[number] }) {
-  return (
-    <>
-      <Image src={m.photo} alt={`${m.fullName ?? m.name}, ${m.role} of Team BlackReef`} width={800} height={1000} sizes="(max-width: 640px) 50vw, 20vw" />
-      <Image
-        className={s.color}
-        src={m.photo.replace(".webp", "-color.webp")}
-        alt=""
-        width={800}
-        height={1000}
-        sizes="(max-width: 640px) 50vw, 20vw"
-      />
     </>
   );
 }

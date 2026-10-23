@@ -184,22 +184,33 @@ export const faqs = [
 ] as const;
 
 // fullName and linkedin feed the founder structured data.
-type Member = { name: string; fullName?: string; linkedin?: string; website?: string; role: string; photo: string };
+type Member = {
+  name: string;
+  fullName?: string;
+  role: string;
+  photo: string;
+  // Shown when a visitor taps the portrait on About. Add any that exist.
+  linkedin?: string;
+  website?: string;
+  github?: string;
+  instagram?: string;
+};
 
 export const team: readonly Member[] = [
   {
     name: "Kshitij",
     fullName: "Kshitij Jha",
     linkedin: "https://www.linkedin.com/in/kshitij-jha2006/",
+    website: "https://kshitijj.me",
     role: "Co-founder & CEO",
-    photo: "/team/kshitij.webp",
+    photo: "/team/color/kshitij.webp",
   },
   {
     name: "Dhruv",
     fullName: "Dhruv Bisht",
     linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
     role: "Co-founder & CIO",
-    photo: "/team/dhruv.webp",
+    photo: "/team/color/dhruv.webp",
   },
   {
     name: "Oleg",
@@ -207,20 +218,21 @@ export const team: readonly Member[] = [
     linkedin: "https://www.linkedin.com/in/oleg-narainen-071123365/",
     website: "https://olegnar.com",
     role: "Co-founder & CTO",
-    photo: "/team/oleg.webp",
+    photo: "/team/color/oleg.webp",
   },
   {
     name: "Caellum",
     fullName: "Caellum Buys",
     linkedin: "https://www.linkedin.com/in/caellum-buys/",
+    website: "https://caellumbuys.com",
     role: "Co-founder & COO",
-    photo: "/team/caellum.webp",
+    photo: "/team/color/caellum.webp",
   },
   {
     name: "Josh",
     fullName: "Joshua Wang",
     linkedin: "https://www.linkedin.com/in/joshua-wangmy/",
     role: "Co-founder & CFO",
-    photo: "/team/josh.webp",
+    photo: "/team/color/josh.webp",
   },
 ];
