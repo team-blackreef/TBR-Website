@@ -94,7 +94,6 @@ export function PageMotion() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       reveals();
       parallax();
-      scrubWords();
       clipReveals();
       processLine();
       marquees();
@@ -201,26 +200,6 @@ function parallax() {
       scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
     });
   }
-}
-
-/** The manifesto: pinned briefly while each word brightens in reading order. */
-function scrubWords() {
-  gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((block) => {
-    const words = block.querySelectorAll("[data-word]");
-    const pin = block.closest<HTMLElement>("[data-pin]") ?? block;
-    const section = pin.parentElement ?? pin;
-    gsap.fromTo(
-      words,
-      { opacity: 0.6 }, // unread words stay readable: 60% white is about 5.7:1 on black
-      {
-        opacity: 1,
-        ease: "none",
-        stagger: 0.04,
-        // Pinned for half a screen on top of the section's own height: 1.5 screens in all.
-        scrollTrigger: { trigger: section, start: "top top", end: "+=50%", scrub: 0.3, pin },
-      }
-    );
-  });
 }
 
 /** Images open from a rounded inset to full bleed. */

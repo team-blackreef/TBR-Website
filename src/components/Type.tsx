@@ -19,16 +19,4 @@ export function Rise({ as: Tag = "h2", className, children, id }: Props) {
   );
 }
 
-/** Text whose words brighten one by one as the reader scrolls (see Motion scrubWords). */
-export function ScrubWords({ as: Tag = "p", className, children }: Props) {
-  return (
-    <Tag className={className} data-scrub-words>
-      {children.split(" ").map((w, i) => (
-        <span key={i} data-word>
-          {w}{" "}
-        </span>
-      ))}
-    </Tag>
-  );
-}
 

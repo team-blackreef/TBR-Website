@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { PageMotion } from "@/components/Motion";
-import { ReefField } from "@/components/ReefField";
-import { Rise, ScrubWords } from "@/components/Type";
+import { ReefType } from "@/components/ReefType";
+import { Rise } from "@/components/Type";
 import { Glyph } from "@/components/Logo";
 import { Chevron } from "@/components/Chevron";
 import { Faq } from "@/components/Faq";
@@ -31,7 +31,7 @@ export default function Home() {
       <JsonLd data={homeGraph} />
       <PageMotion />
       <Hero />
-      <Manifesto />
+      <Problems />
       <HandScene />
       <Services />
       <Marquee />
@@ -48,7 +48,7 @@ function Hero() {
   return (
     <section className={`${s.hero} on-dark`} data-tone="dark" data-hero aria-labelledby="hero-title">
       <div className={s.bloom} data-hero-layer="0.22" aria-hidden="true" />
-      <ReefField className={s.field} layer="0.12" fitAbove="[data-hero-copy]" />
+      <ReefType className={s.field} fitAbove="[data-hero-copy]" />
       <div className={`container ${s.heroCopy}`} data-hero-copy>
         <h1 id="hero-title" className={`display glitch ${s.heroTitle}`}>
           <span className={s.line}>
@@ -67,7 +67,7 @@ function Hero() {
             Start a project
           </Link>
           <Link href="/services" className="btn btn-outline">
-            See what we build
+            See what we do
           </Link>
         </div>
       </div>
@@ -75,15 +75,42 @@ function Hero() {
   );
 }
 
-function Manifesto() {
+// What people tell us, in their words, and what we would build for it.
+const problems = [
+  { said: "We take bookings over WhatsApp and lose half of them.", fix: "Online booking with reminders", service: "websites" },
+  { said: "Our website looks like it was built in 2012.", fix: "A fast new site you can edit yourself", service: "websites" },
+  { said: "Customers keep calling to ask where their order is.", fix: "An app with live order tracking", service: "apps" },
+  { said: "The whole business runs on one shared spreadsheet.", fix: "A proper tool, with roles and an audit trail", service: "software" },
+  { said: "People start signing up, then give up halfway.", fix: "A redesigned flow, tested with real users", service: "design" },
+  { said: "If our server died tonight, we would lose everything.", fix: "Tested backups, a firewall and monitoring", service: "security" },
+  { said: "Nobody has touched our app since it launched.", fix: "Updates, fixes and a monthly block of hours", service: "care" },
+] as const;
+
+function Problems() {
   return (
-    <section className={`${s.manifesto} on-dark`} data-tone="dark" aria-label="Why we are called Team BlackReef">
-      <div className={s.manifestoPin} data-pin>
-        <div className="container">
-          <ScrubWords className={s.manifestoText}>
-            A reef isn&apos;t one thing. It&apos;s thousands of small things, each placed with care, until the whole is something no one can ignore. That&apos;s how we build software.
-          </ScrubWords>
-        </div>
+    <section className={`section on-dark ${s.problems}`} data-tone="dark" aria-labelledby="problems-title">
+      <div className="container">
+        <header className={s.problemsHead}>
+          <Rise className="display" id="problems-title">
+            Sound familiar?
+          </Rise>
+          <p className="lede" data-reveal>
+            Most projects start with a sentence like one of these. Here is what we would build for each.
+          </p>
+        </header>
+        <ul className={s.problemList} data-reveal="stagger">
+          {problems.map((p) => (
+            <li key={p.said}>
+              <Link href={`/services#${p.service}`} className={s.problem}>
+                <q className={s.said}>{p.said}</q>
+                <span className={s.fix}>
+                  <Chevron />
+                  {p.fix}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -190,7 +217,7 @@ function Services() {
       <div className="container">
         <header className={s.sectionHead}>
           <Rise className="display" id="services-title">
-            What we build.
+            What we do.
           </Rise>
           <p className="lede" data-reveal>
             Tell us the problem. We will tell you what it takes to solve it, and what it costs,
