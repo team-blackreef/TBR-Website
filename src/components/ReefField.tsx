@@ -28,8 +28,14 @@ export function ReefField({
   focusY = 0.5,
   fill = 0.86,
   fitAbove,
+  handoffAt,
 }: {
   className?: string;
+  /**
+   * Ms after start when the settled glyph dissolves so a layer beneath can take
+   * over (ReefType). The badge morph is skipped and the loop stops for good.
+   */
+  handoffAt?: number;
   /** Parallax depth for the hero (see Motion.tsx data-hero-layer). */
   layer?: string;
   /**
@@ -72,6 +78,8 @@ export function ReefField({
     let raf = 0;
     let running = false;
     let start = 0;
+    let fadeOut = 1; // 1 until the handoff, then down to 0
+    let done = false;
 
     function sampleGlyph(gw: number, gh: number, count: number) {
       const off = document.createElement("canvas");
@@ -233,7 +241,7 @@ export function ReefField({
       ctx!.globalCompositeOperation = "source-over";
       const t = time / 1000;
       const ramp = Math.min(1, (time - start) / 2600);
-      const raw = reduced ? 1 : Math.min(1, Math.max(0, (time - start - MORPH_AT) / MORPH_FOR));
+      const raw = handoffAt !== undefined ? 0 : reduced ? 1 : Math.min(1, Math.max(0, (time - start - MORPH_AT) / MORPH_FOR));
       const m = raw * raw * (3 - 2 * raw); // smoothstep: glyph -> badge
       const sc = scatter * scatter;
       const R = Math.max(70, W * 0.08);
@@ -279,7 +287,7 @@ export function ReefField({
         y[i] += vy[i];
       }
 
-      const dim = 1 - sc * 0.6;
+      const dim = (1 - sc * 0.6) * fadeOut;
       const groups = [
         [0, glyphN, glyphColour, GLYPH_ALPHA],
         [glyphN, n, rimColour, RIM_ALPHA],
@@ -314,12 +322,21 @@ export function ReefField({
 
     function loop(time: number) {
       if (!start) start = time;
+      if (handoffAt !== undefined && time - start > handoffAt) {
+        fadeOut = Math.max(0, 1 - (time - start - handoffAt) / 900);
+        if (fadeOut === 0) {
+          ctx!.clearRect(0, 0, W, H);
+          done = true;
+          pause();
+          return;
+        }
+      }
       draw(time);
       raf = requestAnimationFrame(loop);
     }
 
     function play() {
-      if (running || reduced) return;
+      if (running || reduced || done) return;
       running = true;
       raf = requestAnimationFrame(loop);
     }
@@ -330,12 +347,13 @@ export function ReefField({
     }
 
     build(false);
-    if (reduced) draw(0);
+    // With a handoff, reduced motion leaves the canvas empty and the layer beneath shows at once.
+    if (reduced && handoffAt === undefined) draw(0);
 
     let cancelled = false;
     const img = new Image();
     img.onload = () => {
-      if (cancelled) return;
+      if (cancelled || handoffAt !== undefined) return;
       badge = img;
       build(!reduced);
       if (reduced) draw(0);
@@ -349,8 +367,9 @@ export function ReefField({
     const ro = new ResizeObserver(() => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
+        if (done) return;
         build(true);
-        if (reduced) draw(0);
+        if (reduced && handoffAt === undefined) draw(0);
       }, 120);
     });
     ro.observe(canvas);
@@ -388,7 +407,7 @@ export function ReefField({
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [focusY, fill, fitAbove]);
+  }, [focusY, fill, fitAbove, handoffAt]);
 
   return <canvas ref={ref} className={className} data-hero-layer={layer} aria-hidden="true" />;
 }

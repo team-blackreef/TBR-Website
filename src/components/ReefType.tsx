@@ -24,9 +24,13 @@ const OUTSIDE =
   "online shops admin panels integrations audit trails monitoring hosting updates prototypes " +
   "user flows wireframes access control recovery plans analytics app store google play ";
 
+// For slivers of the shape too narrow for the main text.
+const SHORT = ["web", "UX", "apps", "API", "iOS", "UI", "code", "SQL", "data", "CSS", "ship", "dev", "care", "Go"];
+let shortAt = 0;
+
 type Flow = { prepared: PreparedTextWithSegments; cursor: LayoutCursor };
 
-export function ReefType({ className, fitAbove }: { className?: string; fitAbove?: string }) {
+export function ReefType({ className, fitAbove, layer }: { className?: string; fitAbove?: string; layer?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -46,20 +50,20 @@ export function ReefType({ className, fitAbove }: { className?: string; fitAbove
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
 
-      // The band between the nav and the hero copy, as in ReefField.
+      // The same band and glyph box as ReefField, so the particles hand over to the type in place.
       let bandTop = 0;
       let bandH = H;
       const below = fitAbove ? canvas.closest("section")?.querySelector<HTMLElement>(fitAbove) : null;
       if (below) {
         const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 52;
-        bandTop = nav + 8;
-        bandH = Math.max(140, below.offsetTop - bandTop - 12);
+        bandTop = nav + 12;
+        bandH = Math.max(120, below.offsetTop - bandTop - 16);
       }
 
-      const gh = Math.min(bandH * 0.92, W * 0.62 * (GLYPH_BOX.h / GLYPH_BOX.w));
+      const gh = Math.min(bandH * 0.9, W * 0.7 * (GLYPH_BOX.h / GLYPH_BOX.w));
       const gw = gh * (GLYPH_BOX.w / GLYPH_BOX.h);
       const gx = (W - gw) / 2;
-      const gy = bandTop + (bandH - gh) / 2;
+      const gy = Math.max(8, bandTop + bandH / 2 - gh / 2);
       const cx = W / 2;
       const cy = gy + gh / 2;
 
@@ -138,7 +142,7 @@ export function ReefType({ className, fitAbove }: { className?: string; fitAbove
     };
   }, [fitAbove]);
 
-  return <canvas ref={ref} className={className} aria-hidden="true" />;
+  return <canvas ref={ref} className={className} data-hero-layer={layer} aria-hidden="true" />;
 }
 
 /** Sets the next words of a flow into one run, stretched to its full width so edges stay crisp. */
@@ -159,9 +163,8 @@ function setRun(
   if (span < size * 0.6) return;
   ctx.font = font;
   ctx.globalAlpha = alpha;
-  // Slivers too narrow for a word get a solid stroke of ink instead of a broken word.
   if (span < size * 4.5) {
-    ctx.fillRect(x, y - size * 0.18, span, size * 0.36);
+    fillSliver(ctx, x, y, span, size);
     return;
   }
   let range = layoutNextLineRange(flow.prepared, span, flow.cursor);
@@ -170,9 +173,9 @@ function setRun(
     range = layoutNextLineRange(flow.prepared, span, flow.cursor);
     if (!range) return;
   }
-  // Pretext splits a word that cannot fit; draw ink there rather than half a word.
+  // Pretext splits a word that cannot fit; use a short word there rather than half of one.
   if (range.end.graphemeIndex !== 0) {
-    ctx.fillRect(x, y - size * 0.18, span, size * 0.36);
+    fillSliver(ctx, x, y, span, size);
     return;
   }
   flow.cursor = range.end;
@@ -188,4 +191,20 @@ function setRun(
     ctx.fillText(word, x, y);
     x += ctx.measureText(word).width + gap;
   }
+}
+
+/** A short word that fits the sliver, or failing that a fine rule, so narrow strokes still read as type. */
+function fillSliver(ctx: CanvasRenderingContext2D, x: number, y: number, span: number, size: number) {
+  for (let tries = 0; tries < SHORT.length; tries++) {
+    const word = SHORT[shortAt++ % SHORT.length];
+    const w = ctx.measureText(word).width;
+    if (w <= span) {
+      ctx.fillText(word, x + (span - w) / 2, y);
+      return;
+    }
+  }
+  const a = ctx.globalAlpha;
+  ctx.globalAlpha = a * 0.6;
+  ctx.fillRect(x, y - size * 0.1, span, size * 0.2);
+  ctx.globalAlpha = a;
 }

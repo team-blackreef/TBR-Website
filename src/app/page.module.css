@@ -913,12 +913,18 @@
   }
 }
 
-/* The type glyph fades in once it has been laid out. */
-.field {
+/* The type glyph fades in as the particles dissolve (HANDOFF_MS in page.tsx). */
+.type {
   opacity: 0;
-  transition: opacity 1.2s var(--ease-out);
 }
 
-.field[data-ready] {
+.type[data-ready] {
   opacity: 1;
+  transition: opacity 1.2s var(--ease-out) 3.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type[data-ready] {
+    transition: none;
+  }
 }

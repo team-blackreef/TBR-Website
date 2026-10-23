@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { PageMotion } from "@/components/Motion";
+import { ReefField } from "@/components/ReefField";
 import { ReefType } from "@/components/ReefType";
 import { Rise } from "@/components/Type";
 import { Glyph } from "@/components/Logo";
@@ -44,11 +45,15 @@ export default function Home() {
   );
 }
 
+const HANDOFF_MS = 3400;
+
 function Hero() {
   return (
     <section className={`${s.hero} on-dark`} data-tone="dark" data-hero aria-labelledby="hero-title">
       <div className={s.bloom} data-hero-layer="0.22" aria-hidden="true" />
-      <ReefType className={s.field} fitAbove="[data-hero-copy]" />
+      {/* Grains of light assemble the glyph, then dissolve into the same glyph set in type. */}
+      <ReefType className={`${s.field} ${s.type}`} layer="0.12" fitAbove="[data-hero-copy]" />
+      <ReefField className={s.field} layer="0.12" fitAbove="[data-hero-copy]" handoffAt={HANDOFF_MS} />
       <div className={`container ${s.heroCopy}`} data-hero-copy>
         <h1 id="hero-title" className={`display glitch ${s.heroTitle}`}>
           <span className={s.line}>
