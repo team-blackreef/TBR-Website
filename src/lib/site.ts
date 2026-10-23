@@ -232,6 +232,7 @@ export const team: readonly Member[] = [
     name: "Josh",
     fullName: "Joshua Wang",
     linkedin: "https://www.linkedin.com/in/joshua-wangmy/",
+    website: "https://joshwmy.com",
     role: "Co-founder & CFO",
     photo: "/team/color/josh.webp",
   },
