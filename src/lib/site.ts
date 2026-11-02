@@ -184,11 +184,19 @@ export const faqs = [
 ] as const;
 
 // fullName and linkedin feed the founder structured data.
-type Member = {
+export type Member = {
+  // URL of the member's contact card, /team/<slug>, which the NFC cards open.
+  // Changing it breaks cards already written, so leave it alone once printed.
+  slug: string;
   name: string;
   fullName?: string;
   role: string;
   photo: string;
+  // Saved into the phone's contacts from /team/<slug>. Both are public: anyone
+  // with the link can read them. Without an email the company address is used.
+  // Write phone numbers in international form, e.g. "+230 5123 4567".
+  email?: string;
+  phone?: string;
   // Shown when a visitor taps the portrait on About. Add any that exist.
   linkedin?: string;
   website?: string;
@@ -198,6 +206,7 @@ type Member = {
 
 export const team: readonly Member[] = [
   {
+    slug: "kshitij",
     name: "Kshitij",
     fullName: "Kshitij Jha",
     linkedin: "https://www.linkedin.com/in/kshitij-jha2006/",
@@ -206,6 +215,7 @@ export const team: readonly Member[] = [
     photo: "/team/color/kshitij.webp",
   },
   {
+    slug: "dhruv",
     name: "Dhruv",
     fullName: "Dhruv Bisht",
     linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
@@ -213,6 +223,7 @@ export const team: readonly Member[] = [
     photo: "/team/color/dhruv.webp",
   },
   {
+    slug: "oleg",
     name: "Oleg",
     fullName: "Oleg Narainen",
     linkedin: "https://www.linkedin.com/in/oleg-narainen-071123365/",
@@ -221,6 +232,7 @@ export const team: readonly Member[] = [
     photo: "/team/color/oleg.webp",
   },
   {
+    slug: "caellum",
     name: "Caellum",
     fullName: "Caellum Buys",
     linkedin: "https://www.linkedin.com/in/caellum-buys/",
@@ -229,6 +241,7 @@ export const team: readonly Member[] = [
     photo: "/team/color/caellum.webp",
   },
   {
+    slug: "josh",
     name: "Josh",
     fullName: "Joshua Wang",
     linkedin: "https://www.linkedin.com/in/joshua-wangmy/",

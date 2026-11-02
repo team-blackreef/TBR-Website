@@ -19,4 +19,10 @@ Copy `.env.example` to `.env.local` and fill it in (see the file for what each v
 - `public/`: brand marks, team portraits (`-color` versions show on hover), the origin photo.
 - `Assets/`: original source media, not served.
 
+## NFC business cards
+
+Each founder has a contact card at `/team/<slug>` (e.g. `/team/josh`). Its "Save contact" button serves `/team/<slug>/contact.vcf`, a vCard 3.0 file that opens a "Create New Contact" sheet on iPhone and imports into Contacts on Android. Both are built from the `team` entry in `src/lib/site.ts`; add `email` and `phone` there to include them. The contact photo is `public/team/card/<slug>.jpg` (square JPEG, about 360px).
+
+To program a card, write a single URL record such as `https://www.teamblackreef.com/team/josh` with an app like NFC Tools. Use the `www` address, since the bare domain redirects. Test on an iPhone and an Android phone, then lock the tag. Don't change a slug once cards are printed.
+
 Launch status and compliance notes: `checklist.md`.

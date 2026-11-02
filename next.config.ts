@@ -38,6 +38,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // The contact file route reads the member's photo from disk. It is built
+  // ahead of time, but ship the photos with it in case it ever runs live.
+  outputFileTracingIncludes: {
+    "/team/*/contact.vcf": ["./public/team/card/*.jpg"],
+  },
+  // NFC cards open /team/<name>; a bare /team goes to the team on About.
+  async redirects() {
+    return [{ source: "/team", destination: "/about", permanent: false }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
