@@ -207,6 +207,7 @@ export type Member = {
 export const team: readonly Member[] = [
   {
     slug: "kshitij",
+    email: "kshitij@teamblackreef.com",
     name: "Kshitij",
     fullName: "Kshitij Jha",
     linkedin: "https://www.linkedin.com/in/kshitij-jha2006/",
@@ -216,6 +217,7 @@ export const team: readonly Member[] = [
   },
   {
     slug: "dhruv",
+    email: "dhruv@teamblackreef.com",
     name: "Dhruv",
     fullName: "Dhruv Bisht",
     linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
@@ -224,6 +226,7 @@ export const team: readonly Member[] = [
   },
   {
     slug: "oleg",
+    email: "oleg@teamblackreef.com",
     name: "Oleg",
     fullName: "Oleg Narainen",
     linkedin: "https://www.linkedin.com/in/oleg-narainen-071123365/",
@@ -233,6 +236,7 @@ export const team: readonly Member[] = [
   },
   {
     slug: "caellum",
+    email: "caellum@teamblackreef.com",
     name: "Caellum",
     fullName: "Caellum Buys",
     linkedin: "https://www.linkedin.com/in/caellum-buys/",
@@ -242,6 +246,8 @@ export const team: readonly Member[] = [
   },
   {
     slug: "josh",
+    email: "josh@teamblackreef.com",
+    phone: "+230 5905 4813",
     name: "Josh",
     fullName: "Joshua Wang",
     linkedin: "https://www.linkedin.com/in/joshua-wangmy/",
