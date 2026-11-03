@@ -1,0 +1,23 @@
+# Vercel blocks deploys of commits from people outside the Vercel team.
+# This deploys those pushes with Kshitij's token instead.
+name: Deploy teammate pushes
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Kshitij's own pushes already deploy through the Vercel Git integration.
+    if: github.actor != 'kshitij406'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx --yes vercel@latest deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
