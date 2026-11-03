@@ -202,6 +202,9 @@ export type Member = {
   website?: string;
   github?: string;
   instagram?: string;
+  // Gives the contact card a pulsing light behind the photo and animated
+  // entrance. Opt-in per member.
+  animatedCard?: boolean;
 };
 
 export const team: readonly Member[] = [
@@ -216,15 +219,6 @@ export const team: readonly Member[] = [
     photo: "/team/color/kshitij.webp",
   },
   {
-    slug: "dhruv",
-    email: "dhruv@teamblackreef.com",
-    name: "Dhruv",
-    fullName: "Dhruv Bisht",
-    linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
-    role: "Co-founder & CIO",
-    photo: "/team/color/dhruv.webp",
-  },
-  {
     slug: "oleg",
     email: "oleg@teamblackreef.com",
     name: "Oleg",
@@ -233,6 +227,16 @@ export const team: readonly Member[] = [
     website: "https://olegnar.com",
     role: "Co-founder & CTO",
     photo: "/team/color/oleg.webp",
+    animatedCard: true,
+  },
+  {
+    slug: "dhruv",
+    email: "dhruv@teamblackreef.com",
+    name: "Dhruv",
+    fullName: "Dhruv Bisht",
+    linkedin: "https://www.linkedin.com/in/dhruvksbisht/",
+    role: "Co-founder & CIO",
+    photo: "/team/color/dhruv.webp",
   },
   {
     slug: "caellum",

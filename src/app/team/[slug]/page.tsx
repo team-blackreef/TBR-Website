@@ -59,16 +59,26 @@ export default async function TeamCardPage({ params }: PageProps<"/team/[slug]">
   return (
     <section className={s.page} data-tone="light" aria-labelledby="card-name">
       <div className={`container ${s.wrap}`}>
-        <div className={s.card}>
-          <Image
-            className={s.photo}
-            src={m.photo}
-            alt={`${name}, ${m.role} of ${site.name}`}
-            width={800}
-            height={1000}
-            sizes="168px"
-            priority
-          />
+        <div className={m.animatedCard ? `${s.card} ${s.animated}` : s.card}>
+          <div className={s.portrait}>
+            {m.animatedCard && (
+              <>
+                <span className={s.halo} aria-hidden="true" />
+                <span className={s.ripple} aria-hidden="true" />
+                <span className={s.ripple} aria-hidden="true" />
+                <span className={s.orbit} aria-hidden="true" />
+              </>
+            )}
+            <Image
+              className={s.photo}
+              src={m.photo}
+              alt={`${name}, ${m.role} of ${site.name}`}
+              width={800}
+              height={1000}
+              sizes="168px"
+              priority
+            />
+          </div>
           <h1 id="card-name" className={`display ${s.name}`}>
             {name}
           </h1>
