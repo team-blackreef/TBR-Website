@@ -342,10 +342,10 @@ function Origin() {
       <figure className={s.photo} data-reveal>
         <div className={s.photoFrame} data-parallax-img>
           <Image
-            src="/media/group-team.webp"
+            src="/media/finnovate-team.webp"
             alt="Four Team BlackReef founders at their laptops at a hackathon table, smiling at the camera, with other teams working in the hall behind them."
-            width={1040}
-            height={694}
+            width={2000}
+            height={1333}
             sizes="100vw"
           />
         </div>

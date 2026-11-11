@@ -723,7 +723,7 @@
      crop the group down to one face. */
   .photoFrame {
     height: auto;
-    aspect-ratio: 1040 / 694;
+    aspect-ratio: 2000 / 1333;
   }
 
   .tile {
