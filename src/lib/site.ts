@@ -226,7 +226,8 @@ export const team: readonly Member[] = [
     linkedin: "https://www.linkedin.com/in/oleg-narainen-071123365/",
     website: "https://olegnar.com",
     role: "Co-founder & CTO",
-    photo: "/team/color/oleg.webp",
+    // Renamed when the photo changed, so cached copies of the old one are not served.
+    photo: "/team/color/oleg-2.webp",
     animatedCard: true,
   },
   {
