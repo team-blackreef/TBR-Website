@@ -24,7 +24,7 @@
 .title,
 .intro :global(.lede),
 .details {
-  animation: contactIn 1.3s var(--ease-out) both;
+  animation: contactIn 0.9s var(--ease-out) both;
 }
 
 .intro :global(.lede) {
@@ -40,13 +40,13 @@
   border-radius: var(--radius-tile);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line), var(--glow-md);
-  animation: contactIn 1.3s var(--ease-out) 0.18s both;
+  animation: contactIn 0.9s var(--ease-out) 0.18s both;
 }
 
 @keyframes contactIn {
   from {
     opacity: 0;
-    transform: translateY(36px);
+    transform: translateY(32px);
   }
 }
 

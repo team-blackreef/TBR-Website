@@ -184,8 +184,23 @@
 }
 
 .submit button[disabled] {
-  opacity: 0.6;
+  opacity: 0.7;
   cursor: progress;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 .status {
@@ -202,9 +217,17 @@
   padding-block: 24px;
 }
 
+/* The tick draws itself, then the badge pulses once to confirm. */
 .sent svg {
   width: 56px;
   height: 56px;
+  animation: confirm 0.45s var(--ease-out) 1s;
+}
+
+@keyframes confirm {
+  40% {
+    transform: scale(1.12);
+  }
 }
 
 .ring {

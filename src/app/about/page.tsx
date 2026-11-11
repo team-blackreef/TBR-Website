@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
-import { BrandMark } from "@/components/BrandMark";
 import { CtaBand } from "@/components/CtaBand";
 import { team } from "@/lib/site";
 import { aboutGraph, pageMetadata } from "@/lib/seo";
@@ -18,16 +18,16 @@ export const metadata: Metadata = pageMetadata({
 
 const values = [
   {
-    title: "Small things, done carefully.",
-    text: "Good software is thousands of small decisions made well. We sweat the loading states, the error messages and the edge cases, because that is what people notice.",
+    title: "We design the small states too.",
+    text: "Good software is thousands of small decisions made well. Loading states, error messages and edge cases get designed, not left to chance, because that is what people notice.",
   },
   {
-    title: "Built to last.",
-    text: "We choose proven, well-supported technology and write code another team could pick up tomorrow. You should never be stuck with us.",
+    title: "Code another team could take over.",
+    text: "We choose proven, well-supported technology and write it so another team could pick it up tomorrow. You should never be stuck with us.",
   },
   {
-    title: "Plain talk.",
-    text: "Clear quotes, honest timelines, and a straight answer when something is not worth building. No jargon, no surprises on the invoice.",
+    title: "A straight answer, even when it is no.",
+    text: "Clear quotes, honest timelines, and we will tell you when something is not worth building. No jargon, no surprises on the invoice.",
   },
 ];
 
@@ -39,11 +39,11 @@ export default function AboutPage() {
       <section className={`${s.hero} on-dark`} data-tone="dark" aria-labelledby="about-title">
         <div className="container">
           <h1 id="about-title" className={`display ${s.title}`}>
-            A small team that builds carefully.
+            Five founders who build every project themselves.
           </h1>
           <p className={`lede ${s.lede}`}>
-            We are five builders based in Mauritius. We started as a hackathon team and realised we
-            liked building for other people even more than building for judges.
+            We are based in Mauritius. We started as a hackathon team and realised we liked building
+            for other people even more than building for judges.
           </p>
         </div>
       </section>
@@ -72,9 +72,15 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className={s.markWrap} data-reveal data-drift="0.08">
-            <BrandMark className={s.mark} />
-          </div>
+          <figure className={s.storyPhoto} data-reveal>
+            <Image
+              src="/media/hackathon-build.webp"
+              alt="Team BlackReef at work during a hackathon, gathered around laptops at a long table in a university hall."
+              width={1200}
+              height={918}
+              sizes="(max-width: 820px) 100vw, 480px"
+            />
+          </figure>
         </div>
       </section>
 
@@ -85,13 +91,13 @@ export default function AboutPage() {
               The team.
             </Rise>
             <p className="lede" data-reveal>
-              Every project is designed and built by the founders. When you work with Team BlackReef,
-              these are the people you work with.
+              Every project is designed and built by the founders, so these are the people you work
+              with. Tap a portrait to find each of us online.
             </p>
           </header>
           <ul className={s.team} data-reveal="stagger">
             {team.map((m) => (
-              <li key={m.name} className={s.member} data-drift={["0.03", "0.07", "0.03", "0.07", "0.03"][team.indexOf(m)] ?? "0.03"}>
+              <li key={m.name} className={s.member}>
                 <TeamCard m={m} />
                 <h3 className={s.name}>{m.name}</h3>
                 <p className="muted">{m.role}</p>

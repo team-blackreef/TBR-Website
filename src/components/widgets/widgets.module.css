@@ -17,6 +17,7 @@
   font-family: var(--font);
   font-size: 14px;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums; /* prices, times and counts line up */
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.5),
     0 24px 60px -20px rgba(0, 0, 0, 0.8),
@@ -61,8 +62,9 @@
   background: #3a3a3c;
 }
 
-.primary:active {
-  transform: scale(0.98);
+.primary:active,
+.ghost:active {
+  transform: scale(0.97);
 }
 
 .ghost {
@@ -76,7 +78,7 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
 }
 
 .ghost:hover {
@@ -108,7 +110,7 @@
   cursor: pointer;
 }
 
-/* "Try it" hint: only after scripts run, fades once the widget has been used */
+/* "Try it" hint: only after scripts run, still, and fades once the widget has been used */
 
 .hint {
   position: absolute;
@@ -123,20 +125,12 @@
   font-weight: 600;
   pointer-events: none;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: opacity 0.5s ease, transform 0.5s var(--ease-out);
-  animation: hint 2.4s ease-in-out infinite;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .hint[data-used] {
   opacity: 0;
-  transform: translateY(6px);
-  animation: none;
-}
-
-@keyframes hint {
-  50% {
-    transform: translateY(-3px);
-  }
+  transform: translateY(4px);
 }
 
 /* Website: a light browser */
@@ -455,7 +449,7 @@
   align-content: start;
   min-height: 470px;
   padding: 52px 18px 20px;
-  border-radius: 35px;
+  border-radius: 34px; /* the phone's 44 minus its 10 of bezel */
   background: var(--w-bg);
 }
 
@@ -834,10 +828,12 @@
   left: 3px;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  transition: transform 0.25s var(--ease-out);
+  transition:
+    transform 0.25s var(--ease-in-out),
+    width 0.15s var(--ease-out);
 }
 
 .switch[aria-checked="true"] span {
@@ -846,6 +842,15 @@
 
 .switch[aria-checked="true"] span::after {
   transform: translateX(16px);
+}
+
+/* While pressed the knob stretches 12% toward where it will go. */
+.switch:active span::after {
+  width: 20px;
+}
+
+.switch[aria-checked="true"]:active span::after {
+  transform: translateX(14px);
 }
 
 .logHead {

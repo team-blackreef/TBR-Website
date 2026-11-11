@@ -15,8 +15,8 @@ Copy `.env.example` to `.env.local` and fill it in (see the file for what each v
 - `src/lib/site.ts`: company details, services, process, FAQ and team. Most copy changes happen here.
 - `src/app/*`: pages (`/`, `/services`, `/about`, `/contact`, `/privacy`) and `api/contact`.
 - `src/components/ReefField.tsx`: the particle reef in the hero.
-- `src/components/Motion.tsx`: scroll choreography. Elements opt in with `data-*` attributes (`data-reveal`, `data-rise`, `data-parallax`, `data-clip`, ...). Content is fully visible without JavaScript or with reduced motion.
-- `public/`: brand marks, team portraits (`-color` versions show on hover), the origin photo.
+- `src/components/Motion.tsx`: scroll choreography. Elements opt in with `data-*` attributes (`data-reveal`, `data-rise`, `data-parallax-img`, ...). Content is fully visible without JavaScript or with reduced motion.
+- `public/`: brand marks, team portraits, the origin and hackathon photos.
 - `Assets/`: original source media, not served.
 
 ## NFC business cards

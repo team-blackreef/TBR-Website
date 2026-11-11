@@ -8,23 +8,23 @@
 }
 
 .title {
-  max-width: 10em;
+  max-width: 16em;
 }
 
 .title,
 .lede {
-  animation: aboutIn 1.4s var(--ease-out) both;
+  animation: aboutIn 0.9s var(--ease-out) both;
 }
 
 .lede {
-  animation-delay: 0.2s;
+  animation-delay: 0.12s;
 }
 
 @keyframes aboutIn {
   from {
     opacity: 0;
-    transform: translateY(40px);
-    filter: blur(8px);
+    transform: translateY(32px);
+    filter: blur(6px);
   }
 }
 
@@ -34,8 +34,8 @@
 
 .storyGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-  gap: clamp(40px, 8vw, 128px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 6vw, 96px);
   align-items: center;
 }
 
@@ -53,14 +53,16 @@
   line-height: 1.55;
 }
 
-.markWrap {
-  justify-self: center;
-  width: min(320px, 70vw);
+.storyPhoto {
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
-.mark {
+.storyPhoto img {
   width: 100%;
-  filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.35));
+  height: auto;
 }
 
 .head {
@@ -84,9 +86,9 @@
   position: relative;
   aspect-ratio: 4 / 5;
   margin-bottom: 16px;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   overflow: hidden;
-  background: var(--bg);
+  background: var(--surface-2); /* placeholder while the photo loads */
   box-shadow: 0 0 0 1px var(--line);
 }
 
@@ -102,7 +104,8 @@
 .portraitBtn:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: -4px;
-  border-radius: inherit;
+  /* Inset by 4px, so the ring's radius is the frame's minus 4. */
+  border-radius: calc(var(--radius-card) - 4px);
 }
 
 .portrait img {
@@ -117,27 +120,43 @@
   transform: scale(1.06);
 }
 
-/* A small "+" says the photo opens; it turns into a close mark when open. */
+/* A small plus (drawn like the FAQ's) says the photo opens; it turns into a
+   close mark when open. */
 .portraitCue {
   position: absolute;
   right: 10px;
   bottom: 10px;
-  display: grid;
-  place-items: center;
+  z-index: 1;
   width: 32px;
   height: 32px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  font-size: 20px;
-  line-height: 1;
-  transition: transform 0.4s var(--ease-out);
+  transition: transform 0.25s var(--ease-in-out);
+}
+
+.portraitCue::before,
+.portraitCue::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -6px;
+  border-radius: 1px;
+  background: #fff;
+}
+
+.portraitCue::after {
+  transform: rotate(90deg);
 }
 
 .portrait[data-open] .portraitCue {
   transform: rotate(45deg);
 }
 
+/* The panel grows out of the plus in the corner and shrinks back into it.
+   Exit is about 20% shorter than the entrance. */
 .links {
   position: absolute;
   inset: auto 0 0;
@@ -145,11 +164,26 @@
   gap: 10px;
   padding: 16px 12px 52px;
   background: rgba(0, 0, 0, 0.82);
-  animation: linksIn 0.4s var(--ease-out) both;
+  transform-origin: calc(100% - 26px) calc(100% - 26px);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    display 0.2s allow-discrete;
 }
 
 .links[hidden] {
   display: none;
+  opacity: 0;
+  transform: scale(0.95);
+  transition-duration: 0.16s;
+  transition-timing-function: ease-in;
+}
+
+@starting-style {
+  .links:not([hidden]) {
+    opacity: 0;
+    transform: scale(0.95);
+  }
 }
 
 .links p {
@@ -186,13 +220,6 @@
   height: 16px;
 }
 
-@keyframes linksIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
 .name {
   font-family: var(--font-display);
   font-size: 1rem;
@@ -201,20 +228,19 @@
   letter-spacing: -0.01em;
 }
 
+/* Same ruled list as the commitments on the home page. */
 .values {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  column-gap: clamp(24px, 4vw, 64px);
 }
 
 .values li {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   align-content: start;
-  padding: clamp(24px, 3vw, 36px);
-  border-radius: var(--radius-tile);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
 }
 
 @media (max-width: 1024px) {
@@ -237,6 +263,6 @@
   }
 
   .portrait {
-    border-radius: 16px;
+    --radius-card: 16px;
   }
 }

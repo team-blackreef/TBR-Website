@@ -29,7 +29,6 @@
   align-items: center;
   gap: 10px;
   margin-right: auto;
-  font-size: 17px;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 900;
@@ -71,12 +70,16 @@
   font-size: 14px;
   font-weight: 600;
   box-shadow: var(--glow-sm);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
 }
 
 .cta:hover {
   background: #e6e6e6;
   box-shadow: var(--glow-md);
+}
+
+.cta:active {
+  transform: scale(0.97);
 }
 
 .toggle {
@@ -134,8 +137,8 @@
 }
 
 .menu li {
-  animation: menuIn 0.45s var(--ease-out) both;
-  animation-delay: calc(var(--i) * 40ms + 60ms);
+  animation: menuIn 0.25s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 30ms + 40ms);
 }
 
 .menu li a:not(:global(.btn)) {

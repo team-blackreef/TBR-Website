@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageMotion } from "@/components/Motion";
@@ -72,6 +71,10 @@ export default async function ServicePage({ params }: Params) {
             <p className="muted" data-reveal>
               {sv.detail}
             </p>
+            <figure className={s.stage} data-reveal>
+              <div className={s.demo}>{stage.demo}</div>
+              <figcaption className={s.caption}>{stage.caption}</figcaption>
+            </figure>
           </div>
           <div className={s.detail}>
             <ul className={s.includes} data-reveal="stagger">
@@ -86,15 +89,6 @@ export default async function ServicePage({ params }: Params) {
             </ul>
             <h2 className={s.label}>A good fit for</h2>
             <p data-reveal>{sv.fit}</p>
-          </div>
-        </div>
-        <div className={`container ${s.stage}`}>
-          <figure className={s.photo} data-reveal>
-            <Image src={stage.photo} alt={stage.alt} width={960} height={640} sizes="(max-width: 820px) 100vw, 560px" priority />
-            <figcaption>{stage.caption}</figcaption>
-          </figure>
-          <div className={s.demo} data-reveal>
-            {stage.demo}
           </div>
         </div>
       </section>

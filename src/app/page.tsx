@@ -5,13 +5,14 @@ import { PageMotion } from "@/components/Motion";
 import { ReefField } from "@/components/ReefField";
 import { ReefType } from "@/components/ReefType";
 import { Rise } from "@/components/Type";
-import { Glyph } from "@/components/Logo";
 import { Chevron } from "@/components/Chevron";
 import { Faq } from "@/components/Faq";
 import { WebsiteWidget } from "@/components/widgets/WebsiteWidget";
 import { AppWidget } from "@/components/widgets/AppWidget";
 import { InvoiceWidget } from "@/components/widgets/InvoiceWidget";
 import { SecurityWidget } from "@/components/widgets/SecurityWidget";
+import { CompareWidget } from "@/components/widgets/services/CompareWidget";
+import { UptimeWidget } from "@/components/widgets/services/UptimeWidget";
 import w from "@/components/widgets/widgets.module.css";
 import { CtaBand } from "@/components/CtaBand";
 import { commitments, services, steps, team } from "@/lib/site";
@@ -35,7 +36,6 @@ export default function Home() {
       <Services />
       <HandScene />
       <Problems />
-      <Marquee />
       <Process />
       <Origin />
       <Commitments />
@@ -55,7 +55,7 @@ function Hero() {
       <ReefType className={`${s.field} ${s.type}`} layer="0.12" fitAbove="[data-hero-copy]" />
       <ReefField className={s.field} layer="0.12" fitAbove="[data-hero-copy]" handoffAt={HANDOFF_MS} />
       <div className={`container ${s.heroCopy}`} data-hero-copy>
-        <h1 id="hero-title" className={`display glitch ${s.heroTitle}`}>
+        <h1 id="hero-title" className={`display ${s.heroTitle}`}>
           <span className={s.line}>
             <span>Software,</span>
           </span>{" "}
@@ -222,7 +222,7 @@ function Services() {
       <div className="container">
         <header className={s.sectionHead}>
           <Rise className="display" id="services-title">
-            What we do.
+            Six services, one team.
           </Rise>
           <p className="lede" data-reveal>
             Tell us the problem. We will tell you what it takes to solve it, and what it costs,
@@ -231,54 +231,45 @@ function Services() {
         </header>
 
         <div className={s.bento} data-reveal="stagger">
-          <article className={`${s.tile} ${s.tileWeb}`} data-spotlight>
+          <article className={`${s.tile} ${s.tileWeb}`}>
             <TileText service={web} />
             <div className={s.mock}>
               <WebsiteWidget />
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileApps}`} data-spotlight>
+          <article className={`${s.tile} ${s.tileApps}`}>
             <TileText service={apps} />
             <div className={s.mock}>
               <AppWidget />
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileSoftware}`} data-spotlight>
+          <article className={`${s.tile} ${s.tileSoftware}`}>
             <TileText service={software} />
             <div className={s.mock}>
               <InvoiceWidget />
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileDesign}`} data-spotlight>
+          <article className={`${s.tile} ${s.tileDesign}`}>
             <TileText service={design} />
-            <div className={s.select} aria-hidden="true">
-              <span className={s.selectBox}>
-                Aa
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className={s.cursor} />
+            <div className={s.mock}>
+              <CompareWidget />
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileSecurity}`} data-spotlight>
+          <article className={`${s.tile} ${s.tileWide}`}>
             <TileText service={security} />
             <div className={s.mock}>
               <SecurityWidget />
             </div>
           </article>
 
-          <article className={`${s.tile} ${s.tileCare}`} data-spotlight>
+          <article className={`${s.tile} ${s.tileWide}`}>
             <TileText service={care} />
-            <div className={s.pulse} aria-hidden="true">
-              {Array.from({ length: 30 }, (_, i) => (
-                <span key={i} style={{ "--i": i } as React.CSSProperties} />
-              ))}
+            <div className={s.mock}>
+              <UptimeWidget />
             </div>
           </article>
         </div>
@@ -296,25 +287,6 @@ function TileText({ service }: { service: (typeof services)[number] }) {
         Learn more<span className="sr-only"> about {service.name.toLowerCase()}</span> <Chevron />
       </Link>
     </div>
-  );
-}
-
-function Marquee() {
-  const words = services.map((sv) => sv.name);
-  const row = [...words, ...words, ...words];
-  return (
-    <section className={s.marquee} data-tone="light" aria-hidden="true">
-      {[0, 1].map((r) => (
-        <div key={r} className={s.marqueeRow} data-marquee>
-          {(r ? [...row].reverse() : row).map((w, i) => (
-            <span key={i} className={s.marqueeItem}>
-              {w}
-              <Glyph className={s.marqueeGlyph} />
-            </span>
-          ))}
-        </div>
-      ))}
-    </section>
   );
 }
 

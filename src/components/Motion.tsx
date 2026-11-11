@@ -43,19 +43,6 @@ export function SiteMotion() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  // A soft light that follows the pointer across tiles.
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.<HTMLElement>("[data-spotlight]");
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    return () => document.removeEventListener("pointermove", onMove);
-  }, []);
-
   return null;
 }
 
@@ -94,10 +81,7 @@ export function PageMotion() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       reveals();
       parallax();
-      clipReveals();
       processLine();
-      marquees();
-      spins();
       riseWords();
     });
 
@@ -114,7 +98,7 @@ export function PageMotion() {
   return null;
 }
 
-/** Fade and lift into view. A container with data-reveal="stagger" staggers its children. */
+/** Fade and lift into view. A container with data-reveal="stagger" staggers its children 30ms apart. */
 function reveals() {
   gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
     const stagger = el.dataset.reveal === "stagger";
@@ -124,7 +108,7 @@ function reveals() {
       autoAlpha: 0,
       duration: 0.8,
       ease: "expo.out",
-      stagger: stagger ? 0.06 : 0,
+      stagger: stagger ? 0.03 : 0,
       scrollTrigger: { trigger: el, start: "top 95%", once: true },
     });
   });
@@ -132,25 +116,11 @@ function reveals() {
 
 /**
  * Parallax, kept subtle. Phones get about 40% of the movement.
- *  - data-parallax="0.2": moves against the scroll by that fraction of its height.
- *  - data-drift="0.1": drifts slower than the page, centred on the viewport.
  *  - data-parallax-img: the image inside this frame slides within it.
+ *  - data-hero-layer="0.15": hero layers lag behind the headline as it scrolls away.
  */
 function parallax() {
   const k = window.matchMedia("(max-width: 820px)").matches ? 0.4 : 1;
-
-  gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
-    const a = parseFloat(el.dataset.drift || "0.1") * 100 * k;
-    gsap.fromTo(
-      el,
-      { yPercent: -a },
-      {
-        yPercent: a,
-        ease: "none",
-        scrollTrigger: { trigger: el.closest("section") ?? el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true },
-      }
-    );
-  });
 
   gsap.utils.toArray<HTMLElement>("[data-parallax-img]").forEach((frame) => {
     const img = frame.querySelector("img");
@@ -177,19 +147,6 @@ function parallax() {
     });
   }
 
-  gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-    const amount = parseFloat(el.dataset.parallax || "0.15") * 100 * k;
-    gsap.fromTo(
-      el,
-      { yPercent: amount },
-      {
-        yPercent: -amount,
-        ease: "none",
-        scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true },
-      }
-    );
-  });
-
   // The hero copy drifts up and fades as the reef scatters.
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   const copy = hero?.querySelector("[data-hero-copy]");
@@ -201,20 +158,6 @@ function parallax() {
       scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
     });
   }
-}
-
-/** Images open from a rounded inset to full bleed. */
-function clipReveals() {
-  gsap.utils.toArray<HTMLElement>("[data-clip]").forEach((el) => {
-    const img = el.querySelector("img");
-    const st = { trigger: el, start: "top 90%", end: "top 15%", scrub: true };
-    gsap.fromTo(
-      el,
-      { clipPath: "inset(12% 9% 12% 9% round 40px)" },
-      { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: st }
-    );
-    if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: st });
-  });
 }
 
 /** The process line draws itself and lights each step as it passes. */
@@ -244,36 +187,6 @@ function processLine() {
       },
     }
   );
-}
-
-/** Rows of type that slide with the scroll, alternate rows in opposite directions. */
-function marquees() {
-  gsap.utils.toArray<HTMLElement>("[data-marquee]").forEach((row, i) => {
-    const dir = i % 2 === 0 ? -1 : 1;
-    gsap.fromTo(
-      row,
-      { xPercent: dir < 0 ? 0 : -25 },
-      {
-        xPercent: dir < 0 ? -25 : 0,
-        ease: "none",
-        scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: true },
-      }
-    );
-  });
-}
-
-function spins() {
-  gsap.utils.toArray<HTMLElement>("[data-spin]").forEach((el) => {
-    gsap.fromTo(
-      el,
-      { rotate: -60 },
-      {
-        rotate: 120,
-        ease: "none",
-        scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
-      }
-    );
-  });
 }
 
 /** Headings marked data-rise lift in word by word from a clip mask. */

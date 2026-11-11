@@ -64,6 +64,11 @@ export function NotifyWidget() {
             </ul>
           </>
         )}
+        {mounted && (
+          <span className={base.hint} data-used={used || undefined} aria-hidden="true">
+            Try it
+          </span>
+        )}
       </div>
 
       <div className={s.sendRow} role="group" aria-label="Send a notification">
@@ -77,11 +82,6 @@ export function NotifyWidget() {
       <p className="sr-only" role="status" aria-live="polite">
         {opened ? `Opened ${opened.kind.opens}.` : notes[0] ? `New notification from ${notes[0].kind.app}.` : ""}
       </p>
-      {mounted && (
-        <span className={base.hint} data-used={used || undefined} aria-hidden="true">
-          Try it
-        </span>
-      )}
     </div>
   );
 }

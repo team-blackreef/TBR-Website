@@ -166,7 +166,13 @@ export function ContactForm() {
       {err("consent")}
 
       <div className={styles.submit}>
-        <button type="submit" className="btn btn-solid" disabled={status.kind === "sending"}>
+        <button
+          type="submit"
+          className="btn btn-solid"
+          disabled={status.kind === "sending"}
+          aria-busy={status.kind === "sending" || undefined}
+        >
+          {status.kind === "sending" && <span className={styles.spinner} aria-hidden="true" />}
           {status.kind === "sending" ? "Sending…" : "Send message"}
         </button>
         <p className={styles.status} role="status" aria-live="polite">

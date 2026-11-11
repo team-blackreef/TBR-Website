@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
@@ -21,13 +20,11 @@ export const metadata: Metadata = pageMetadata({
 const models = [
   {
     name: "A project",
-    text: "A fixed scope, a fixed price and a delivery date, agreed in a written proposal before we start. Best when you know what you need built.",
-    points: ["Fixed price", "Weekly releases", "Handover and training"],
+    text: "A fixed scope, a fixed price and a delivery date, agreed in a written proposal before we start. Weekly releases while we build, then handover and training. Best when you know what you need built.",
   },
   {
     name: "An ongoing partnership",
-    text: "A monthly block of design and development time for products that keep evolving. Best when you need a team on hand, not a one-off build.",
-    points: ["Monthly plan", "Priority support", "Roadmap reviews"],
+    text: "A monthly block of design and development time for products that keep evolving, with priority support and regular roadmap reviews. Best when you need a team on hand, not a one-off build.",
   },
 ];
 
@@ -66,9 +63,6 @@ export default function ServicesPage() {
           data-tone="light"
           aria-labelledby={`${sv.id}-title`}
         >
-          <span className={s.ghost} data-parallax="0.35" aria-hidden="true">
-            {sv.name}
-          </span>
           <div className={`container ${s.grid}`}>
             <div className={s.intro}>
               <Rise className="headline" id={`${sv.id}-title`}>
@@ -80,6 +74,10 @@ export default function ServicesPage() {
               <p className="muted" data-reveal>
                 {sv.detail}
               </p>
+              <figure className={s.stage} data-reveal>
+                <div className={s.demo}>{stages[sv.id].demo}</div>
+                <figcaption className={s.caption}>{stages[sv.id].caption}</figcaption>
+              </figure>
             </div>
             <div className={s.detail}>
               <h3 className={s.label}>What is included</h3>
@@ -100,15 +98,6 @@ export default function ServicesPage() {
               </Link>
             </div>
           </div>
-          <div className={`container ${s.stage}`} data-flip={i % 2 ? "" : undefined}>
-            <figure className={s.photo} data-reveal>
-              <Image src={stages[sv.id].photo} alt={stages[sv.id].alt} width={960} height={640} sizes="(max-width: 820px) 100vw, 560px" />
-              <figcaption>{stages[sv.id].caption}</figcaption>
-            </figure>
-            <div className={s.demo} data-reveal>
-              {stages[sv.id].demo}
-            </div>
-          </div>
         </section>
       ))}
 
@@ -119,14 +108,9 @@ export default function ServicesPage() {
           </Rise>
           <div className={s.modelGrid} data-reveal="stagger">
             {models.map((m) => (
-              <article key={m.name} className={s.model} data-spotlight>
+              <article key={m.name} className={s.model}>
                 <h3 className="title">{m.name}</h3>
                 <p className="muted">{m.text}</p>
-                <ul>
-                  {m.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
               </article>
             ))}
           </div>

@@ -46,9 +46,7 @@ export function TeamCard({ m }: { m: Member }) {
           height={1000}
           sizes="(max-width: 640px) 50vw, 20vw"
         />
-        <span className={s.portraitCue} aria-hidden="true">
-          +
-        </span>
+        <span className={s.portraitCue} aria-hidden="true" />
         <span className="sr-only">{open ? "Hide links" : `Show links for ${m.name}`}</span>
       </button>
       <div id={panelId} className={s.links} hidden={!open}>
