@@ -227,7 +227,7 @@ export const team: readonly Member[] = [
     website: "https://olegnar.com",
     role: "Co-founder & CTO",
     // Renamed when the photo changed, so cached copies of the old one are not served.
-    photo: "/team/color/oleg-2.webp",
+    photo: "/team/color/oleg-3.webp",
     animatedCard: true,
   },
   {
