@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { LIMITS, SERVICE_OPTIONS, validateEnquiry, type FieldErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
-import { playSendSound } from "@/lib/sendSound";
+import { playSendSound, playSentSound } from "@/lib/sendSound";
 import { Glyph } from "./Logo";
 import { Arrow } from "./Icons";
 import styles from "./ContactForm.module.css";
@@ -26,6 +26,13 @@ export function ContactForm() {
   const [shot, setShot] = useState<{ kind: Shot; n: number } | null>(null);
   const [slow, setSlow] = useState(false);
   const fire = (kind: Shot) => setShot((s) => ({ kind, n: (s?.n ?? 0) + 1 }));
+
+  // Chime as the tick is drawn on "Message sent" (it starts 0.5s in), or at once
+  // when motion is reduced and the tick appears straight away.
+  useEffect(() => {
+    if (status.kind !== "sent") return;
+    playSentSound(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.5);
+  }, [status.kind]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

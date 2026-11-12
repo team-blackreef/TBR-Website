@@ -1,20 +1,27 @@
-// The little "sent" sound for the contact form: a soft tick as the arrow is
-// released, then a short rising whoosh as it flies off. Made with the Web
-// Audio API, so there is no file to load. It only ever plays from a click.
+// The contact form's sounds, made with the Web Audio API so there is no file to
+// load: a tick and a rising whoosh as the Send arrow is fired off, then a soft
+// two-note chime as the tick is drawn on "Message sent". Both follow a click on
+// Send, which is what lets the browser play them.
 
 let ctx: AudioContext | null = null;
 
+function audio() {
+  const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AC) return null;
+  ctx ??= new AC();
+  if (ctx.state === "suspended") void ctx.resume();
+  const out = ctx.createGain();
+  out.gain.value = 0.5;
+  out.connect(ctx.destination);
+  return { ctx, out };
+}
+
 export function playSendSound() {
   try {
-    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AC) return;
-    ctx ??= new AC();
-    if (ctx.state === "suspended") void ctx.resume();
-
+    const a = audio();
+    if (!a) return;
+    const { ctx, out } = a;
     const t = ctx.currentTime + 0.02;
-    const out = ctx.createGain();
-    out.gain.value = 0.5;
-    out.connect(ctx.destination);
 
     // The tick, timed with the wind-up.
     const tick = ctx.createOscillator();
@@ -51,5 +58,40 @@ export function playSendSound() {
     air.stop(start + length);
   } catch {
     // Sound is a nicety; never let it get in the way of sending.
+  }
+}
+
+/**
+ * The chime for "Message sent": two soft bell notes a fifth apart, one for each
+ * stroke of the tick. `delay` is in seconds, to line it up with the drawing.
+ */
+export function playSentSound(delay = 0) {
+  try {
+    const a = audio();
+    if (!a) return;
+    const { ctx, out } = a;
+    const t = ctx.currentTime + 0.02 + delay;
+    const note = (freq: number, at: number, level: number) => {
+      // A sine with a quieter octave above it rings like a small bell.
+      for (const [mult, share] of [
+        [1, 1],
+        [2, 0.18],
+      ]) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq * mult;
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(level * share, at + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.9);
+        osc.connect(gain).connect(out);
+        osc.start(at);
+        osc.stop(at + 0.95);
+      }
+    };
+    note(1046.5, t, 0.16); // C6, as the tick starts down
+    note(1568, t + 0.16, 0.14); // G6, as it swings up
+  } catch {
+    // As above: never let sound get in the way.
   }
 }
