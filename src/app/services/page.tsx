@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
-import { CtaBand } from "@/components/CtaBand";
-import { Chevron } from "@/components/Chevron";
+import { Arrow, ArrowUpRight } from "@/components/Icons";
+import { GLYPH_PATH } from "@/components/Logo";
 import { services } from "@/lib/site";
 import { pageMetadata, servicesGraph } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
-import { stages } from "./stages";
 import s from "./services.module.css";
 
 export const metadata: Metadata = pageMetadata({
@@ -33,95 +32,94 @@ export default function ServicesPage() {
     <>
       <JsonLd data={servicesGraph} />
       <PageMotion />
-      <section className={s.hero} data-tone="light" aria-labelledby="services-title">
-        <div className="container">
-          <h1 id="services-title" className={`display ${s.title}`}>
-            Everything it takes to ship.
-          </h1>
-          <p className="lede">
-            Design, engineering and support under one roof. Pick one service or all six: either way
-            you get one team, one plan and one price agreed before we begin.
-          </p>
-        </div>
-      </section>
 
-      <nav className={s.subnav} aria-label="Services">
-        <ul className="container">
-          {services.map((sv) => (
-            <li key={sv.id}>
-              <a href={`#${sv.id}`}>{sv.name}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {services.map((sv, i) => (
-        <section
-          key={sv.id}
-          id={sv.id}
-          className={`${s.service} ${i % 2 ? "on-mist" : ""}`}
-          data-tone="light"
-          aria-labelledby={`${sv.id}-title`}
-        >
-          <div className={`container ${s.grid}`}>
-            <div className={s.intro}>
-              <Rise className="headline" id={`${sv.id}-title`}>
-                {sv.name}
-              </Rise>
-              <p className={s.summary} data-reveal>
-                {sv.summary}
-              </p>
-              <p className="muted" data-reveal>
-                {sv.detail}
-              </p>
-              <figure className={s.stage} data-reveal>
-                <div className={s.demo}>{stages[sv.id].demo}</div>
-                <figcaption className={s.caption}>{stages[sv.id].caption}</figcaption>
-              </figure>
-            </div>
-            <div className={s.detail}>
-              <h3 className={s.label}>What is included</h3>
-              <ul className={s.includes} data-reveal="stagger">
-                {sv.includes.map((item) => (
-                  <li key={item}>
-                    <svg viewBox="0 0 20 20" aria-hidden="true">
-                      <path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <h3 className={s.label}>A good fit for</h3>
-              <p data-reveal>{sv.fit}</p>
-              <Link href={`/services/${sv.id}`} className={`text-link ${s.more}`}>
-                More about {sv.name.toLowerCase()}<span className="sr-only"> in Mauritius</span> <Chevron />
+      <section className={s.hero} aria-labelledby="services-title">
+        <div className={`container ${s.heroGrid}`}>
+          <div className={s.heroCopy}>
+            <h1 id="services-title" className="h1">
+              Everything it takes to ship.
+            </h1>
+            <p className={`body2 ${s.soft} ${s.heroText}`}>
+              Design, engineering and support under one roof. Pick one service or all six: either way you
+              get one team, one plan and one price agreed before we begin.
+            </p>
+            <div className={s.heroActions}>
+              <Link href="/services#list" className="btn btn-primary">
+                See the six services
+                <Arrow />
               </Link>
+              <span className="caption">Fixed price, agreed before we begin</span>
             </div>
           </div>
-        </section>
-      ))}
-
-      <section className={`section on-dark ${s.models}`} data-tone="dark" aria-labelledby="models-title">
-        <div className="container">
-          <Rise className="display" id="models-title">
-            Two ways to work with us.
-          </Rise>
-          <div className={s.modelGrid} data-reveal="stagger">
-            {models.map((m) => (
-              <article key={m.name} className={s.model}>
-                <h3 className="title">{m.name}</h3>
-                <p className="muted">{m.text}</p>
-              </article>
-            ))}
+          {/* The reef glyph drawn as a single line, lit from below. */}
+          <div className={s.heroArt} aria-hidden="true">
+            <div className={s.beam} />
+            <svg viewBox="0 0 586 636">
+              <path
+                transform="translate(0 636) scale(.1 -.1)"
+                d={GLYPH_PATH}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.25"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
           </div>
-          <p className={s.note} data-reveal>
-            Not sure which fits? <Link href="/contact" className="text-link">Tell us about your project</Link> and
-            we will recommend one.
-          </p>
         </div>
       </section>
 
-      <CtaBand title="Let's scope it together." />
+      <section id="list" className="section" aria-labelledby="list-title">
+        <div className="container">
+          <header className={s.head}>
+            <Rise className="h2" id="list-title">
+              Six services, one team.
+            </Rise>
+            <p className="body1" data-reveal>
+              Each one is scoped, priced and built the same way. Open a service to see what is included.
+            </p>
+          </header>
+          <ul className={s.rows} data-reveal="stagger">
+            {services.map((sv) => (
+              <li key={sv.id}>
+                <Link href={`/services/${sv.id}`} className={s.row}>
+                  <span className={s.rowName}>{sv.name}</span>
+                  <span className={s.rowCell}>{sv.timeline}</span>
+                  <span className={`${s.rowCell} ${s.rowWide}`}>Mauritius and remote</span>
+                  <span className={`${s.rowCell} ${s.rowWide}`}>Fixed, agreed upfront</span>
+                  <ArrowUpRight className={s.rowArrow} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="models-title">
+        <div className="container">
+          <header className={s.head}>
+            <Rise className="h2" id="models-title">
+              Two ways to work with us.
+            </Rise>
+            <p className="body1" data-reveal>
+              Not sure which fits? <Link href="/contact" className="text-link">Tell us about your project</Link> and
+              we will recommend one.
+            </p>
+          </header>
+          <ul className={s.models} data-reveal="stagger">
+            {models.map((m, i) => (
+              <li key={m.name}>
+                <span className="caption">
+                  {i + 1} of {models.length}
+                </span>
+                <div>
+                  <h3 className="h3">{m.name}</h3>
+                  <p className={`body2 ${s.soft}`}>{m.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Glyph } from "./Logo";
+import { Arrow } from "./Icons";
 import { nav } from "@/lib/site";
 import styles from "./Nav.module.css";
 
@@ -11,11 +12,20 @@ export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
+  const [scrolled, setScrolled] = useState(false);
 
   // Close the menu when the route changes.
   if (open && openedAt !== pathname) {
     setOpen(false);
   }
+
+  // Past the first screenful the bar gathers into a capsule.
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -34,11 +44,11 @@ export function Nav() {
   };
 
   return (
-    <header className={styles.header} data-header data-tone="dark" data-open={open || undefined}>
+    <header className={styles.header} data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <nav className={styles.bar} aria-label="Main">
         <Link href="/" className={styles.brand} aria-label="Team BlackReef, home">
           <Glyph className={styles.glyph} />
-          <span>Team BlackReef</span>
+          <span aria-hidden="true">BlackReef</span>
         </Link>
 
         <ul className={styles.links}>
@@ -55,8 +65,9 @@ export function Nav() {
           ))}
         </ul>
 
-        <Link href="/contact" className={styles.cta}>
+        <Link href="/contact" className={`btn btn-primary ${styles.cta}`}>
           Start a project
+          <Arrow />
         </Link>
 
         <button
@@ -80,12 +91,11 @@ export function Nav() {
               </Link>
             </li>
           ))}
-          <li style={{ "--i": nav.length } as React.CSSProperties}>
-            <Link href="/contact" className="btn btn-solid" onClick={() => setOpen(false)}>
-              Start a project
-            </Link>
-          </li>
         </ul>
+        <Link href="/contact" className={`btn btn-primary ${styles.menuCta}`} onClick={() => setOpen(false)}>
+          Start a project
+          <Arrow />
+        </Link>
       </div>
     </header>
   );

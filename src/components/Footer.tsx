@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { BrandMark } from "./BrandMark";
+import { Arrow } from "./Icons";
 import { services, site } from "@/lib/site";
 import styles from "./Footer.module.css";
 
@@ -14,16 +14,15 @@ export async function Footer() {
   const year = await currentYear();
 
   return (
-    <footer className={`${styles.footer} on-dark`}>
-      <div className="container">
+    <footer className={styles.footer}>
+      <div className={`container ${styles.inner}`}>
         <div className={styles.top}>
-          <div className={styles.brand}>
-            <BrandMark className={styles.badge} />
-            <p>
-              A software studio in {site.location}.
-              <br />
-              Websites, apps and custom software.
-            </p>
+          <div className={styles.cta}>
+            <p className={`h2 ${styles.statement}`}>Software, built properly.</p>
+            <Link href="/contact" className="btn btn-ink">
+              Start a project
+              <Arrow />
+            </Link>
           </div>
 
           <nav className={styles.cols} aria-label="Footer">
@@ -47,16 +46,24 @@ export async function Footer() {
                   <Link href="/#process">Process</Link>
                 </li>
                 <li>
+                  <Link href="/services">Services</Link>
+                </li>
+                <li>
                   <Link href="/contact">Contact</Link>
                 </li>
               </ul>
             </div>
             <div>
-              <h2>Get in touch</h2>
+              <h2>Legal</h2>
               <ul>
                 <li>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                  <Link href="/privacy">Privacy</Link>
                 </li>
+              </ul>
+            </div>
+            <div>
+              <h2>Connect</h2>
+              <ul>
                 <li>
                   <a href={site.instagram} target="_blank" rel="noopener noreferrer">
                     Instagram
@@ -67,19 +74,23 @@ export async function Footer() {
                     LinkedIn
                   </a>
                 </li>
+                <li>
+                  <a href={`mailto:${site.email}`}>Email</a>
+                </li>
               </ul>
             </div>
           </nav>
         </div>
 
-        <div className={styles.legal}>
-          <p>
-            © {year} {site.legalName}.{" "}
-            {site.brn ? `Registered in ${site.location}, BRN ${site.brn}.` : `Based in ${site.location}.`}
-          </p>
-          <Link href="/privacy">Privacy policy</Link>
-        </div>
+        <p className={styles.legal}>
+          © {year} {site.legalName}.{" "}
+          {site.brn ? `Registered in ${site.location}, BRN ${site.brn}.` : `Based in ${site.location}.`}
+        </p>
       </div>
+
+      <p className={styles.wordmark} aria-hidden="true">
+        BlackReef
+      </p>
     </footer>
   );
 }

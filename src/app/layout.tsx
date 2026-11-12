@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Unbounded } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SiteMotion } from "@/components/Motion";
@@ -9,18 +9,19 @@ import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
 import "./globals.css";
 
-const archivo = Archivo({
+// Headings: a light editorial serif. The optical-size axis keeps large
+// headlines fine and small ones sturdy.
+const newsreader = Newsreader({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-// Display face: very heavy, rounded, wide. Headlines only, always uppercase.
-const unbounded = Unbounded({
+// Reading and interface text.
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["800", "900"],
-  variable: "--font-unbounded",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -61,9 +62,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${unbounded.variable}`}>
+    <html lang="en" className={`${newsreader.variable} ${geist.variable}`}>
       <body>
-        <div className="grain" aria-hidden="true" />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

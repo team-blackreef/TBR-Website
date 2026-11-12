@@ -1,0 +1,17 @@
+.faces {
+  display: inline-flex;
+  flex: none;
+}
+
+.faces img {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.faces img + img {
+  margin-left: calc(var(--size) * -0.28);
+}

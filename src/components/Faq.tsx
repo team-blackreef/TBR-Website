@@ -1,26 +1,21 @@
-import { faqs as siteFaqs } from "@/lib/site";
-import { Rise } from "./Type";
+import { Plus } from "./Icons";
 import styles from "./Faq.module.css";
 
-export function Faq({ faqs = siteFaqs }: { faqs?: readonly { q: string; a: string }[] }) {
+type Item = { q: string; a: string };
+
+/** Questions that open in place. Works without JavaScript. */
+export function FaqList({ faqs }: { faqs: readonly Item[] }) {
   return (
-    <section className="section on-mist" data-tone="light" aria-labelledby="faq-title">
-      <div className={`container ${styles.wrap}`}>
-        <Rise className="headline" id="faq-title">
-          Questions, answered.
-        </Rise>
-        <div className={styles.list} data-reveal="stagger">
-          {faqs.map((f) => (
-            <details key={f.q} className={styles.item}>
-              <summary>
-                <span>{f.q}</span>
-                <span className={styles.icon} aria-hidden="true" />
-              </summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div className={styles.list}>
+      {faqs.map((f) => (
+        <details key={f.q} className={styles.item}>
+          <summary>
+            <span>{f.q}</span>
+            <Plus className={styles.icon} />
+          </summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
   );
 }

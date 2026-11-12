@@ -1,0 +1,109 @@
+.carousel {
+  display: grid;
+  gap: 36px;
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(520px, 82%);
+  column-gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Let card shadows breathe without clipping. */
+  padding-block: 4px;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  display: flex;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.slide > * {
+  flex: 1;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.segments {
+  display: flex;
+  gap: 8px;
+}
+
+.segments span {
+  width: 36px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  transition:
+    width 0.4s var(--ease-out),
+    background-color 0.4s ease;
+}
+
+.segments span[data-on] {
+  width: 72px;
+  background: var(--fg);
+}
+
+.arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.arrows button:hover:not(:disabled) {
+  background: var(--raised-2);
+}
+
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrows svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 809.98px) {
+  .track {
+    grid-auto-columns: 88%;
+    column-gap: 12px;
+  }
+
+  .segments span {
+    width: 20px;
+  }
+
+  .segments span[data-on] {
+    width: 40px;
+  }
+}

@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageMotion } from "@/components/Motion";
-import { Rise } from "@/components/Type";
-import { CtaBand } from "@/components/CtaBand";
-import { Faq } from "@/components/Faq";
+import { FaqList } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { Chevron } from "@/components/Chevron";
-import { services, steps } from "@/lib/site";
+import { Arrow, ArrowLeft, ArrowUpRight, Check } from "@/components/Icons";
+import { services } from "@/lib/site";
 import { servicePages } from "@/lib/servicePages";
 import { pageMetadata, servicePageGraph, type Path } from "@/lib/seo";
 import { stages } from "../stages";
@@ -33,88 +31,101 @@ export default async function ServicePage({ params }: Params) {
   if (!sv) notFound();
   const page = servicePages[sv.id];
   const stage = stages[sv.id];
+  const facts = [
+    ["Built by", "The founders"],
+    ["Where", "Mauritius and remote"],
+    ["Price", "Fixed, agreed upfront"],
+    ["Timeline", sv.timeline],
+  ];
 
   return (
     <>
       <JsonLd data={servicePageGraph(sv.id)} />
       <PageMotion />
-      <section className={s.hero} data-tone="light" aria-labelledby="service-title">
-        <div className="container">
-          <nav aria-label="Breadcrumb" className={s.crumbs}>
-            <Link href="/services">Services</Link> <span aria-hidden="true">/</span> {sv.name}
-          </nav>
-          <h1 id="service-title" className={`display ${s.title} ${s.titleWide}`}>
+
+      <section className={s.detailHero} aria-labelledby="service-title">
+        <div className={`container ${s.detailHead}`}>
+          <Link href="/services" className={`btn btn-secondary ${s.back}`}>
+            <ArrowLeft />
+            All services
+          </Link>
+          <p className="caption">{sv.name}</p>
+          <h1 id="service-title" className={`h1 ${s.detailTitle}`}>
             {page.h1}
           </h1>
+          <p className={`body1 ${s.detailSummary}`}>{sv.summary}</p>
+          <dl className={s.facts}>
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt className="caption">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <div className={`container ${s.article}`}>
+        <section aria-labelledby="about-service">
+          <h2 id="about-service" className="h3">
+            About this service
+          </h2>
           {page.intro.map((p) => (
-            <p key={p} className="lede">
+            <p key={p} className={`body2 ${s.soft}`}>
               {p}
             </p>
           ))}
-          <div className={s.heroActions}>
-            <Link href="/contact" className="btn btn-solid">
-              Get a fixed-price quote
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className={s.service} data-tone="light" aria-labelledby="included-title">
-        <div className={`container ${s.grid}`}>
-          <div className={s.intro}>
-            <Rise className="headline" id="included-title">
-              What is included
-            </Rise>
-            <p className={s.summary} data-reveal>
-              {sv.summary}
-            </p>
-            <p className="muted" data-reveal>
-              {sv.detail}
-            </p>
-            <figure className={s.stage} data-reveal>
-              <div className={s.demo}>{stage.demo}</div>
-              <figcaption className={s.caption}>{stage.caption}</figcaption>
-            </figure>
-          </div>
-          <div className={s.detail}>
-            <ul className={s.includes} data-reveal="stagger">
-              {sv.includes.map((item) => (
-                <li key={item}>
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <h2 className={s.label}>A good fit for</h2>
-            <p data-reveal>{sv.fit}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className={`section ${s.how}`} data-tone="light" aria-labelledby="how-title">
-        <div className="container">
-          <Rise className="headline" id="how-title">
-            How a project runs
-          </Rise>
-          <ol className={s.steps} data-reveal="stagger">
-            {steps.map((st, i) => (
-              <li key={st.name}>
-                <span className={s.stepNum}>{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="title">{st.name}</h3>
-                <p className="muted">{st.text}</p>
+        <section aria-labelledby="included-title">
+          <h2 id="included-title" className="h3">
+            What is included
+          </h2>
+          <ul className={s.includes}>
+            {sv.includes.map((item) => (
+              <li key={item}>
+                <Check />
+                {item}
               </li>
             ))}
-          </ol>
-        </div>
-      </section>
+          </ul>
+        </section>
 
-      <Faq faqs={page.faqs} />
+        <section aria-labelledby="fit-title">
+          <h2 id="fit-title" className="h3">
+            A good fit for
+          </h2>
+          <p className={`body2 ${s.soft}`}>{sv.fit}</p>
+        </section>
 
-      <nav className={`section ${s.others}`} aria-labelledby="others-title">
-        <div className="container">
-          <h2 id="others-title" className={s.label}>
+        <figure className={s.stage} data-reveal>
+          <div className={s.demo}>{stage.demo}</div>
+          <figcaption className="caption">{stage.caption}</figcaption>
+        </figure>
+
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title" className="h3">
+            Questions
+          </h2>
+          <FaqList faqs={page.faqs} />
+        </section>
+
+        <section className={s.talk} aria-labelledby="talk-title">
+          <h2 id="talk-title" className="h2">
+            Talk to us about this.
+          </h2>
+          <p className={`body2 ${s.soft}`}>
+            Tell us what you need. After a short call you get a written proposal with a fixed price, before any
+            work begins.
+          </p>
+          <Link href="/contact" className="btn btn-primary">
+            Start a project
+            <Arrow />
+          </Link>
+        </section>
+
+        <nav className={s.others} aria-labelledby="others-title">
+          <h2 id="others-title" className="caption">
             Other services
           </h2>
           <ul>
@@ -123,15 +134,14 @@ export default async function ServicePage({ params }: Params) {
               .map((o) => (
                 <li key={o.id}>
                   <Link href={`/services/${o.id}`}>
-                    {o.name} <Chevron />
+                    {o.name}
+                    <ArrowUpRight />
                   </Link>
                 </li>
               ))}
           </ul>
-        </div>
-      </nav>
-
-      <CtaBand title="Let's scope it together." />
+        </nav>
+      </div>
     </>
   );
 }
