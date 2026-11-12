@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { site, team } from "@/lib/site";
+import { avatarOf, site, team } from "@/lib/site";
 import { contactIcons, icons, labels } from "@/components/SocialIcons";
 import s from "./card.module.css";
 
@@ -71,12 +71,12 @@ export default async function TeamCardPage({ params }: PageProps<"/team/[slug]">
             )}
             <Image
               className={s.photo}
-              src={m.photo}
+              src={avatarOf(m)}
               alt={`${name}, ${m.role} of ${site.name}`}
-              width={800}
-              height={1000}
+              width={400}
+              height={400}
               sizes="168px"
-              priority
+              preload
             />
           </div>
           <h1 id="card-name" className={`display ${s.name}`}>

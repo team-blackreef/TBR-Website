@@ -88,8 +88,9 @@
   padding-top: 72px;
 }
 
+/* Shown whole, in the photo's own shape, at every size. */
 .heroShot {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1200 / 918;
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow:
@@ -102,17 +103,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 40%;
   filter: grayscale(1);
 }
 
-/* The photo sinks into the page below it. */
+/* The bottom edge of the photo sinks into the page below it. */
 .hero::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 30%;
-  background: linear-gradient(180deg, transparent, #000 85%);
+  height: 14%;
+  background: linear-gradient(180deg, transparent, #000 90%);
   pointer-events: none;
 }
 
@@ -194,14 +194,17 @@
 }
 
 .photoCard {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 620px;
-  padding: 44px;
   border-radius: var(--radius-card);
   overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* The photo is shown whole, in its own 3:2 shape, with nothing over the faces. */
+.photoCardShot {
+  position: relative;
+  aspect-ratio: 2000 / 1333;
 }
 
 .photoCardImg {
@@ -209,24 +212,14 @@
   filter: grayscale(1);
 }
 
-.photoCard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85) 100%);
-}
-
-.badge,
-.photoCardText {
-  position: relative;
-  z-index: 1;
-}
-
 .badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  align-self: flex-start;
   padding: 6px 12px;
   border-radius: 999px;
   background: var(--glass);
@@ -245,12 +238,21 @@
 
 .photoCardText {
   display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: auto;
+  padding: 36px 44px 44px;
+}
+
+.photoCardText > div {
+  display: grid;
   gap: 10px;
 }
 
 .big {
   font-family: var(--serif);
-  font-size: 150px;
+  font-size: 128px;
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -622,10 +624,6 @@
     grid-template-columns: 1fr;
   }
 
-  .photoCard {
-    min-height: 520px;
-  }
-
   .big {
     font-size: 120px;
   }
@@ -666,7 +664,6 @@
   }
 
   .heroShot {
-    aspect-ratio: 4 / 3;
     border-radius: 16px;
   }
 
@@ -693,13 +690,19 @@
     padding: 0 20px 24px;
   }
 
-  .photoCard,
   .statsCard {
     padding: 28px;
   }
 
-  .photoCard {
-    min-height: 460px;
+  .photoCardText {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 28px 28px;
+  }
+
+  .badge {
+    top: 14px;
+    left: 14px;
   }
 
   .big {

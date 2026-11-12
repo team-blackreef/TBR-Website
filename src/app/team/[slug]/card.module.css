@@ -34,7 +34,6 @@
   width: 168px;
   height: 168px;
   object-fit: cover;
-  object-position: 50% 15%;
   border-radius: 50%;
   box-shadow: var(--glow-md);
 }

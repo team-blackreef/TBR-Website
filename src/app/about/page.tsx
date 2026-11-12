@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
 import { Arrow, Chat, Handoff, Layers } from "@/components/Icons";
-import { team } from "@/lib/site";
+import { avatarOf, team } from "@/lib/site";
 import { aboutGraph, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { TeamPicker } from "./TeamPicker";
@@ -163,7 +163,7 @@ export default function AboutPage() {
             <br />
             <span className={s.pills} aria-hidden="true">
               {team.map((m) => (
-                <Face key={m.slug} src={m.photo} />
+                <Face key={m.slug} src={avatarOf(m)} />
               ))}
               {/* The sixth seat, left open for the client. A pointer shortcut to the
                   contact page; keyboard and screen reader users get the button below. */}
@@ -192,7 +192,7 @@ export default function AboutPage() {
 function Face({ src }: { src: string }) {
   return (
     <span className={s.face}>
-      <Image src={src} alt="" width={240} height={300} sizes="96px" />
+      <Image src={src} alt="" width={400} height={400} sizes="(max-width: 810px) 72px, 96px" />
     </span>
   );
 }
