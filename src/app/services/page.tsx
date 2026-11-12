@@ -65,7 +65,7 @@ export default function ServicesPage() {
               Each one is scoped, priced and built the same way. Open a service to see what is included.
             </p>
           </header>
-          <ul className={s.rows} data-reveal="stagger">
+          <ul className={s.rows} data-reveal="stagger" data-touch-focus="a">
             {services.map((sv) => (
               <li key={sv.id}>
                 <Link href={`/services/${sv.id}`} className={s.row}>

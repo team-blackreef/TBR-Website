@@ -306,7 +306,14 @@
   transition: transform 0.2s var(--ease-out);
 }
 
-.notes button:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .notes button:hover {
+    transform: scale(1.02);
+  }
+}
+
+.notes button:active {
   transform: scale(1.02);
 }
 
@@ -425,7 +432,13 @@
   transition: background-color 0.2s ease;
 }
 
-.sendBtn:hover {
+@media (hover: hover) {
+  .sendBtn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.sendBtn:active {
   background: rgba(255, 255, 255, 0.16);
 }
 

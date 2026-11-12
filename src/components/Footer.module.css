@@ -1,6 +1,5 @@
 /* The light sheet under the page. It reaches up behind the page's rounded
-   corners, and on tall enough screens it stays pinned to the bottom so the
-   page lifts away to reveal it. */
+   corners and is revealed as the page lifts away from it. */
 .footer {
   position: relative;
   z-index: 0;
@@ -11,14 +10,14 @@
   color: var(--ink);
 }
 
-/* On tablets and up the footer stays pinned to the bottom of the window, so the
-   page slides up off it. FooterReveal marks it data-tall when a window is too
-   short to show all of it; it then scrolls normally so nothing is cut off. */
-@media (min-width: 810px) {
-  .footer:not([data-tall]) {
-    position: sticky;
-    bottom: 0;
-  }
+/* Where it fits, on any screen, the footer stays pinned to the bottom of the
+   window and the page slides up off it. Where it is taller than the window
+   (most phones), FooterReveal marks it data-tall and instead raises it from
+   under the page as you scroll, so it still seems to sit beneath the page and
+   nothing is ever cut off. */
+.footer:not([data-tall]) {
+  position: sticky;
+  bottom: 0;
 }
 
 /* Played in by FooterReveal as the page reaches its end; hidden states only
@@ -88,7 +87,14 @@
   transition: opacity 0.2s ease;
 }
 
-.cols a:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .cols a:hover {
+    opacity: 0.6;
+  }
+}
+
+.cols a:active {
   opacity: 0.6;
 }
 

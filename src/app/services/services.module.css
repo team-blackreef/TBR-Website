@@ -22,6 +22,8 @@
   justify-content: center;
   height: 960px;
   min-height: 100vh;
+  /* On phones, the screen left between Safari's toolbars, so nothing hides under them. */
+  min-height: 100svh;
   padding-top: 80px;
   overflow: hidden;
 }
@@ -78,7 +80,14 @@
   transition: background-color 0.25s ease;
 }
 
-.row:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .row:hover {
+    background: var(--raised);
+  }
+}
+
+.row:active {
   background: var(--raised);
 }
 
@@ -102,7 +111,24 @@
     color 0.2s ease;
 }
 
-.row:hover .rowArrow {
+@media (hover: hover) {
+  .row:hover .rowArrow {
+    color: var(--fg);
+    transform: translate(2px, -2px);
+  }
+}
+
+.row:active .rowArrow {
+  color: var(--fg);
+  transform: translate(2px, -2px);
+}
+
+/* On touch screens the row crossing the middle of the screen gets the hover look. */
+.row[data-focus] {
+  background: var(--raised);
+}
+
+.row[data-focus] .rowArrow {
   color: var(--fg);
   transform: translate(2px, -2px);
 }
@@ -158,7 +184,13 @@
   height: 13px;
 }
 
-.back:hover svg {
+@media (hover: hover) {
+  .back:hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+.back:active svg {
   transform: translateX(-3px);
 }
 
@@ -274,7 +306,13 @@
   transition: background-color 0.2s ease;
 }
 
-.others a:hover {
+@media (hover: hover) {
+  .others a:hover {
+    background: var(--raised-2);
+  }
+}
+
+.others a:active {
   background: var(--raised-2);
 }
 

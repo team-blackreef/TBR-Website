@@ -57,7 +57,14 @@
   transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
 }
 
-.primary:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .primary:hover {
+    background: #3a3a3c;
+  }
+}
+
+.primary:active {
   background: #3a3a3c;
 }
 
@@ -80,7 +87,14 @@
   transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
 }
 
-.ghost:hover {
+@media (hover: hover) {
+  .ghost:hover {
+    background: var(--w-bg2);
+    box-shadow: inset 0 0 0 1px var(--w-dark);
+  }
+}
+
+.ghost:active {
   background: var(--w-bg2);
   box-shadow: inset 0 0 0 1px var(--w-dark);
 }
@@ -167,7 +181,13 @@
   transition: background-color 0.2s ease;
 }
 
-.menu li:hover {
+@media (hover: hover) {
+  .menu li:hover {
+    background: var(--w-bg2);
+  }
+}
+
+.menu li:active {
   background: var(--w-bg2);
 }
 
@@ -194,7 +214,14 @@
   transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
-.chip:hover {
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--w-bg2);
+    box-shadow: inset 0 0 0 1px var(--w-dark);
+  }
+}
+
+.chip:active {
   background: var(--w-bg2);
   box-shadow: inset 0 0 0 1px var(--w-dark);
 }
@@ -327,7 +354,13 @@
   opacity: 0.25;
 }
 
-.bar:hover {
+@media (hover: hover) {
+  .bar:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.bar:active {
   transform: translateY(-2px);
 }
 
@@ -349,7 +382,13 @@
   transition: background-color 0.2s ease;
 }
 
-.rows li:hover {
+@media (hover: hover) {
+  .rows li:hover {
+    background: var(--w-bg2);
+  }
+}
+
+.rows li:active {
   background: var(--w-bg2);
 }
 

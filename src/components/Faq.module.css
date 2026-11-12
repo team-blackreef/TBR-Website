@@ -33,7 +33,14 @@
     color 0.2s ease;
 }
 
-.item summary:hover .icon {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .item summary:hover .icon {
+    color: var(--fg);
+  }
+}
+
+.item summary:active .icon {
   color: var(--fg);
 }
 

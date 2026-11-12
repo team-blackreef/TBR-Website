@@ -29,7 +29,14 @@
     color 0.25s ease;
 }
 
-.tabs button:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .tabs button:hover {
+    color: var(--fg);
+  }
+}
+
+.tabs button:active {
   color: var(--fg);
 }
 

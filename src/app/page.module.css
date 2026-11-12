@@ -388,8 +388,33 @@
   transition: opacity 0.3s var(--ease-out);
 }
 
-.problem:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .problem:hover {
+    opacity: 0.72;
+  }
+}
+
+.problem:active {
   opacity: 0.72;
+}
+
+/* On touch screens, a reading spotlight: the line crossing the middle of the
+   screen stays bright and the others dim, moving with the finger. */
+.problemList[data-spot] .problem {
+  opacity: 0.4;
+}
+
+.problemList[data-spot] .problem[data-focus] {
+  opacity: 1;
+}
+
+.problem span svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.problem[data-focus] span svg {
+  transform: translateX(4px);
 }
 
 .problem span {
@@ -428,7 +453,13 @@
   text-underline-offset: 4px;
 }
 
-.still a:hover {
+@media (hover: hover) {
+  .still a:hover {
+    text-decoration-color: var(--fg);
+  }
+}
+
+.still a:active {
   text-decoration-color: var(--fg);
 }
 

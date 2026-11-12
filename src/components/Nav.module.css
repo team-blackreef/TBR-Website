@@ -72,8 +72,18 @@
   transition: color 0.2s ease;
 }
 
-.link:hover,
 .link[aria-current="page"] {
+  color: var(--fg);
+}
+
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .link:hover {
+    color: var(--fg);
+  }
+}
+
+.link:active {
   color: var(--fg);
 }
 

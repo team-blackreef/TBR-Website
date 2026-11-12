@@ -61,6 +61,8 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 16px);
   interpolate-size: allow-keywords;
   background: var(--bg);
+  /* Taps show the site's own pressed states, not the grey browser flash. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -309,7 +311,14 @@ select {
   transition: transform 0.3s var(--ease-out);
 }
 
-.btn:hover svg {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.btn:active svg {
   transform: translateX(3px);
 }
 
@@ -319,8 +328,15 @@ select {
   color: var(--bg);
 }
 
-.btn-primary:hover,
-.btn-solid:hover {
+@media (hover: hover) {
+  .btn-primary:hover,
+  .btn-solid:hover {
+    background: #e6e6e6;
+  }
+}
+
+.btn-primary:active,
+.btn-solid:active {
   background: #e6e6e6;
 }
 
@@ -331,8 +347,15 @@ select {
   box-shadow: inset 0 0 0 1px var(--line-soft);
 }
 
-.btn-secondary:hover,
-.btn-outline:hover {
+@media (hover: hover) {
+  .btn-secondary:hover,
+  .btn-outline:hover {
+    background: var(--raised-2);
+  }
+}
+
+.btn-secondary:active,
+.btn-outline:active {
   background: var(--raised-2);
 }
 
@@ -341,7 +364,13 @@ select {
   color: #fff;
 }
 
-.btn-ink:hover {
+@media (hover: hover) {
+  .btn-ink:hover {
+    background: #262626;
+  }
+}
+
+.btn-ink:active {
   background: #262626;
 }
 
@@ -368,7 +397,13 @@ select {
   text-underline-offset: 4px;
 }
 
-.text-link:hover {
+@media (hover: hover) {
+  .text-link:hover {
+    text-decoration-color: var(--fg);
+  }
+}
+
+.text-link:active {
   text-decoration-color: var(--fg);
 }
 

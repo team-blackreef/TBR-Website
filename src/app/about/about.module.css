@@ -191,7 +191,14 @@
   transition: color 0.2s ease;
 }
 
-.socials a:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .socials a:hover {
+    color: var(--fg);
+  }
+}
+
+.socials a:active {
   color: var(--fg);
 }
 
@@ -223,8 +230,17 @@
   transition: color 0.3s ease;
 }
 
-.names button:hover,
 .names button[aria-pressed="true"] {
+  color: var(--fg);
+}
+
+@media (hover: hover) {
+  .names button:hover {
+    color: var(--fg);
+  }
+}
+
+.names button:active {
   color: var(--fg);
 }
 
@@ -345,7 +361,17 @@
   line-height: 1;
 }
 
-.seat:hover {
+@media (hover: hover) {
+  .seat:hover {
+    border-style: solid;
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+    transform: translateY(-0.04em);
+  }
+}
+
+.seat:active {
   border-style: solid;
   border-color: var(--fg);
   background: var(--fg);
