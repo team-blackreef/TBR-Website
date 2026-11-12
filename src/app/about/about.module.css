@@ -299,20 +299,21 @@
   vertical-align: -0.04em;
 }
 
-.pill {
+/* The five founders, as one tight stack of faces. */
+.face {
   display: inline-block;
-  width: 1.34em;
+  width: 0.72em;
   height: 0.72em;
-  border-radius: 999px;
+  border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 0 0 0.04em var(--bg);
 }
 
-.pill + .pill {
-  margin-left: -0.42em;
+.face + .face {
+  margin-left: -0.24em;
 }
 
-.pill img {
+.face img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -320,12 +321,14 @@
 }
 
 /* The empty seat at the end of the row, for the client. */
-.pills .seat {
+.seat {
   display: inline-grid;
   place-items: center;
+  width: 1.34em;
+  height: 0.72em;
   margin-left: 0.1em;
   border: max(1px, 0.011em) dashed var(--fg-muted);
-  box-shadow: none;
+  border-radius: 999px;
   color: var(--fg-muted);
   transition:
     background-color 0.3s ease,
@@ -342,7 +345,7 @@
   line-height: 1;
 }
 
-.pills .seat:hover {
+.seat:hover {
   border-style: solid;
   border-color: var(--fg);
   background: var(--fg);

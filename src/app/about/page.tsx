@@ -39,7 +39,6 @@ const values = [
 const names = team.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 export default function AboutPage() {
-  const [first, ...rest] = team;
   return (
     <>
       <JsonLd data={aboutGraph} />
@@ -160,23 +159,19 @@ export default function AboutPage() {
       <section className={`section ${s.join}`} aria-labelledby="join-title">
         <div className="container">
           <h2 id="join-title" className={s.joinTitle} data-reveal>
-            Build{" "}
-            <span className={s.pills} aria-hidden="true">
-              <Pill src={first.photo} />
-            </span>{" "}
-            something
+            Build something
             <br />
             <span className={s.pills} aria-hidden="true">
-              {rest.map((m) => (
-                <Pill key={m.slug} src={m.photo} />
+              {team.map((m) => (
+                <Face key={m.slug} src={m.photo} />
               ))}
               {/* The sixth seat, left open for the client. A pointer shortcut to the
                   contact page; keyboard and screen reader users get the button below. */}
-              <Link href="/contact" className={`${s.pill} ${s.seat}`} tabIndex={-1}>
+              <Link href="/contact" className={s.seat} tabIndex={-1}>
                 <span>You?</span>
               </Link>
             </span>{" "}
-            with us
+            with&nbsp;us
           </h2>
           <p className={`body2 ${s.joinText}`} data-reveal>
             Tell us what you are trying to build. We reply within one business day with next steps, or an
@@ -194,10 +189,10 @@ export default function AboutPage() {
   );
 }
 
-function Pill({ src }: { src: string }) {
+function Face({ src }: { src: string }) {
   return (
-    <span className={s.pill}>
-      <Image src={src} alt="" width={240} height={300} sizes="160px" />
+    <span className={s.face}>
+      <Image src={src} alt="" width={240} height={300} sizes="96px" />
     </span>
   );
 }
