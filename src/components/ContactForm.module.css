@@ -213,6 +213,154 @@
 
 .send {
   justify-self: end;
+  /* The arrow leaves through the button's edge. */
+  overflow: hidden;
+}
+
+/* Pressing gives straight away; letting go of a valid letter kicks back. */
+.send:active:not(:disabled) {
+  transform: scale(0.95);
+  transition-duration: 0.06s;
+}
+
+.send[aria-busy] {
+  opacity: 1;
+}
+
+.send[data-fired] {
+  animation: kick 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes kick {
+  0% {
+    transform: scale(0.95);
+  }
+  35% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.shot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.shot > * {
+  grid-area: 1 / 1;
+}
+
+.send .arrow {
+  width: 16px;
+  height: 16px;
+  transform-origin: 0 50%;
+}
+
+/* Fired: a quick wind-up, the arrow pulls out flat, then it is gone. */
+.shot[data-shot="out"] .arrow {
+  animation: fire 0.62s cubic-bezier(0.55, 0, 0.2, 1) forwards;
+}
+
+@keyframes fire {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-5px) scaleX(0.8);
+  }
+  42% {
+    transform: translateX(10px) scaleX(1.9);
+  }
+  100% {
+    transform: translateX(150px) scaleX(2.6);
+    opacity: 0;
+  }
+}
+
+/* The trail it leaves behind. */
+.streak {
+  justify-self: end;
+  width: 28px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  transform-origin: 100% 50%;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.shot[data-shot="out"] .streak {
+  animation: trail 0.62s cubic-bezier(0.55, 0, 0.2, 1) forwards;
+}
+
+@keyframes trail {
+  0%,
+  20% {
+    transform: translateX(-4px) scaleX(0);
+    opacity: 0;
+  }
+  42% {
+    transform: translateX(14px) scaleX(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(150px) scaleX(1.6);
+    opacity: 0;
+  }
+}
+
+/* If the server takes its time, a spinner takes the arrow's place. */
+.shot .spinner {
+  opacity: 0;
+}
+
+.shot[data-shot="out"] .spinner {
+  animation:
+    appear 0.25s ease 0.7s forwards,
+    spin 0.7s linear infinite;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+/* After a failed send the arrow comes back from the left. */
+.shot[data-shot="back"] .arrow {
+  animation: back 0.5s var(--ease-out);
+}
+
+@keyframes back {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+/* A form that is not ready yet gets a shake of the head. */
+.shot[data-shot="nudge"] .arrow {
+  animation: nudge 0.42s ease;
+}
+
+@keyframes nudge {
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
 }
 
 .error {

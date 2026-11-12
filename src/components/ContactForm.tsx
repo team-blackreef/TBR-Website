@@ -4,16 +4,28 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { LIMITS, SERVICE_OPTIONS, validateEnquiry, type FieldErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
+import { playSendSound } from "@/lib/sendSound";
 import { Glyph } from "./Logo";
 import { Arrow } from "./Icons";
 import styles from "./ContactForm.module.css";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; name: string; email: string } | { kind: "error"; message: string };
 
+// What the Send arrow is doing: fired off with the letter, back after a failed
+// send, or shaking its head at a form that is not ready yet.
+type Shot = "out" | "back" | "nudge";
+
+// Long enough for the arrow to finish its flight before the page moves on.
+const FLIGHT_MS = 750;
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 /** The enquiry form, laid out as a letter with a reply slip. */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [shot, setShot] = useState<{ kind: Shot; n: number } | null>(null);
+  const [slow, setSlow] = useState(false);
+  const fire = (kind: Shot) => setShot((s) => ({ kind, n: (s?.n ?? 0) + 1 }));
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,17 +46,25 @@ export function ContactForm() {
       setErrors(check.errors);
       const first = Object.keys(check.errors)[0];
       form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      fire("nudge");
       return;
     }
     setErrors({});
     setStatus({ kind: "sending" });
+    fire("out");
+    playSendSound();
+    // Only say "Sending…" if the server is slow to answer.
+    const slowTimer = window.setTimeout(() => setSlow(true), FLIGHT_MS);
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const [res] = await Promise.all([
+        fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }),
+        wait(FLIGHT_MS),
+      ]);
       const data = (await res.json().catch(() => ({}))) as { error?: string; fields?: FieldErrors };
 
       if (res.ok) {
@@ -61,12 +81,19 @@ export function ContactForm() {
           kind: "error",
           message: `We opened your email app with your message filled in. If nothing opened, email us at ${site.email}.`,
         });
+        fire("back");
         return;
       }
       if (data.fields) setErrors(data.fields);
       setStatus({ kind: "error", message: data.error ?? "The message was not sent. Try again, or email us directly." });
+      fire("back");
     } catch {
+      await wait(FLIGHT_MS);
       setStatus({ kind: "error", message: `The message was not sent because the connection dropped. Try again, or email ${site.email}.` });
+      fire("back");
+    } finally {
+      window.clearTimeout(slowTimer);
+      setSlow(false);
     }
   }
 
@@ -161,9 +188,15 @@ export function ContactForm() {
             className={`btn btn-ink ${styles.send}`}
             disabled={status.kind === "sending"}
             aria-busy={status.kind === "sending" || undefined}
+            data-fired={shot?.kind === "out" || undefined}
           >
-            {status.kind === "sending" ? "Sending…" : "Send"}
-            {status.kind === "sending" ? <span className={styles.spinner} aria-hidden="true" /> : <Arrow />}
+            {status.kind === "sending" && slow ? "Sending…" : "Send"}
+            {/* A new key restarts the animation each time. */}
+            <span key={shot?.n ?? 0} className={styles.shot} data-shot={shot?.kind} aria-hidden="true">
+              <span className={styles.streak} />
+              <Arrow className={styles.arrow} />
+              {status.kind === "sending" ? <span className={styles.spinner} /> : null}
+            </span>
           </button>
         </div>
 
