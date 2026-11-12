@@ -16,7 +16,7 @@ Copy `.env.example` to `.env.local` and fill it in (see the file for what each v
 - `src/app/*`: pages (`/`, `/services`, `/about`, `/contact`, `/privacy`) and `api/contact`.
 - `src/app/globals.css`: colours, the type scale (Newsreader for headings, Geist for text) and buttons. The page is a black sheet with rounded lower corners; the light footer sits behind it and is revealed as you scroll.
 - `src/components/Motion.tsx`: scroll choreography. Elements opt in with `data-*` attributes (`data-reveal`, `data-rise`, `data-tilt`, `data-zoom`, `data-count`, ...). Content is fully visible without JavaScript or with reduced motion.
-- `src/components/widgets/`: the interactive demo on each service page.
+- `src/components/widgets/`: the interactive demo on each service page. Switching views morphs (`morph.ts`, with React's `<ViewTransition>`; the styles are at the end of `globals.css`), and the option pills slide (`Segmented.tsx`).
 - `src/components/ServiceCards.tsx` and `Carousel.tsx`: the home page service cards and the carousel that holds them, matched to the Framer design. The icons in them are Phosphor (`src/components/Phosphor.tsx`); the three people in the team access card are Unsplash photos in `public/media/people/`.
 - `src/components/ReefField.tsx`: the particle reef on the 404 page.
 - `public/`: brand marks, team portraits, the origin and hackathon photos, and the grayscale reef and ocean photos (`public/media/reef.webp`, `waves.webp`, `water.webp`, from Unsplash).

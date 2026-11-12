@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import { useMounted, useSeen } from "../hooks";
+import { asMorph, asReflow, morph } from "../morph";
+import { Segmented } from "../Segmented";
 import base from "../widgets.module.css";
 import s from "./stage.module.css";
 
@@ -17,7 +19,7 @@ const scores = [
   { label: "SEO", value: 100 },
 ];
 
-/** One site, three screens: pick a device and watch the same page reflow. */
+/** One site, three screens: pick a device and watch the same page morph to fit. */
 export function DeviceWidget() {
   const [device, setDevice] = useState<(typeof devices)[number]["id"]>("desktop");
   const [used, setUsed] = useState(false);
@@ -26,50 +28,55 @@ export function DeviceWidget() {
 
   return (
     <div ref={ref} className={`${base.widget} ${s.card}`}>
-      <div className={s.toolbar} role="group" aria-label="Preview on">
-        {devices.map((d) => (
-          <button
-            key={d.id}
-            type="button"
-            className={base.chip}
-            aria-pressed={device === d.id}
-            onClick={() => {
-              setDevice(d.id);
-              setUsed(true);
-            }}
-          >
-            {d.label}
-          </button>
-        ))}
-      </div>
+      <Segmented
+        className={s.toolbar}
+        label="Preview on"
+        options={devices}
+        value={device}
+        onChange={(d) => {
+          setUsed(true);
+          morph(() => setDevice(d));
+        }}
+      />
 
+      {/* The frame morphs to the new screen while each block glides to its new place. */}
       <div className={s.viewport}>
-        <div className={s.screen} data-device={device}>
-          <div className={s.page}>
-            <div className={s.pageNav}>
-              <b>Lagoon Dive Co.</b>
-              <span className={s.burger} aria-hidden="true" />
-              <ul aria-hidden="true">
-                <li>Dives</li>
-                <li>Courses</li>
-                <li>Book</li>
-              </ul>
-            </div>
-            <div className={s.pageHero}>
-              <div>
-                <p className={s.pageTitle}>Dive the reef at Blue Bay.</p>
-                <p className={s.pageText}>Small groups, certified guides, boats every morning.</p>
-                <span className={s.pageCta}>Book a dive</span>
+        <ViewTransition update={asMorph} default="none">
+          <div className={s.screen} data-device={device}>
+            <div className={s.page}>
+              <ViewTransition update={asReflow} default="none">
+                <div className={s.pageNav}>
+                  <b>Lagoon Dive Co.</b>
+                  <span className={s.burger} aria-hidden="true" />
+                  <ul aria-hidden="true">
+                    <li>Dives</li>
+                    <li>Courses</li>
+                    <li>Book</li>
+                  </ul>
+                </div>
+              </ViewTransition>
+              <div className={s.pageHero}>
+                <ViewTransition update={asReflow} default="none">
+                  <div>
+                    <p className={s.pageTitle}>Dive the reef at Blue Bay.</p>
+                    <p className={s.pageText}>Small groups, certified guides, boats every morning.</p>
+                    <span className={s.pageCta}>Book a dive</span>
+                  </div>
+                </ViewTransition>
+                <ViewTransition update={asMorph} default="none">
+                  <span className={s.pageImg} aria-hidden="true" />
+                </ViewTransition>
               </div>
-              <span className={s.pageImg} aria-hidden="true" />
-            </div>
-            <div className={s.pageCards} aria-hidden="true">
-              <span />
-              <span />
-              <span />
+              <ViewTransition update={asReflow} default="none">
+                <div className={s.pageCards} aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </ViewTransition>
             </div>
           </div>
-        </div>
+        </ViewTransition>
       </div>
 
       <ul className={s.scores} aria-label="Lighthouse scores">
