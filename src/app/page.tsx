@@ -6,6 +6,7 @@ import { Rise } from "@/components/Type";
 import { Carousel } from "@/components/Carousel";
 import { serviceCards, serviceTabs } from "@/components/ServiceCards";
 import { FaqTabs } from "@/components/FaqTabs";
+import { Testimonials } from "@/components/Testimonials";
 import { Faces } from "@/components/Faces";
 import { Arrow, ArrowUpRight, Check, Globe, Key, Lock, Receipt, Users } from "@/components/Icons";
 import { commitments, steps } from "@/lib/site";
@@ -31,6 +32,7 @@ export default function Home() {
       <Origin />
       <Commitments />
       <Problems />
+      <Testimonials />
       <Questions />
       <Closing />
     </>

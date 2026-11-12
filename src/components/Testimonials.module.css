@@ -1,0 +1,54 @@
+.head {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+/* Columns so short and long quotes pack without gaps. */
+.grid {
+  columns: 3 300px;
+  column-gap: 16px;
+}
+
+.card {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding: 28px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--raised);
+}
+
+.card figure {
+  display: grid;
+  gap: 24px;
+}
+
+.card blockquote p {
+  color: var(--fg);
+  text-wrap: pretty;
+}
+
+.card blockquote p::before {
+  content: "\201C";
+}
+
+.card blockquote p::after {
+  content: "\201D";
+}
+
+.card figcaption {
+  display: grid;
+  gap: 2px;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.role {
+  color: var(--fg-muted);
+}

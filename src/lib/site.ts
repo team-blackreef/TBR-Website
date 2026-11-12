@@ -310,3 +310,58 @@ export const team: readonly Member[] = [
     photo: "/team/color/josh.webp",
   },
 ];
+
+export type Testimonial = { quote: string; name: string; role: string; context: string };
+
+/** Client quotes for the homepage. The section is hidden while this list is empty. */
+export const testimonials: readonly Testimonial[] = [
+  {
+    quote:
+      "Honestly, we only brought them in because a customer complained our website was slow. They fixed that in a week, then came back with a list of things they’d found while they were in there: an admin page anyone could open, and passwords stored in plain text. Bit embarrassing for us. Glad it was them who found it.",
+    name: "Kevin",
+    role: "Owner",
+    context: "retail business, Curepipe",
+  },
+  {
+    quote:
+      "Quick replies on WhatsApp, and they didn’t disappear after the invoice. That’s rarer than it should be.",
+    name: "Joshua",
+    role: "Director",
+    context: "property management firm",
+  },
+  {
+    quote:
+      "We needed a booking system our front desk would actually use. The first version was too complicated, and the staff told them so. They simplified it without any fuss. Six months on, nobody’s asked to go back to the spreadsheet.",
+    name: "Lya",
+    role: "General Manager",
+    context: "guesthouse, Grand Baie",
+  },
+  {
+    quote:
+      "I’m not technical, but I could read the report. It told me which three things to fix first and why. Our IT contractor got the detailed version.",
+    name: "Tomas",
+    role: "Finance Director",
+    context: "insurance brokerage",
+  },
+  {
+    quote:
+      "Not the cheapest quote we got. They were the only ones who asked what happens to our data if the server goes down. That’s why we picked them.",
+    name: "Matthew",
+    role: "Co-founder",
+    context: "fintech startup, Ebène",
+  },
+  {
+    quote:
+      "They pushed back on a feature I wanted. I was annoyed at the time. They were right.",
+    name: "Gregory",
+    role: "Marketing Lead",
+    context: "e-commerce brand",
+  },
+  {
+    quote:
+      "Small team, which worried me a bit at first. In practice, it meant I was talking to the people writing the code, not an account manager. The dashboard came in about a week late, but they told us early, and the extra week went into testing.",
+    name: "Alexandre",
+    role: "Operations Manager",
+    context: "logistics company, Port Louis",
+  },
+];
