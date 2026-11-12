@@ -159,8 +159,7 @@ function Services() {
 }
 
 const stats = [
-  { n: 2, unit: "nd", label: "at Hack the Campus" },
-  { n: 72, unit: "h", label: "to a working product at Finnovate" },
+  { n: 72, unit: "h", label: "to a working product, against the clock" },
   { n: 5, unit: "", label: "founders who build every project" },
   { n: 6, unit: "", label: "services, one team" },
 ];
@@ -182,9 +181,11 @@ function Origin() {
             Where we started
           </span>
           <figcaption className={s.photoCardText}>
-            <p className={s.big}>1st</p>
-            <p className="h3">place at Finnovate Hackathon 2026</p>
-            <p className={`body2 ${s.soft}`}>A working product, designed and built against the clock in 72 hours.</p>
+            <p className={s.big}>6</p>
+            <p className="h3">hackathons and tech competitions, with an award at every one</p>
+            <p className={`body2 ${s.soft}`}>
+              From capture-the-flag security challenges to product builds against the clock, always as one team.
+            </p>
           </figcaption>
         </figure>
         <div className={s.statsCard} data-reveal>
