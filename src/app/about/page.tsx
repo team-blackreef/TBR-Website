@@ -14,7 +14,7 @@ import s from "./about.module.css";
 export const metadata: Metadata = pageMetadata({
   title: "About our team in Mauritius",
   description:
-    "Team BlackReef is a team of five builders in Mauritius who started as Finnovate Hackathon 2026 winners and Hack the Campus runners-up and now build software for clients.",
+    "Team BlackReef is a team of five builders in Mauritius who have won awards at six hackathons and tech competitions together and now build software for clients.",
   path: "/about",
 });
 
@@ -71,12 +71,12 @@ export default function AboutPage() {
             </Rise>
             <div className={`body2 ${s.body}`} data-reveal>
               <p>
-                Team BlackReef started as a student team at Middlesex University Mauritius. We came second at
-                Hack the Campus, a capture-the-flag competition, and won first place at Finnovate Hackathon
-                2026, where we designed and built a working product against the clock in 72 hours.
+                Team BlackReef started as a student team at Middlesex University Mauritius. Together we have
+                taken on six hackathons and tech competitions, from capture-the-flag security challenges to
+                product builds against the clock, and come away with an award from every one.
               </p>
               <p>
-                What stayed with us was not the placings. It was how much a small, focused team can build when
+                What stayed with us was not the awards. It was how much a small, focused team can build when
                 everyone owns their part. So we kept going, and set up Team BlackReef to do the same work for
                 businesses in Mauritius and beyond.
               </p>
