@@ -4,16 +4,11 @@ import type { Metadata } from "next";
 import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
 import { Carousel } from "@/components/Carousel";
+import { serviceCards, serviceTabs } from "@/components/ServiceCards";
 import { FaqTabs } from "@/components/FaqTabs";
 import { Faces } from "@/components/Faces";
-import { Arrow, ArrowUpRight, Browser, Check, Code, Globe, Key, Lifebuoy, Lock, Pen, Phone, Receipt, Shield, Users } from "@/components/Icons";
-import { WebsiteWidget } from "@/components/widgets/WebsiteWidget";
-import { AppWidget } from "@/components/widgets/AppWidget";
-import { InvoiceWidget } from "@/components/widgets/InvoiceWidget";
-import { SecurityWidget } from "@/components/widgets/SecurityWidget";
-import { CompareWidget } from "@/components/widgets/services/CompareWidget";
-import { UptimeWidget } from "@/components/widgets/services/UptimeWidget";
-import { commitments, services, steps } from "@/lib/site";
+import { Arrow, ArrowUpRight, Check, Globe, Key, Lock, Receipt, Users } from "@/components/Icons";
+import { commitments, steps } from "@/lib/site";
 import { homeGraph, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import s from "./page.module.css";
@@ -83,9 +78,21 @@ function Hero() {
   );
 }
 
-function SectionHead({ id, title, children, wide }: { id: string; title: string; children?: React.ReactNode; wide?: boolean }) {
+function SectionHead({
+  id,
+  title,
+  children,
+  wide,
+  className,
+}: {
+  id: string;
+  title: string;
+  children?: React.ReactNode;
+  wide?: boolean;
+  className?: string;
+}) {
   return (
-    <header className={wide ? `${s.head} ${s.headWide}` : s.head}>
+    <header className={[s.head, wide && s.headWide, className].filter(Boolean).join(" ")}>
       <Rise className="h2" id={id}>
         {title}
       </Rise>
@@ -120,37 +127,17 @@ function Process() {
   );
 }
 
-const demos = {
-  websites: { icon: <Browser />, demo: <WebsiteWidget /> },
-  apps: { icon: <Phone />, demo: <AppWidget /> },
-  software: { icon: <Code />, demo: <InvoiceWidget /> },
-  design: { icon: <Pen />, demo: <CompareWidget /> },
-  security: { icon: <Shield />, demo: <SecurityWidget /> },
-  care: { icon: <Lifebuoy />, demo: <UptimeWidget /> },
-} as const;
-
 function Services() {
   return (
     <section className="section" aria-labelledby="services-title">
       <div className="container">
-        <SectionHead id="services-title" title="Six services, one team.">
+        <SectionHead id="services-title" title="Six services, one team." className={s.headServices}>
           Tell us the problem. We will tell you what it takes to solve it, and what it costs, before any
           work begins.
         </SectionHead>
         <div data-reveal>
-          <Carousel label="Services">
-            {services.map((sv) => (
-              <article key={sv.id} className={s.card}>
-                <div className={s.cardDemo}>{demos[sv.id].demo}</div>
-                <div className={s.cardText}>
-                  <h3 className="h4">
-                    {demos[sv.id].icon}
-                    <Link href={`/services/${sv.id}`}>{sv.name}</Link>
-                  </h3>
-                  <p className={`body2 ${s.soft}`}>{sv.summary}</p>
-                </div>
-              </article>
-            ))}
+          <Carousel label="Services" tabs={serviceTabs}>
+            {serviceCards()}
           </Carousel>
         </div>
       </div>

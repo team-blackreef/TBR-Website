@@ -56,48 +56,6 @@ export const Lock = (p: IconProps) => (
   </Svg>
 );
 
-// Services
-export const Browser = (p: IconProps) => (
-  <Svg {...p}>
-    <rect x="3" y="4.5" width="18" height="15" rx="2" />
-    <path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" />
-  </Svg>
-);
-
-export const Phone = (p: IconProps) => (
-  <Svg {...p}>
-    <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
-    <path d="M10.5 18.5h3" />
-  </Svg>
-);
-
-export const Code = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
-  </Svg>
-);
-
-export const Pen = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M12 3l6 8-6 10-6-10 6-8zM12 3v8.5M10 13a2 2 0 1 0 4 0 2 2 0 0 0-4 0z" />
-  </Svg>
-);
-
-export const Shield = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3z" />
-    <path d="M8.8 12.2l2.2 2.2 4.3-4.6" />
-  </Svg>
-);
-
-export const Lifebuoy = (p: IconProps) => (
-  <Svg {...p}>
-    <circle cx="12" cy="12" r="9" />
-    <circle cx="12" cy="12" r="3.8" />
-    <path d="M5.6 5.6l3.7 3.7M14.7 14.7l3.7 3.7M18.4 5.6l-3.7 3.7M9.3 14.7l-3.7 3.7" />
-  </Svg>
-);
-
 // Commitments
 export const Receipt = (p: IconProps) => (
   <Svg {...p}>
