@@ -11,25 +11,14 @@
   color: var(--ink);
 }
 
-@media (min-width: 810px) and (min-height: 760px) {
-  .footer {
+/* On tablets and up the footer stays pinned to the bottom of the window, so the
+   page slides up off it. FooterReveal marks it data-tall when a window is too
+   short to show all of it; it then scrolls normally so nothing is cut off. */
+@media (min-width: 810px) {
+  .footer:not([data-tall]) {
     position: sticky;
     bottom: 0;
   }
-}
-
-/* A soft light just under the page's edge, as if it spills from the lifting sheet. */
-.footer::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--radius-page) + 160px);
-  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
-  pointer-events: none;
-}
-
-.inner {
-  position: relative;
 }
 
 /* Played in by FooterReveal as the page reaches its end; hidden states only
@@ -152,6 +141,35 @@
   .cols {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 32px;
+  }
+}
+
+/* Short laptop windows: a tighter footer, so it still fits whole and stays pinned. */
+@media (min-width: 810px) and (max-height: 860px) {
+  .footer {
+    padding-top: calc(var(--radius-page) + 64px);
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+  }
+
+  .cta {
+    gap: 28px;
+  }
+
+  .cols {
+    grid-template-columns: repeat(4, auto);
+    gap: 32px;
+  }
+
+  .legal {
+    margin-top: 40px;
+  }
+
+  .wordmark {
+    font-size: min(13.4vw, 188px, 21vh);
   }
 }
 
