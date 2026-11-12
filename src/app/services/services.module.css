@@ -345,10 +345,21 @@
 }
 
 @media (max-width: 809.98px) {
+  /* Exactly one screen on a phone, the space left between Safari's toolbars,
+     with the door standing beside the heading (see Door.tsx). */
   .hero {
     justify-content: flex-end;
-    height: 820px;
-    padding: 0 0 64px;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    padding: 0 0 40px;
+  }
+
+  /* The door fades out just above the paragraph, so its light spills onto the
+     floor and dies away before the text. Door.tsx sets where. */
+  .door {
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--door-fade, 60%) - 40px), transparent calc(var(--door-fade, 60%) + 24px));
+    mask-image: linear-gradient(180deg, #000 calc(var(--door-fade, 60%) - 40px), transparent calc(var(--door-fade, 60%) + 24px));
   }
 
   .heroCopy {

@@ -9,12 +9,12 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 type V3 = [number, number, number];
 type Place = { x: number; y: number; size: number; reach: number };
 
-// Where the door stands at each Framer breakpoint: its left edge (x) and the
-// floor line (y) as a share of the hero, its height, and how far the light falls.
+// Where the door stands at the Framer desktop and tablet breakpoints: its left
+// edge (x) and the floor line (y) as a share of the hero, its height, and how
+// far the light falls. Phones are worked out from the screen (see onPhone).
 const PLACES: { min: number; place: Place }[] = [
   { min: 1200, place: { x: 70, y: 62, size: 500, reach: 95 } },
   { min: 810, place: { x: 72, y: 62, size: 380, reach: 75 } },
-  { min: 0, place: { x: 36, y: 46, size: 300, reach: 70 } },
 ];
 
 const OPEN_TO = 24; // degrees
@@ -31,6 +31,43 @@ const CASE = 3;
 const C = Math.cos(Math.PI / 6);
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
+// The drawing's extent as multiples of the door's height, measured from where
+// its left edge meets the floor: the casing's top, the lowest corner of the
+// open leaf, and the casing's right edge.
+const OPEN_RAD = (OPEN_TO * Math.PI) / 180;
+const TOP = (H + CASE + CASE / 2) / H;
+const LOW = ((W * Math.cos(OPEN_RAD) + W * Math.sin(OPEN_RAD)) / 2) / H;
+const RIGHT = ((W + CASE) * C) / H;
+
+/**
+ * On a phone the hero is one screen tall, so the door stands to the right of
+ * the heading, as tall as fits between the header and the paragraph, with its
+ * light falling behind the paragraph. The heading and paragraph are found by
+ * their data-door-beside and data-door-below attributes.
+ */
+function onPhone(box: HTMLElement, w: number, h: number): { place: Place; fade: number } {
+  const hero = box.getBoundingClientRect();
+  const heading = box.parentElement?.querySelector<HTMLElement>("[data-door-beside]");
+  const below = box.parentElement?.querySelector<HTMLElement>("[data-door-below]");
+  const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 64;
+  const top = nav + 8;
+  let left = w * 0.55;
+  let floorMax = h * 0.5;
+  if (heading && below) {
+    // The heading's text, not its full-width box.
+    const words = document.createRange();
+    words.selectNodeContents(heading);
+    left = words.getBoundingClientRect().right - hero.left + 14;
+    floorMax = below.getBoundingClientRect().top - hero.top - 10;
+  }
+  const size = Math.max(110, Math.min(300, (floorMax - top) / (TOP + LOW), (w - 14 - left) / RIGHT));
+  // Stand it just above the paragraph, so neither the lit opening nor the leaf
+  // sits behind any text; only the light on the floor falls behind it.
+  const y = floorMax - LOW * size;
+  // The drawing fades out where the paragraph starts, so its light never sits behind text.
+  return { place: { x: (left / w) * 100, y: (y / h) * 100, size, reach: 70 }, fade: floorMax };
+}
+
 export function Door({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ w: number; h: number; place: Place } | null>(null);
@@ -44,12 +81,25 @@ export function Door({ className }: { className?: string }) {
     const read = () => {
       const w = el.offsetWidth;
       const h = el.offsetHeight;
-      const place = PLACES.find((p) => window.innerWidth >= p.min)!.place;
-      if (w && h) setBox((b) => (b && b.w === w && b.h === h && b.place === place ? b : { w, h, place }));
+      if (!w || !h) return;
+      let place = PLACES.find((p) => window.innerWidth >= p.min)?.place;
+      if (place) el.style.removeProperty("--door-fade");
+      else {
+        const phone = onPhone(el, w, h);
+        place = phone.place;
+        el.style.setProperty("--door-fade", `${Math.round(phone.fade)}px`);
+      }
+      setBox((b) =>
+        b && b.w === w && b.h === h && b.place.x === place.x && b.place.y === place.y && b.place.size === place.size
+          ? b
+          : { w, h, place },
+      );
     };
     read();
+    // The text can reflow as fonts load, which moves the door on a phone.
     const resized = new ResizeObserver(read);
     resized.observe(el);
+    el.parentElement?.querySelectorAll("[data-door-beside], [data-door-below]").forEach((n) => resized.observe(n));
     return () => resized.disconnect();
   }, []);
 
