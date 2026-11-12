@@ -647,16 +647,39 @@
 /* Phone */
 
 @media (max-width: 809.98px) {
+  /* On a phone the hero is one screen (the space between Safari's toolbars):
+     the copy at the top, and the photo filling what is left, whole and in its
+     own shape. On very small phones the photo keeps a sensible size and the
+     hero grows a little instead. */
   .hero {
-    padding-top: 136px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: calc(var(--nav-h) + 32px);
+    padding-bottom: 20px;
+  }
+
+  .heroCopy {
+    flex: none;
+    gap: 18px;
   }
 
   .heroShotWrap {
-    padding-top: 48px;
+    flex: 1 0 160px;
+    display: grid;
+    place-items: center;
+    padding-top: 28px;
+    container-type: size;
   }
 
   .heroShot {
+    width: min(100cqw, 100cqh * 1200 / 918);
     border-radius: 16px;
+  }
+
+  .hero::after {
+    height: 56px;
   }
 
   .head {
