@@ -167,14 +167,16 @@ export default function AboutPage() {
             something
             <br />
             <span className={s.pills} aria-hidden="true">
-              {rest.slice(0, 3).map((m) => (
+              {rest.map((m) => (
                 <Pill key={m.slug} src={m.photo} />
               ))}
+              {/* The sixth seat, left open for the client. A pointer shortcut to the
+                  contact page; keyboard and screen reader users get the button below. */}
+              <Link href="/contact" className={`${s.pill} ${s.seat}`} tabIndex={-1}>
+                <span>You?</span>
+              </Link>
             </span>{" "}
-            with us{" "}
-            <span className={s.plus} aria-hidden="true">
-              +
-            </span>
+            with us
           </h2>
           <p className={`body2 ${s.joinText}`} data-reveal>
             Tell us what you are trying to build. We reply within one business day with next steps, or an

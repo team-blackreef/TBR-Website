@@ -319,17 +319,35 @@
   object-position: 50% 22%;
 }
 
-.plus {
+/* The empty seat at the end of the row, for the client. */
+.pills .seat {
   display: inline-grid;
   place-items: center;
-  width: 1.1em;
-  height: 0.62em;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-family: var(--sans);
-  font-size: 0.32em;
-  vertical-align: 0.4em;
+  margin-left: 0.1em;
+  border: max(1px, 0.011em) dashed var(--fg-muted);
+  box-shadow: none;
   color: var(--fg-muted);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.4s var(--ease-out);
+}
+
+.seat span {
+  font-family: var(--sans);
+  font-size: max(13px, 0.19em);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.pills .seat:hover {
+  border-style: solid;
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(-0.04em);
 }
 
 .joinText {
