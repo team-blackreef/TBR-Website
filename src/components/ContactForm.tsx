@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { LIMITS, SERVICE_OPTIONS, validateEnquiry, type FieldErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
+import { Glyph } from "./Logo";
+import { Arrow } from "./Icons";
 import styles from "./ContactForm.module.css";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; name: string; email: string } | { kind: "error"; message: string };
 
+/** The enquiry form, laid out as a letter with a reply slip. */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -69,16 +72,16 @@ export function ContactForm() {
 
   if (status.kind === "sent") {
     return (
-      <div className={styles.sent} role="status">
+      <div className={`${styles.letter} ${styles.sent}`} role="status">
         <svg viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="2" className={styles.ring} />
-          <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={styles.tick} />
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="1.5" className={styles.ring} />
+          <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={styles.tick} />
         </svg>
-        <h2 className="title">Message sent.</h2>
-        <p className="muted">
+        <h2 className={styles.to}>Message sent.</h2>
+        <p>
           Thanks, {status.name}. We will reply to {status.email} within one business day.
         </p>
-        <button type="button" className="btn btn-outline" onClick={() => setStatus({ kind: "idle" })}>
+        <button type="button" className="btn btn-ink" onClick={() => setStatus({ kind: "idle" })}>
           Send another message
         </button>
       </div>
@@ -97,84 +100,90 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate>
-      <div className={styles.row}>
-        <label className={styles.field}>
-          <span>Name</span>
-          <input name="name" autoComplete="name" maxLength={LIMITS.name} required {...field("name")} />
-          {err("name")}
-        </label>
-        <label className={styles.field}>
-          <span>Email</span>
-          <input name="email" type="email" autoComplete="email" maxLength={LIMITS.email} required {...field("email")} />
-          {err("email")}
-        </label>
-      </div>
+    <form className={styles.letter} onSubmit={onSubmit} noValidate aria-labelledby="letter-to">
+      <div className={styles.sheet}>
+        <div className={styles.head}>
+          <p id="letter-to" className={styles.to}>
+            To the BlackReef team
+          </p>
+          <Glyph className={styles.mark} />
+        </div>
 
-      <label className={styles.field}>
-        <span>
-          Company <em>optional</em>
-        </span>
-        <input name="company" autoComplete="organization" maxLength={LIMITS.company} {...field("company")} />
-        {err("company")}
-      </label>
-
-      <fieldset className={styles.choices} {...field("service")}>
-        <legend>What do you need?</legend>
-        <div>
+        <fieldset className={styles.re} {...field("service")}>
+          <legend>Re:</legend>
           {SERVICE_OPTIONS.map((opt, i) => (
             <label key={opt} className={styles.chip}>
               <input type="radio" name="service" value={opt} defaultChecked={i === 0} />
               <span>{opt}</span>
             </label>
           ))}
-        </div>
+        </fieldset>
         {err("service")}
-      </fieldset>
 
-      <label className={styles.field}>
-        <span>About the project</span>
-        <textarea
-          name="message"
-          rows={6}
-          maxLength={LIMITS.message}
-          placeholder="What are you building, who is it for, and when do you need it?"
-          required
-          {...field("message")}
-        />
-        {err("message")}
-      </label>
-
-      {/* Hidden from people; bots tend to fill it in. */}
-      <div className={styles.trap} aria-hidden="true">
-        <label>
-          Website
-          <input name="website" tabIndex={-1} autoComplete="off" />
+        <label className={styles.message}>
+          <span className="sr-only">About the project</span>
+          <textarea
+            name="message"
+            rows={5}
+            maxLength={LIMITS.message}
+            placeholder="Dear BlackReef, here is what we want to build, who it is for, and when we need it…"
+            required
+            {...field("message")}
+          />
         </label>
+        {err("message")}
       </div>
 
-      <label className={styles.consent}>
-        <input type="checkbox" name="consent" required {...field("consent")} />
-        <span>
-          Team BlackReef may use these details to reply to this enquiry, as described in the{" "}
-          <Link href="/privacy" className="text-link">
-            privacy policy
-          </Link>
-          .
-        </span>
-      </label>
-      {err("consent")}
+      <div className={styles.perforation} aria-hidden="true" />
 
-      <div className={styles.submit}>
-        <button
-          type="submit"
-          className="btn btn-solid"
-          disabled={status.kind === "sending"}
-          aria-busy={status.kind === "sending" || undefined}
-        >
-          {status.kind === "sending" && <span className={styles.spinner} aria-hidden="true" />}
-          {status.kind === "sending" ? "Sending…" : "Send message"}
-        </button>
+      <div className={styles.slip}>
+        <p className={styles.slipTitle}>Reply slip</p>
+        <div className={styles.row}>
+          <label className={styles.field}>
+            <span className="sr-only">Name</span>
+            <input name="name" autoComplete="name" maxLength={LIMITS.name} placeholder="Your name" required {...field("name")} />
+            {err("name")}
+          </label>
+          <label className={styles.field}>
+            <span className="sr-only">Email</span>
+            <input name="email" type="email" autoComplete="email" maxLength={LIMITS.email} placeholder="Email" required {...field("email")} />
+            {err("email")}
+          </label>
+        </div>
+        <div className={styles.row}>
+          <label className={styles.field}>
+            <span className="sr-only">Company, optional</span>
+            <input name="company" autoComplete="organization" maxLength={LIMITS.company} placeholder="Company (optional)" {...field("company")} />
+            {err("company")}
+          </label>
+          <button
+            type="submit"
+            className={`btn btn-ink ${styles.send}`}
+            disabled={status.kind === "sending"}
+            aria-busy={status.kind === "sending" || undefined}
+          >
+            {status.kind === "sending" ? "Sending…" : "Send"}
+            {status.kind === "sending" ? <span className={styles.spinner} aria-hidden="true" /> : <Arrow />}
+          </button>
+        </div>
+
+        {/* Hidden from people; bots tend to fill it in. */}
+        <div className={styles.trap} aria-hidden="true">
+          <label>
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+
+        <label className={styles.consent}>
+          <input type="checkbox" name="consent" required {...field("consent")} />
+          <span>
+            Team BlackReef may use these details to reply to this enquiry, as described in the{" "}
+            <Link href="/privacy">privacy policy</Link>.
+          </span>
+        </label>
+        {err("consent")}
+
         <p className={styles.status} role="status" aria-live="polite">
           {status.kind === "error" ? status.message : ""}
         </p>

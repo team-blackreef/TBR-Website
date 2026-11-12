@@ -2,20 +2,18 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { PageMotion } from "@/components/Motion";
-import { ReefField } from "@/components/ReefField";
-import { ReefType } from "@/components/ReefType";
 import { Rise } from "@/components/Type";
-import { Chevron } from "@/components/Chevron";
-import { Faq } from "@/components/Faq";
+import { Carousel } from "@/components/Carousel";
+import { FaqTabs } from "@/components/FaqTabs";
+import { Faces } from "@/components/Faces";
+import { Arrow, ArrowUpRight, Browser, Check, Code, Globe, Key, Lifebuoy, Lock, Pen, Phone, Receipt, Shield, Users } from "@/components/Icons";
 import { WebsiteWidget } from "@/components/widgets/WebsiteWidget";
 import { AppWidget } from "@/components/widgets/AppWidget";
 import { InvoiceWidget } from "@/components/widgets/InvoiceWidget";
 import { SecurityWidget } from "@/components/widgets/SecurityWidget";
 import { CompareWidget } from "@/components/widgets/services/CompareWidget";
 import { UptimeWidget } from "@/components/widgets/services/UptimeWidget";
-import w from "@/components/widgets/widgets.module.css";
-import { CtaBand } from "@/components/CtaBand";
-import { commitments, services, steps, team } from "@/lib/site";
+import { commitments, services, steps } from "@/lib/site";
 import { homeGraph, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import s from "./page.module.css";
@@ -33,48 +31,237 @@ export default function Home() {
       <JsonLd data={homeGraph} />
       <PageMotion />
       <Hero />
-      <Services />
-      <HandScene />
-      <Problems />
       <Process />
+      <Services />
       <Origin />
       <Commitments />
-      <Faq />
-      <CtaBand />
+      <Problems />
+      <Questions />
+      <Closing />
     </>
   );
 }
 
-const HANDOFF_MS = 3400;
-
 function Hero() {
   return (
-    <section className={`${s.hero} on-dark`} data-tone="dark" data-hero aria-labelledby="hero-title">
-      <div className={s.bloom} data-hero-layer="0.22" aria-hidden="true" />
-      {/* Grains of light assemble the glyph, then dissolve into the same glyph set in type. */}
-      <ReefType className={`${s.field} ${s.type}`} layer="0.12" fitAbove="[data-hero-copy]" />
-      <ReefField className={s.field} layer="0.12" fitAbove="[data-hero-copy]" handoffAt={HANDOFF_MS} />
+    <section className={s.hero} data-hero aria-labelledby="hero-title">
+      <div className={s.heroBg} aria-hidden="true">
+        <Image src="/media/reef.webp" alt="" fill preload sizes="100vw" className={s.heroPhoto} data-zoom />
+        <div className={s.heroShade} />
+      </div>
       <div className={`container ${s.heroCopy}`} data-hero-copy>
-        <h1 id="hero-title" className={`display ${s.heroTitle}`}>
-          <span className={s.line}>
-            <span>Software,</span>
-          </span>{" "}
-          <span className={s.line}>
-            <span>built properly.</span>
-          </span>
+        <h1 id="hero-title" className={`h1 ${s.heroTitle}`}>
+          Software, built properly.
         </h1>
-        <p className={`lede ${s.heroLede}`}>
+        <p className={`body1 ${s.heroLede}`}>
           Team BlackReef is a software studio in Mauritius. We design and build websites, mobile apps
           and custom software for businesses that want it done right the first time.
         </p>
-        <div className={s.heroActions}>
-          <Link href="/contact" className="btn btn-solid">
+        <div className={s.actions}>
+          <Link href="/contact" className="btn btn-primary">
             Start a project
+            <Arrow />
           </Link>
-          <Link href="/services" className="btn btn-outline">
+          <Link href="/services" className="btn btn-secondary">
             See what we do
           </Link>
         </div>
+      </div>
+      <div className={`container ${s.heroShotWrap}`}>
+        <figure className={s.heroShot} data-tilt>
+          <Image
+            src="/media/hackathon-build.webp"
+            alt="Team BlackReef at work during a hackathon, gathered around laptops at a long table in a university hall."
+            width={1200}
+            height={918}
+            sizes="(max-width: 1200px) 100vw, 1152px"
+            preload
+          />
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function SectionHead({ id, title, children, wide }: { id: string; title: string; children?: React.ReactNode; wide?: boolean }) {
+  return (
+    <header className={wide ? `${s.head} ${s.headWide}` : s.head}>
+      <Rise className="h2" id={id}>
+        {title}
+      </Rise>
+      {children ? (
+        <p className="body1" data-reveal>
+          {children}
+        </p>
+      ) : null}
+    </header>
+  );
+}
+
+function Process() {
+  return (
+    <section id="process" className="section" aria-labelledby="process-title">
+      <div className="container">
+        <SectionHead id="process-title" title="How a project runs." wide>
+          Five stages, the same every time. You always know what is happening, what comes next, and what it
+          costs.
+        </SectionHead>
+        <ol className={s.steps} data-reveal="stagger">
+          {steps.map((step, i) => (
+            <li key={step.name}>
+              <span className="caption">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="h3">{step.name}</h3>
+              <p className={`body2 ${s.soft}`}>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const demos = {
+  websites: { icon: <Browser />, demo: <WebsiteWidget /> },
+  apps: { icon: <Phone />, demo: <AppWidget /> },
+  software: { icon: <Code />, demo: <InvoiceWidget /> },
+  design: { icon: <Pen />, demo: <CompareWidget /> },
+  security: { icon: <Shield />, demo: <SecurityWidget /> },
+  care: { icon: <Lifebuoy />, demo: <UptimeWidget /> },
+} as const;
+
+function Services() {
+  return (
+    <section className="section" aria-labelledby="services-title">
+      <div className="container">
+        <SectionHead id="services-title" title="Six services, one team.">
+          Tell us the problem. We will tell you what it takes to solve it, and what it costs, before any
+          work begins.
+        </SectionHead>
+        <div data-reveal>
+          <Carousel label="Services">
+            {services.map((sv) => (
+              <article key={sv.id} className={s.card}>
+                <div className={s.cardDemo}>{demos[sv.id].demo}</div>
+                <div className={s.cardText}>
+                  <h3 className="h4">
+                    {demos[sv.id].icon}
+                    <Link href={`/services/${sv.id}`}>{sv.name}</Link>
+                  </h3>
+                  <p className={`body2 ${s.soft}`}>{sv.summary}</p>
+                </div>
+              </article>
+            ))}
+          </Carousel>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const stats = [
+  { n: 2, unit: "nd", label: "at Hack the Campus" },
+  { n: 72, unit: "h", label: "to a working product at Finnovate" },
+  { n: 5, unit: "", label: "founders who build every project" },
+  { n: 6, unit: "", label: "services, one team" },
+];
+
+function Origin() {
+  return (
+    <section className="section" aria-labelledby="origin-title">
+      <div className={`container ${s.origin}`}>
+        <figure className={s.photoCard} data-reveal>
+          <Image
+            src="/media/finnovate-team.webp"
+            alt="Four Team BlackReef founders at their laptops at a hackathon table, smiling at the camera."
+            fill
+            sizes="(max-width: 810px) 100vw, 50vw"
+            className={s.photoCardImg}
+          />
+          <span className={s.badge}>
+            <span aria-hidden="true" />
+            Where we started
+          </span>
+          <figcaption className={s.photoCardText}>
+            <p className={s.big}>1st</p>
+            <p className="h3">place at Finnovate Hackathon 2026</p>
+            <p className={`body2 ${s.soft}`}>A working product, designed and built against the clock in 72 hours.</p>
+          </figcaption>
+        </figure>
+        <div className={s.statsCard} data-reveal>
+          <Rise className="h2" id="origin-title">
+            We started by winning.
+          </Rise>
+          <dl className={s.stats}>
+            {stats.map((st) => (
+              <div key={st.label}>
+                <dt>
+                  <span data-count={st.n}>{st.n}</span>
+                  {st.unit}
+                </dt>
+                <dd className={`body2 ${s.soft}`}>{st.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/about" className="text-link">
+            Meet the team <Arrow />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const commitmentIcons = [<Receipt key="r" />, <Key key="k" />, <Users key="u" />, <Globe key="g" />];
+
+// Tick marks around the dial, every 6 degrees, longer every 30.
+const ticks = Array.from({ length: 60 }, (_, i) => {
+  const a = (i * 6 * Math.PI) / 180;
+  const long = i % 5 === 0;
+  const r1 = long ? 172 : 178;
+  const r2 = 186;
+  return { x1: 190 + r1 * Math.sin(a), y1: 190 - r1 * Math.cos(a), x2: 190 + r2 * Math.sin(a), y2: 190 - r2 * Math.cos(a), long };
+});
+
+function Commitments() {
+  return (
+    <section className={`section ${s.commit}`} aria-labelledby="commit-title">
+      <div className={s.commitBg} aria-hidden="true">
+        <Image src="/media/waves.webp" alt="" fill sizes="100vw" className={s.commitPhoto} />
+      </div>
+      <div className={`container ${s.commitInner}`}>
+        <header className={s.centerHead}>
+          <Rise className="h2" id="commit-title">
+            What you can count on.
+          </Rise>
+          <p className="body1" data-reveal>
+            However big the project, these four things hold.
+          </p>
+        </header>
+
+        <div className={s.dial} aria-hidden="true" data-reveal>
+          <svg viewBox="0 0 380 380">
+            <circle cx="190" cy="190" r="186" fill="none" stroke="rgba(255,255,255,0.16)" />
+            {ticks.map((t, i) => (
+              <line key={i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke={t.long ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.28)"} strokeWidth={t.long ? 1.5 : 1} />
+            ))}
+          </svg>
+          <div className={s.disc}>
+            <span className={s.lockTile}>
+              <Lock />
+            </span>
+            <span className="caption">Agreed</span>
+          </div>
+        </div>
+
+        <ul className={s.principles} data-reveal="stagger">
+          {commitments.map((c, i) => (
+            <li key={c.title}>
+              <span className={s.principleIcon}>{commitmentIcons[i]}</span>
+              <h3 className="h4">{c.title}</h3>
+              <p className={`body2 ${s.soft}`}>{c.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -93,13 +280,13 @@ const problems = [
 
 function Problems() {
   return (
-    <section className={`section on-dark ${s.problems}`} data-tone="dark" aria-labelledby="problems-title">
-      <div className="container">
+    <section className="section" aria-labelledby="problems-title">
+      <div className={`container ${s.problems}`}>
         <header className={s.problemsHead}>
-          <Rise className="display" id="problems-title">
+          <Rise className="h2" id="problems-title">
             Sound familiar?
           </Rise>
-          <p className="lede" data-reveal>
+          <p className="body1" data-reveal>
             Most projects start with a sentence like one of these. Here is what we would build for each.
           </p>
         </header>
@@ -107,9 +294,9 @@ function Problems() {
           {problems.map((p) => (
             <li key={p.said}>
               <Link href={`/services/${p.service}`} className={s.problem}>
-                <q className={s.said}>{p.said}</q>
-                <span className={s.fix}>
-                  <Chevron />
+                <q className="h3">{p.said}</q>
+                <span className={`body2 ${s.soft}`}>
+                  <Arrow />
                   {p.fix}
                 </span>
               </Link>
@@ -121,264 +308,104 @@ function Problems() {
   );
 }
 
-function HandScene() {
+function Questions() {
   return (
-    <section className={`${s.hand} on-dark`} data-tone="dark" aria-labelledby="hand-title">
-      <div className={`container ${s.handStage}`}>
-        <h2 id="hand-title" className={`headline ${s.handTitle}`} data-reveal>
-          Made for the hand.
-        </h2>
-        <div className={s.handAside} data-reveal>
-          <p className="lede">
-            Most of your customers will meet you on a phone. We design for that first: thumbs, small
-            screens and patchy signal, then scale up to the desktop.
-          </p>
-          <Link href="/services/apps" className="text-link">
-            Mobile apps <Chevron />
-          </Link>
-        </div>
-        <AppDemo />
-      </div>
-    </section>
-  );
-}
-
-/** A light phone that cycles through three screens. Pure CSS: it pauses on hover or focus, and with reduced motion shows the first. */
-function AppDemo() {
-  return (
-    <div
-      className={`${w.widget} ${s.demo}`}
-      role="img"
-      aria-label="Preview of a restaurant booking app, then order tracking, then an invoice dashboard"
-      tabIndex={0}
-    >
-      <span className={w.island} aria-hidden="true" />
-      <div className={s.demoScreen} aria-hidden="true">
-        <div className={`${s.screen} ${s.screenBook}`}>
-          <p className={w.kicker}>Corail Kitchen</p>
-          <p className={s.demoTitle}>Book a table</p>
-          <ul className={s.demoChips}>
-            <li>Fri 14</li>
-            <li data-on>Sat 15</li>
-            <li>Sun 16</li>
-          </ul>
-          <ul className={s.demoSlots}>
-            {["18:30", "19:00", "19:30", "20:00", "20:30", "21:00"].map((t) => (
-              <li key={t} data-on={t === "19:30" || undefined}>
-                {t}
-              </li>
-            ))}
-          </ul>
-          <p className={w.kicker}>2 guests · lagoon terrace</p>
-          <span className={s.demoBtn}>Book a table</span>
-        </div>
-
-        <div className={`${s.screen} ${s.screenTrack}`}>
-          <p className={w.kicker}>Order 1042</p>
-          <p className={s.demoTitle}>On its way</p>
-          <div className={w.progress}>
-            <span style={{ transform: "scaleX(0.75)" }} />
-          </div>
-          <ul className={s.demoSteps}>
-            <li data-state="done">Confirmed</li>
-            <li data-state="done">Prepared</li>
-            <li data-state="now">Out for delivery</li>
-            <li>Delivered</li>
-          </ul>
-        </div>
-
-        <div className={`${s.screen} ${s.screenInvoices}`}>
-          <p className={w.kicker}>Invoices · this month</p>
-          <p className={s.demoTitle}>Rs 69,500 paid</p>
-          <div className={s.demoBars}>
-            {[100, 26, 15, 44, 20].map((h, i) => (
-              <span key={i} data-open={i === 1 || i === 2 || i === 4 || undefined} style={{ "--h": `${h}%` } as React.CSSProperties} />
-            ))}
-          </div>
-          <ul className={s.demoRows}>
-            <li>
-              <span>Lagoon Supplies</span>
-              <em>Paid</em>
-            </li>
-            <li>
-              <span>Port Louis Print</span>
-              <em data-open>Due</em>
-            </li>
-            <li>
-              <span>Moka Logistics</span>
-              <em data-open>Overdue</em>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Services() {
-  const [web, apps, software, design, security, care] = services;
-  return (
-    <section className="section on-mist" data-tone="light" aria-labelledby="services-title">
+    <section className="section" aria-labelledby="faq-title">
       <div className="container">
-        <header className={s.sectionHead}>
-          <Rise className="display" id="services-title">
-            Six services, one team.
+        <header className={s.centerHead}>
+          <Rise className="h2" id="faq-title">
+            Questions, answered.
           </Rise>
-          <p className="lede" data-reveal>
-            Tell us the problem. We will tell you what it takes to solve it, and what it costs,
-            before any work begins.
+          <p className="body1" data-reveal>
+            The things people ask us before a first call.
           </p>
         </header>
-
-        <div className={s.bento} data-reveal="stagger">
-          <article className={`${s.tile} ${s.tileWeb}`}>
-            <TileText service={web} />
-            <div className={s.mock}>
-              <WebsiteWidget />
-            </div>
-          </article>
-
-          <article className={`${s.tile} ${s.tileApps}`}>
-            <TileText service={apps} />
-            <div className={s.mock}>
-              <AppWidget />
-            </div>
-          </article>
-
-          <article className={`${s.tile} ${s.tileSoftware}`}>
-            <TileText service={software} />
-            <div className={s.mock}>
-              <InvoiceWidget />
-            </div>
-          </article>
-
-          <article className={`${s.tile} ${s.tileDesign}`}>
-            <TileText service={design} />
-            <div className={s.mock}>
-              <CompareWidget />
-            </div>
-          </article>
-
-          <article className={`${s.tile} ${s.tileWide}`}>
-            <TileText service={security} />
-            <div className={s.mock}>
-              <SecurityWidget />
-            </div>
-          </article>
-
-          <article className={`${s.tile} ${s.tileWide}`}>
-            <TileText service={care} />
-            <div className={s.mock}>
-              <UptimeWidget />
-            </div>
-          </article>
+        <div className={s.faq} data-reveal>
+          <FaqTabs />
+          <p className={s.still}>
+            <Faces size={28} />
+            <span className={s.soft}>Still have questions?</span>
+            <Link href="/contact">Talk to us</Link>
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-function TileText({ service }: { service: (typeof services)[number] }) {
-  return (
-    <div className={s.tileText}>
-      <h3 className="title">{service.name}</h3>
-      <p>{service.summary}</p>
-      <Link href={`/services/${service.id}`} className="text-link">
-        Learn more<span className="sr-only"> about {service.name.toLowerCase()}</span> <Chevron />
-      </Link>
-    </div>
-  );
-}
+const promises = [
+  "A reply within one business day",
+  "A written proposal with a fixed price",
+  "An honest answer if we are not the right fit",
+];
 
-function Process() {
+const proposal = [
+  ["Scope", "Six pages, online booking and a menu you can edit"],
+  ["Timeline", "Five weeks, in four stages"],
+  ["Price", "Fixed, agreed before work begins"],
+  ["Ownership", "Code, domain and accounts in your name"],
+] as const;
+
+function Closing() {
   return (
-    <section id="process" className="section" data-tone="light" aria-labelledby="process-title">
+    <section className="section" aria-labelledby="cta-title">
       <div className="container">
-        <header className={s.sectionHead}>
-          <Rise className="display" id="process-title">
-            How a project runs.
-          </Rise>
-          <p className="lede" data-reveal>
-            Five stages, the same every time. You always know what is happening, what comes next,
-            and what it costs.
-          </p>
-        </header>
+        <div className={s.stage}>
+          <Image src="/media/water.webp" alt="" fill sizes="(max-width: 1280px) 100vw, 1280px" className={s.stagePhoto} />
+          <div className={s.stageCopy}>
+            <Rise className="h2" id="cta-title">
+              Have something in mind?
+            </Rise>
+            <ul className={s.promises}>
+              {promises.map((p) => (
+                <li key={p}>
+                  <span>
+                    <Check />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <div className={s.actions}>
+              <Link href="/contact" className="btn btn-primary">
+                Start a project
+                <Arrow />
+              </Link>
+              <a href="mailto:contact@teamblackreef.com" className="btn btn-secondary">
+                Email us
+              </a>
+            </div>
+            <p className={s.proof}>
+              <Faces size={28} />
+              Designed and built by the founders
+            </p>
+          </div>
 
-        <ol className={s.process} data-process>
-          <span className={s.processTrack} aria-hidden="true">
-            <span className={s.processFill} data-process-fill />
-          </span>
-          {steps.map((step, i) => (
-            <li key={step.name} className={s.step} data-step>
-              <span className={s.stepDot} aria-hidden="true">
-                {i + 1}
+          {/* An example of the proposal every project starts with. */}
+          <div className={s.window} aria-hidden="true">
+            <div className={s.windowBar}>
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className={s.proposal}>
+              <p className="caption">Proposal</p>
+              <p className="h3">Corail Kitchen website</p>
+              <dl>
+                {proposal.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="caption">{k}</dt>
+                    <dd className="body2">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <span className={s.approve}>
+                Approve and start
+                <ArrowUpRight />
               </span>
-              <h3 className="title">{step.name}</h3>
-              <p className="muted">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function Origin() {
-  return (
-    <section className={`section on-dark ${s.origin}`} data-tone="dark" aria-labelledby="origin-title">
-      <div className="container">
-        <header className={s.sectionHead}>
-          <Rise className="display" id="origin-title">
-            We started by winning.
-          </Rise>
-          <p className="lede" data-reveal>
-            Team BlackReef began as a hackathon team at Middlesex University Mauritius. We came second
-            at Hack the Campus and won first place at Finnovate Hackathon 2026, then decided to
-            keep building, this time for clients. The founders are{" "}
-            {team.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.
-          </p>
-        </header>
-      </div>
-      <figure className={s.photo} data-reveal>
-        <div className={s.photoFrame} data-parallax-img>
-          <Image
-            src="/media/finnovate-team.webp"
-            alt="Four Team BlackReef founders at their laptops at a hackathon table, smiling at the camera, with other teams working in the hall behind them."
-            width={2000}
-            height={1333}
-            sizes="100vw"
-          />
+            </div>
+          </div>
         </div>
-      </figure>
-      <div className="container">
-        <p className={s.caption} data-reveal>
-          Finnovate Hackathon 2026 winners.{" "}
-          <Link href="/about" className="text-link">
-            Meet the team <Chevron />
-          </Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function Commitments() {
-  return (
-    <section className="section" data-tone="light" aria-labelledby="commit-title">
-      <div className="container">
-        <header className={s.sectionHead}>
-          <Rise className="display" id="commit-title">
-            What you can count on.
-          </Rise>
-        </header>
-        <ul className={s.commitments} data-reveal="stagger">
-          {commitments.map((c) => (
-            <li key={c.title}>
-              <h3 className="title">{c.title}</h3>
-              <p className="muted">{c.text}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

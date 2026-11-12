@@ -54,34 +54,13 @@ export function SiteMotion() {
 export function PageMotion() {
   const pathname = usePathname();
 
-  // The header takes the tone of the section beneath it.
-  useEffect(() => {
-    const header = document.querySelector<HTMLElement>("[data-header]");
-    if (!header) return;
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("main [data-tone]"));
-    const probe = 26;
-    const update = () => {
-      const under = sections.find((sec) => {
-        const r = sec.getBoundingClientRect();
-        return r.top <= probe && r.bottom > probe;
-      });
-      header.dataset.tone = under?.dataset.tone ?? "dark";
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [pathname]);
-
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       reveals();
       parallax();
-      processLine();
+      tilt();
+      counters();
       riseWords();
     });
 
@@ -117,10 +96,11 @@ function reveals() {
 /**
  * Parallax, kept subtle. Phones get about 40% of the movement.
  *  - data-parallax-img: the image inside this frame slides within it.
- *  - data-hero-layer="0.15": hero layers lag behind the headline as it scrolls away.
+ *  - data-zoom: a background photo that slowly grows as its section scrolls away.
+ *  - data-hero-copy: the hero copy drifts up and fades as the page moves on.
  */
 function parallax() {
-  const k = window.matchMedia("(max-width: 820px)").matches ? 0.4 : 1;
+  const k = window.matchMedia("(max-width: 809.98px)").matches ? 0.4 : 1;
 
   gsap.utils.toArray<HTMLElement>("[data-parallax-img]").forEach((frame) => {
     const img = frame.querySelector("img");
@@ -134,59 +114,54 @@ function parallax() {
     );
   });
 
-  // The hero's light and particles sit deeper than the headline: they lag as it scrolls away.
-  const heroEl = document.querySelector<HTMLElement>("[data-hero]");
-  if (heroEl) {
-    heroEl.querySelectorAll<HTMLElement>("[data-hero-layer]").forEach((layer) => {
-      const depth = parseFloat(layer.dataset.heroLayer || "0.15") * 100 * k;
-      gsap.to(layer, {
-        yPercent: depth,
-        ease: "none",
-        scrollTrigger: { trigger: heroEl, start: "top top", end: "bottom top", scrub: true },
-      });
-    });
-  }
+  gsap.utils.toArray<HTMLElement>("[data-zoom]").forEach((el) => {
+    const section = el.closest("section") ?? el;
+    gsap.fromTo(
+      el,
+      { scale: 1 },
+      { scale: 1 + 0.14 * k, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true } }
+    );
+  });
 
-  // The hero copy drifts up and fades as the reef scatters.
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   const copy = hero?.querySelector("[data-hero-copy]");
   if (hero && copy) {
     gsap.to(copy, {
-      yPercent: -30,
+      yPercent: -40,
       autoAlpha: 0,
       ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+      scrollTrigger: { trigger: hero, start: "top top", end: "45% top", scrub: true },
     });
   }
 }
 
-/** The process line draws itself and lights each step as it passes. */
-function processLine() {
-  const wrap = document.querySelector<HTMLElement>("[data-process]");
-  if (!wrap) return;
-  const fill = wrap.querySelector("[data-process-fill]");
-  const steps = Array.from(wrap.querySelectorAll<HTMLElement>("[data-step]"));
-  steps.forEach((s) => (s.dataset.active = "false"));
-  const axis = window.matchMedia("(max-width: 640px)").matches ? "scaleY" : "scaleX";
-  gsap.fromTo(
-    fill,
-    { [axis]: 0 },
-    {
-      [axis]: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: wrap,
-        start: "top 70%",
-        end: "bottom 55%",
-        scrub: 0.3,
-        onUpdate: ({ progress }) => {
-          steps.forEach((s, i) => {
-            s.dataset.active = String(progress >= i / Math.max(1, steps.length - 1) - 0.02);
-          });
-        },
+/** A photo marked data-tilt starts leaning back and settles flat as it scrolls into view. */
+function tilt() {
+  gsap.utils.toArray<HTMLElement>("[data-tilt]").forEach((el) => {
+    gsap.fromTo(
+      el,
+      { rotateX: 22, transformPerspective: 1600, transformOrigin: "50% 100%" },
+      { rotateX: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 25%", scrub: true } }
+    );
+  });
+}
+
+/** Numbers marked data-count count up from zero the first time they are seen. */
+function counters() {
+  gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
+    const target = Number(el.dataset.count);
+    if (!Number.isFinite(target)) return;
+    const n = { v: 0 };
+    gsap.to(n, {
+      v: target,
+      duration: 1.6,
+      ease: "expo.out",
+      onUpdate: () => {
+        el.textContent = String(Math.round(n.v));
       },
-    }
-  );
+      scrollTrigger: { trigger: el, start: "top 90%", once: true },
+    });
+  });
 }
 
 /** Headings marked data-rise lift in word by word from a clip mask. */

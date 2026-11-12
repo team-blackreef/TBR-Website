@@ -18,11 +18,11 @@ export default function PrivacyPage() {
     <>
       <JsonLd data={privacyGraph} />
       <PageMotion />
-      <article className={s.page} data-tone="light">
+      <article className={s.page}>
         <div className={`container ${s.wrap}`}>
           <header className={s.head}>
-            <h1 className="display">Privacy policy</h1>
-            <p className="muted">Last updated {UPDATED}</p>
+            <h1 className="h1">Privacy policy</h1>
+            <p className="caption">Last updated {UPDATED} · 4 min read</p>
           </header>
 
           <div className={s.body}>

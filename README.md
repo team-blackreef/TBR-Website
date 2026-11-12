@@ -14,9 +14,11 @@ Copy `.env.example` to `.env.local` and fill it in (see the file for what each v
 
 - `src/lib/site.ts`: company details, services, process, FAQ and team. Most copy changes happen here.
 - `src/app/*`: pages (`/`, `/services`, `/about`, `/contact`, `/privacy`) and `api/contact`.
-- `src/components/ReefField.tsx`: the particle reef in the hero.
-- `src/components/Motion.tsx`: scroll choreography. Elements opt in with `data-*` attributes (`data-reveal`, `data-rise`, `data-parallax-img`, ...). Content is fully visible without JavaScript or with reduced motion.
-- `public/`: brand marks, team portraits, the origin and hackathon photos.
+- `src/app/globals.css`: colours, the type scale (Newsreader for headings, Geist for text) and buttons. The page is a black sheet with rounded lower corners; the light footer sits behind it and is revealed as you scroll.
+- `src/components/Motion.tsx`: scroll choreography. Elements opt in with `data-*` attributes (`data-reveal`, `data-rise`, `data-tilt`, `data-zoom`, `data-count`, ...). Content is fully visible without JavaScript or with reduced motion.
+- `src/components/widgets/`: the interactive demos in the home page service cards and on each service page.
+- `src/components/ReefField.tsx`: the particle reef on the 404 page.
+- `public/`: brand marks, team portraits, the origin and hackathon photos, and the grayscale reef and ocean photos (`public/media/reef.webp`, `waves.webp`, `water.webp`, from Unsplash).
 - `Assets/`: original source media, not served.
 
 ## NFC business cards

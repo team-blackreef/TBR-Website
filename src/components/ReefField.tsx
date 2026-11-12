@@ -24,7 +24,6 @@ const FADE_FROM = 0.55;
 const FADE_TO = 0.96;
 export function ReefField({
   className,
-  layer,
   focusY = 0.5,
   fill = 0.86,
   fitAbove,
@@ -33,11 +32,9 @@ export function ReefField({
   className?: string;
   /**
    * Ms after start when the settled glyph dissolves so a layer beneath can take
-   * over (ReefType). The badge morph is skipped and the loop stops for good.
+   * over. The badge morph is skipped and the loop stops for good.
    */
   handoffAt?: number;
-  /** Parallax depth for the hero (see Motion.tsx data-hero-layer). */
-  layer?: string;
   /**
    * Selector for an element in the same section (e.g. the hero copy). When set,
    * the glyph is sized and centred in the free band between the nav and that
@@ -409,5 +406,5 @@ export function ReefField({
     };
   }, [focusY, fill, fitAbove, handoffAt]);
 
-  return <canvas ref={ref} className={className} data-hero-layer={layer} aria-hidden="true" />;
+  return <canvas ref={ref} className={className} aria-hidden="true" />;
 }

@@ -26,6 +26,7 @@ export const services = [
   {
     id: "websites",
     name: "Websites",
+    timeline: "3 to 6 weeks",
     summary: "Fast, considered websites that make your business look as good as it is.",
     detail:
       "From a five-page company site to an online shop, we design the site around what your visitors came to do, then build it to load quickly on any phone and rank properly in search.",
@@ -40,6 +41,7 @@ export const services = [
   {
     id: "apps",
     name: "Mobile apps",
+    timeline: "2 to 4 months",
     summary: "iOS and Android apps, designed for the hand and built to last.",
     detail:
       "We design the app with you screen by screen, build it for both platforms, and take it through App Store and Google Play review so it reaches your customers.",
@@ -54,6 +56,7 @@ export const services = [
   {
     id: "software",
     name: "Custom software",
+    timeline: "2 to 4 months",
     summary:
       "Internal tools, dashboards, portals and integrations that replace spreadsheets and busywork.",
     detail:
@@ -69,6 +72,7 @@ export const services = [
   {
     id: "design",
     name: "Product design",
+    timeline: "Set in your proposal",
     summary: "Research, UX and interface design, ready to build or hand to your team.",
     detail:
       "We work out how the product should behave before deciding how it should look, and deliver clickable prototypes and a design system your developers can use.",
@@ -83,6 +87,7 @@ export const services = [
   {
     id: "security",
     name: "Cybersecurity",
+    timeline: "Set in your proposal",
     summary: "Firewalls, access control, backups and reviews that keep your servers, network and data protected.",
     detail:
       "If your business runs its own server or holds sensitive records, we lock it down, control who can get in, and make sure you can recover when something goes wrong. We write down what we change, which helps you show how you protect personal data under the Data Protection Act.",
@@ -97,6 +102,7 @@ export const services = [
   {
     id: "care",
     name: "Care and support",
+    timeline: "Monthly plan",
     summary: "Hosting, updates and improvements after launch, so nothing goes stale.",
     detail:
       "Software needs looking after. We keep it hosted, patched and backed up, fix what breaks, and keep improving it as your business changes.",
@@ -152,36 +158,71 @@ export const commitments = [
   },
 ] as const;
 
-export const faqs = [
+// The home page shows these in tabs, one tab per topic, in this order.
+export const faqTopics = ["Cost and time", "Ownership", "Working together", "Security"] as const;
+
+export const faqs: readonly { topic: (typeof faqTopics)[number]; q: string; a: string }[] = [
   {
+    topic: "Cost and time",
     q: "How much does a project cost?",
     a: "It depends on what you need built. After a short call we send a written proposal with a fixed price, so you know the full cost before deciding. The call and the proposal are free.",
   },
   {
+    topic: "Cost and time",
     q: "How long does it take?",
     a: "A company website usually takes three to six weeks. Apps and custom software usually take two to four months. Your proposal includes a timeline with dates for each stage.",
   },
   {
+    topic: "Cost and time",
+    q: "Do you build for both iPhone and Android?",
+    a: "Yes. We build one app that runs on both, which keeps the cost and the time to launch down, and both versions stay in step when you add features.",
+  },
+  {
+    topic: "Ownership",
     q: "Who owns the code and designs?",
     a: "You do. Everything we make for you is transferred to you, and the accounts it runs on are registered in your name.",
   },
   {
+    topic: "Ownership",
     q: "Can you take over an existing website or app?",
     a: "Yes. We start with a short review of the code and hosting, tell you what we found, and then quote for the fixes or improvements you choose.",
   },
   {
-    q: "Can you work on a server that holds patient or client records?",
-    a: "Yes. We agree the scope in writing, use only the access we need, and plan changes around your working hours so nothing stops without warning. We are a small team, not a 24/7 security centre or a certified auditor, so if you need formal certification or round-the-clock cover we will tell you and help you find it.",
+    topic: "Ownership",
+    q: "Will I be able to edit the website myself?",
+    a: "Yes. We set up the pages you change often, like menus, prices, news or products, so you can edit them without touching code, and show you how before launch.",
   },
   {
+    topic: "Working together",
     q: "What happens after launch?",
     a: "We watch the product closely in the first weeks and fix anything that comes up. After that, you can move to a monthly care plan or call us when you need us.",
   },
   {
+    topic: "Working together",
     q: "Do you work with clients outside Mauritius?",
     a: "Yes. We work remotely with clients abroad, using video calls, shared boards and weekly releases, and keep part of our day aligned with your time zone.",
   },
-] as const;
+  {
+    topic: "Working together",
+    q: "What does a care plan include?",
+    a: "Hosting, monitoring and backups, security and dependency updates, bug fixes with agreed response times, and a monthly block of hours for improvements.",
+  },
+  {
+    topic: "Security",
+    q: "Can you work on a server that holds patient or client records?",
+    a: "Yes. We agree the scope in writing, use only the access we need, and plan changes around your working hours so nothing stops without warning. We are a small team, not a 24/7 security centre or a certified auditor, so if you need formal certification or round-the-clock cover we will tell you and help you find it.",
+  },
+  {
+    topic: "Security",
+    q: "What would happen if we were hit by ransomware?",
+    a: "With tested, separate backups you restore your files instead of paying. We set those backups up, test that they actually restore, and write down the steps so you are not working it out under pressure.",
+  },
+  {
+    topic: "Security",
+    q: "Does this help with the Data Protection Act 2017?",
+    a: "It helps you show the security measures you have in place, because we document each change. It is not legal advice or a compliance certificate.",
+  },
+];
 
 // fullName and linkedin feed the founder structured data.
 export type Member = {

@@ -8,17 +8,17 @@ import { servicePages } from "@/lib/servicePages";
 
 // Bump when page content changes; used for <lastmod> in the sitemap.
 export const lastModified = {
-  "/": "2026-10-23",
-  "/services": "2026-10-23",
-  "/about": "2026-10-11",
-  "/contact": "2026-10-19",
+  "/": "2026-11-12",
+  "/services": "2026-11-12",
+  "/about": "2026-11-12",
+  "/contact": "2026-11-12",
   "/privacy": "2026-10-19",
-  "/services/websites": "2026-10-23",
-  "/services/apps": "2026-10-23",
-  "/services/software": "2026-10-23",
-  "/services/design": "2026-10-23",
-  "/services/security": "2026-10-23",
-  "/services/care": "2026-10-23",
+  "/services/websites": "2026-11-12",
+  "/services/apps": "2026-11-12",
+  "/services/software": "2026-11-12",
+  "/services/design": "2026-11-12",
+  "/services/security": "2026-11-12",
+  "/services/care": "2026-11-12",
 } as const;
 
 export type Path = keyof typeof lastModified;
