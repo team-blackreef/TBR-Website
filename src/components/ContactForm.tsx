@@ -104,7 +104,7 @@ export function ContactForm() {
       <div className={styles.sheet}>
         <div className={styles.head}>
           <p id="letter-to" className={styles.to}>
-            To the BlackReef team
+            To Team BlackReef
           </p>
           <Glyph className={styles.mark} />
         </div>
@@ -126,7 +126,7 @@ export function ContactForm() {
             name="message"
             rows={5}
             maxLength={LIMITS.message}
-            placeholder="Dear BlackReef, here is what we want to build, who it is for, and when we need it…"
+            placeholder="Dear Team BlackReef, here is what we want to build, who it is for, and when we need it…"
             required
             {...field("message")}
           />

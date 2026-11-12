@@ -31,7 +31,7 @@
 }
 
 [data-scrolled] .bar {
-  max-width: 800px;
+  max-width: 880px;
   height: 60px;
   margin-top: 14px;
   padding-inline: 20px 6px;

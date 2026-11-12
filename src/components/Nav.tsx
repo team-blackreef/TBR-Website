@@ -48,7 +48,7 @@ export function Nav() {
       <nav className={styles.bar} aria-label="Main">
         <Link href="/" className={styles.brand} aria-label="Team BlackReef, home">
           <Glyph className={styles.glyph} />
-          <span aria-hidden="true">BlackReef</span>
+          <span aria-hidden="true">Team BlackReef</span>
         </Link>
 
         <ul className={styles.links}>

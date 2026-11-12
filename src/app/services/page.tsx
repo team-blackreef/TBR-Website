@@ -3,9 +3,9 @@ import Link from "next/link";
 import { PageMotion } from "@/components/Motion";
 import { Rise } from "@/components/Type";
 import { Arrow, ArrowUpRight } from "@/components/Icons";
-import { GLYPH_PATH } from "@/components/Logo";
 import { services } from "@/lib/site";
 import { pageMetadata, servicesGraph } from "@/lib/seo";
+import { Door } from "./Door";
 import { JsonLd } from "@/components/JsonLd";
 import s from "./services.module.css";
 
@@ -51,20 +51,7 @@ export default function ServicesPage() {
               <span className="caption">Fixed price, agreed before we begin</span>
             </div>
           </div>
-          {/* The reef glyph drawn as a single line, lit from below. */}
-          <div className={s.heroArt} aria-hidden="true">
-            <div className={s.beam} />
-            <svg viewBox="0 0 586 636">
-              <path
-                transform="translate(0 636) scale(.1 -.1)"
-                d={GLYPH_PATH}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.25"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-          </div>
+          <Door className={s.heroArt} />
         </div>
       </section>
 
