@@ -61,7 +61,15 @@
   z-index: 3;
 }
 
-.title a:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.title a:active {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

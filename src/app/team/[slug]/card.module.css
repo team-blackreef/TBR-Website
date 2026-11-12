@@ -86,7 +86,14 @@
   overflow-wrap: anywhere;
 }
 
-.rows a:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .rows a:hover {
+    background: var(--surface-2);
+  }
+}
+
+.rows a:active {
   background: var(--surface-2);
 }
 

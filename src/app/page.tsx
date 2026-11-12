@@ -284,7 +284,7 @@ function Problems() {
             Most projects start with a sentence like one of these. Here is what we would build for each.
           </p>
         </header>
-        <ul className={s.problemList} data-reveal="stagger">
+        <ul className={s.problemList} data-reveal="stagger" data-touch-focus="a">
           {problems.map((p) => (
             <li key={p.said}>
               <Link href={`/services/${p.service}`} className={s.problem}>

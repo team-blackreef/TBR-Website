@@ -73,7 +73,14 @@
   text-underline-offset: 3px;
 }
 
-.body a:hover {
+/* Hover only on devices that hover; a tap shows the same thing. */
+@media (hover: hover) {
+  .body a:hover {
+    text-decoration-color: var(--fg);
+  }
+}
+
+.body a:active {
   text-decoration-color: var(--fg);
 }
 

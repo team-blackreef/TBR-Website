@@ -7,6 +7,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones resize the window as their toolbars slide in and out while scrolling;
+// re-measuring every scene then makes scrubbed animations jump.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
  * Site-wide scroll choreography. Pages opt in with data attributes, so the
@@ -17,6 +20,14 @@ gsap.registerPlugin(ScrollTrigger);
 export function SiteMotion() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
+
+  // iOS Safari only shows :active styles (the tap feedback on buttons, rows and
+  // links) once the page listens for touches.
+  useEffect(() => {
+    const noop = () => undefined;
+    document.addEventListener("touchstart", noop, { passive: true });
+    return () => document.removeEventListener("touchstart", noop);
+  }, []);
 
   // Smooth scrolling lives for the whole session.
   useEffect(() => {
@@ -62,6 +73,7 @@ export function PageMotion() {
       tilt();
       counters();
       riseWords();
+      return touchFocus();
     });
 
     const refresh = () => ScrollTrigger.refresh();
@@ -94,23 +106,19 @@ function reveals() {
 }
 
 /**
- * Parallax, kept subtle. Phones get about 40% of the movement.
+ * Parallax, kept subtle, and the same on phones as on desktop.
  *  - data-parallax-img: the image inside this frame slides within it.
  *  - data-zoom: a background photo that slowly grows as its section scrolls away.
  *  - data-hero-copy: the hero copy drifts up and fades as the page moves on.
  */
 function parallax() {
-  const k = window.matchMedia("(max-width: 809.98px)").matches ? 0.4 : 1;
-
   gsap.utils.toArray<HTMLElement>("[data-parallax-img]").forEach((frame) => {
     const img = frame.querySelector("img");
-    // On phones the frame fits the photo exactly, so zooming it to slide would crop it again.
-    if (!img || k < 1) return;
-    const a = 7 * k;
+    if (!img) return;
     gsap.fromTo(
       img,
-      { yPercent: -a, scale: 1.16 },
-      { yPercent: a, scale: 1.16, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } }
+      { yPercent: -7, scale: 1.16 },
+      { yPercent: 7, scale: 1.16, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } }
     );
   });
 
@@ -119,7 +127,7 @@ function parallax() {
     gsap.fromTo(
       el,
       { scale: 1 },
-      { scale: 1 + 0.14 * k, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true } }
+      { scale: 1.14, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true } }
     );
   });
 
@@ -176,4 +184,42 @@ function riseWords() {
       scrollTrigger: { trigger: el, start: "top 95%", once: true },
     });
   });
+}
+
+/**
+ * Touch screens cannot hover, so lists marked data-touch-focus light up the
+ * item crossing the middle of the screen instead, as the finger scrolls. The
+ * attribute's value picks the items (default: the list's children); the item in
+ * focus gets data-focus, and the list gets data-spot while one is.
+ */
+function touchFocus() {
+  if (!window.matchMedia("(hover: none)").matches) return;
+  const undo: (() => void)[] = [];
+  document.querySelectorAll<HTMLElement>("[data-touch-focus]").forEach((list) => {
+    const items = Array.from(list.querySelectorAll<HTMLElement>(list.dataset.touchFocus || ":scope > *"));
+    const inBand = new Set<Element>();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) inBand.add(e.target);
+          else inBand.delete(e.target);
+        }
+        const on = items.find((i) => inBand.has(i));
+        for (const i of items) {
+          if (i === on) i.dataset.focus = "";
+          else delete i.dataset.focus;
+        }
+        if (on) list.dataset.spot = "";
+        else delete list.dataset.spot;
+      },
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    items.forEach((i) => watch.observe(i));
+    undo.push(() => {
+      watch.disconnect();
+      items.forEach((i) => delete i.dataset.focus);
+      delete list.dataset.spot;
+    });
+  });
+  return () => undo.forEach((u) => u());
 }
