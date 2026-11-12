@@ -137,6 +137,30 @@
 
 /* The team */
 
+/* Scrolling through the team: once TeamPicker has armed it, the scene is a
+   stretch of half a screen per founder, and the picker stays pinned in view
+   while it passes. */
+.scene[data-scroll] {
+  height: calc(100vh + (var(--steps) - 1) * 50vh);
+  height: calc(100svh + (var(--steps) - 1) * 50svh);
+}
+
+.scene[data-scroll] .stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--nav-h);
+}
+
+/* Pinned, the portrait is never taller than the window allows. */
+.scene[data-scroll] .portrait {
+  width: auto;
+  height: min(450px, calc(100svh - var(--nav-h) - 140px));
+}
+
 .picker {
   display: grid;
   grid-template-columns: 360px minmax(0, 1fr);
@@ -177,17 +201,31 @@
   visibility: visible;
 }
 
-/* As in Framer: revealed from the bottom up, settling from a slight zoom. Only
-   once someone has been chosen, so the first photo is simply there. */
+/* As in Framer: revealed from the bottom up, settling from a slight zoom; going
+   back up the page, it wipes down instead. Only once someone else has been
+   shown, so the first photo is simply there. */
 .portrait[data-wipe] img[data-on] {
   animation:
     wipe-up 0.7s cubic-bezier(0.65, 0, 0.35, 1) both,
     settle 0.98s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.portrait[data-wipe="down"] img[data-on] {
+  animation-name: wipe-down, settle;
+}
+
 @keyframes wipe-up {
   from {
     clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes wipe-down {
+  from {
+    clip-path: inset(0 0 100% 0);
   }
   to {
     clip-path: inset(0);
@@ -433,14 +471,32 @@
     gap: 48px;
   }
 
+  .scene[data-scroll] .portrait {
+    height: min(375px, calc(100svh - var(--nav-h) - 140px));
+  }
+
   .clock {
     font-size: 96px;
   }
 }
 
 @media (max-width: 809.98px) {
+  /* The opening of the note (photo, caption, date line and heading) is one
+     screen on a phone; NoteFit works out the photo's width and the space
+     around it. */
   .note {
-    padding-top: 120px;
+    padding-top: calc(var(--nav-h) + 24px);
+  }
+
+  .notePhoto {
+    justify-items: center;
+    padding-block: var(--note-gap, 0px);
+  }
+
+  .notePhoto > div,
+  .notePhoto figcaption {
+    width: var(--note-photo-w, 100%);
+    max-width: 100%;
   }
 
   .noteGrid,
@@ -488,6 +544,30 @@
 
   .name {
     font-size: 21px;
+  }
+
+  /* Pinned on a phone: the portrait sits centred above the names, sized so the
+     photo, the links and all five names fit on one screen. */
+  .scene[data-scroll] .picker {
+    gap: 20px;
+  }
+
+  .scene[data-scroll] .portraitCol {
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .scene[data-scroll] .portrait {
+    max-width: none;
+    height: clamp(140px, calc(100svh - var(--nav-h) - 370px), 400px);
+  }
+
+  .scene[data-scroll] .socials {
+    justify-content: center;
+  }
+
+  .scene[data-scroll] .names button {
+    padding: 11px 0;
   }
 
   .place {

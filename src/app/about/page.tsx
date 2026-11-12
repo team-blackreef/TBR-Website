@@ -9,6 +9,7 @@ import { aboutGraph, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { TeamPicker } from "./TeamPicker";
 import { Clock } from "./Clock";
+import { NoteFit } from "./NoteFit";
 import s from "./about.module.css";
 
 export const metadata: Metadata = pageMetadata({
@@ -45,6 +46,7 @@ export default function AboutPage() {
       <PageMotion />
 
       <section className={s.note} aria-labelledby="about-title">
+        <NoteFit />
         <div className={`container ${s.noteGrid}`}>
           <figure className={s.notePhoto} data-reveal>
             <div>
