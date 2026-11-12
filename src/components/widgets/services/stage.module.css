@@ -250,15 +250,32 @@
   gap: 16px;
 }
 
+/* A phone in a phone's own proportions: the frame, then the screen inside it. */
 .lock {
-  width: min(100%, 300px);
-  min-height: 420px;
-  padding: 44px 14px 18px;
+  width: min(100%, 290px);
+  aspect-ratio: 9 / 19.5;
+}
+
+.lockScreen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 44px 14px 8px;
+  border-radius: 34px; /* the phone's 44 minus its 10 of bezel */
   background: linear-gradient(180deg, #e5e5ea, #c7c7cc);
+  overflow: hidden;
+}
+
+.date {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(29, 29, 31, 0.72);
 }
 
 .clock {
-  margin: 18px 0 22px;
+  margin: 2px 0 24px;
   text-align: center;
   font-size: 56px;
   font-weight: 300;
@@ -316,6 +333,48 @@
   background: var(--w-dark);
   color: #fff;
   font-weight: 700;
+}
+
+/* Torch and camera, as on a real lock screen. */
+.lockKeys {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 16px 18px 12px;
+}
+
+.lockKeys span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lockKeys svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--w-text);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.homeBar {
+  flex: none;
+  width: 108px;
+  height: 4px;
+  margin: auto auto 0;
+  border-radius: 999px;
+  background: var(--w-text);
+}
+
+.lockKeys + .homeBar {
+  margin-top: 0;
 }
 
 @keyframes noteIn {
