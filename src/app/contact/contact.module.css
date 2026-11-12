@@ -77,10 +77,28 @@
 
 @media (max-width: 809.98px) {
   .page {
-    padding-block: 130px 96px;
+    padding-block: calc(var(--nav-h) + 24px) 96px;
+  }
+
+  /* On a phone the introduction is one screen (the space between Safari's
+     toolbars), with the form starting just below it: the heading, quote and
+     founders above, the ways to reach us at the foot of the screen, and any
+     room to spare shared out evenly above and between them. */
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: calc(100vh - var(--nav-h) - 52px);
+    min-height: calc(100svh - var(--nav-h) - 52px);
+  }
+
+  .intro h1,
+  .lines {
+    margin-top: auto;
   }
 
   .lines div {
     grid-template-columns: 96px minmax(0, 1fr);
+    padding-block: 16px;
   }
 }
