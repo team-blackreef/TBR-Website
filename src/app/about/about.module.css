@@ -163,16 +163,41 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transform: scale(1.03);
-  transition:
-    opacity 0.5s ease,
-    transform 0.8s var(--ease-out);
+  visibility: hidden;
+}
+
+/* The person before stays underneath while the new photo wipes up over them. */
+.portrait img[data-prev] {
+  z-index: 1;
+  visibility: visible;
 }
 
 .portrait img[data-on] {
-  opacity: 1;
-  transform: none;
+  z-index: 2;
+  visibility: visible;
+}
+
+/* As in Framer: revealed from the bottom up, settling from a slight zoom. Only
+   once someone has been chosen, so the first photo is simply there. */
+.portrait[data-wipe] img[data-on] {
+  animation:
+    wipe-up 0.7s cubic-bezier(0.65, 0, 0.35, 1) both,
+    settle 0.98s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
 }
 
 .socials {
