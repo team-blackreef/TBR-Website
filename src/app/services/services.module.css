@@ -40,34 +40,11 @@
   gap: 20px;
 }
 
+/* The door bleeds out to the right edge and under the next section. */
 .heroArt {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  color: var(--fg);
-}
-
-.heroArt svg {
-  position: relative;
-  width: 62%;
-  height: auto;
-  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.25));
-  animation: breathe 6s ease-in-out infinite;
-}
-
-@keyframes breathe {
-  50% {
-    filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.4));
-  }
-}
-
-/* A cone of light under the glyph. */
-.beam {
-  position: absolute;
-  inset: 40% 10% -10%;
-  background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 70%);
-  filter: blur(8px);
+  justify-self: end;
+  width: min(100%, 620px);
+  margin-block: -60px -120px;
 }
 
 /* The list of services */
@@ -335,7 +312,9 @@
   }
 
   .heroArt {
-    max-width: 320px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto -40px;
     justify-self: center;
   }
 

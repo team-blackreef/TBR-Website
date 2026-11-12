@@ -18,6 +18,38 @@
   }
 }
 
+/* A soft light just under the page's edge, as if it spills from the lifting sheet. */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--radius-page) + 160px);
+  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+}
+
+/* Played in by FooterReveal as the page reaches its end; hidden states only
+   apply once it has armed the footer, so without JavaScript nothing hides. */
+.footer[data-armed] .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s var(--ease-out);
+}
+
+.footer[data-links] .reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease calc(var(--i) * 90ms),
+    transform 1s var(--ease-out) calc(var(--i) * 90ms);
+}
+
 .footer :focus-visible {
   outline-color: var(--ink);
 }
@@ -81,13 +113,34 @@
   /* The tight line height lets the capitals rise above the line box. */
   margin: 0.24em 0 0;
   font-family: var(--serif);
-  font-size: min(21vw, 268px);
+  font-size: min(13.4vw, 188px);
   font-weight: 300;
   line-height: 0.74;
   letter-spacing: -0.05em;
   text-align: center;
   white-space: nowrap;
   user-select: none;
+}
+
+.wordmark span {
+  display: inline-block;
+}
+
+/* The letters rise from below the edge one after another. */
+.footer[data-armed] .wordmark span {
+  opacity: 0;
+  transform: translateY(60%);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s var(--ease-out);
+}
+
+.footer[data-mark] .wordmark span {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s ease calc(var(--i) * 60ms),
+    transform 0.9s var(--ease-out) calc(var(--i) * 60ms);
 }
 
 @media (max-width: 1199.98px) {
@@ -125,6 +178,6 @@
   }
 
   .wordmark {
-    font-size: 21vw;
+    font-size: 13.4vw;
   }
 }
