@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState, ViewTransition } from "react";
 import { formatRs } from "@/lib/widgetData";
 import { useMounted } from "../hooks";
+import { asFade, asMorph, morph, vtName } from "../morph";
+import { Segmented } from "../Segmented";
 import base from "../widgets.module.css";
 import s from "./stage.module.css";
 
@@ -27,39 +29,37 @@ export function RolesWidget() {
   const [log, setLog] = useState<string[]>(["09:12 · Staff requested PO-313"]);
   const [used, setUsed] = useState(false);
   const mounted = useMounted();
+  const uid = useId();
   const role = roles.find((r) => r.id === roleId)!;
 
   const approve = (id: string) => {
     setUsed(true);
-    setApproved((a) => ({ ...a, [id]: role.label }));
-    setLog((l) => [`${now()} · ${role.label} approved ${id}`, ...l].slice(0, 4));
+    morph(() => {
+      setApproved((a) => ({ ...a, [id]: role.label }));
+      setLog((l) => [`${now()} · ${role.label} approved ${id}`, ...l].slice(0, 4));
+    });
   };
 
-  const reset = () => {
-    setApproved({});
-    setLog(["09:12 · Staff requested PO-313"]);
-  };
+  const reset = () =>
+    morph(() => {
+      setApproved({});
+      setLog(["09:12 · Staff requested PO-313"]);
+    });
 
   return (
     <div className={`${base.widget} ${s.card}`}>
       <div className={s.stack}>
         <p className={base.kicker}>Purchase approvals · signed in as</p>
-        <div role="group" aria-label="Signed in as" className={s.chips}>
-          {roles.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              className={base.chip}
-              aria-pressed={r.id === roleId}
-              onClick={() => {
-                setRoleId(r.id);
-                setUsed(true);
-              }}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          className={s.chips}
+          label="Signed in as"
+          options={roles}
+          value={roleId}
+          onChange={(id) => {
+            setUsed(true);
+            morph(() => setRoleId(id));
+          }}
+        />
       </div>
 
       <table className={s.table}>
@@ -76,23 +76,31 @@ export function RolesWidget() {
           {requests.map((r) => {
             const by = approved[r.id];
             const allowed = r.cost <= role.limit;
+            const action = by ? "approved" : allowed ? "approve" : role.id === "staff" ? "view" : "owner";
+            // Each cell morphs from what it showed into what this role sees.
             return (
               <tr key={r.id}>
                 <td>
                   <b>{r.id}</b>
                   <span>{r.item}</span>
                 </td>
-                <td className={s.num}>{role.seesCost ? formatRs(r.cost) : <span className={s.hidden}>Hidden</span>}</td>
+                <td className={s.num}>
+                  <ViewTransition key={role.seesCost ? "cost" : "hidden"} name={vtName(uid, "cost", r.id)} share={asMorph} default="none">
+                    {role.seesCost ? <span>{formatRs(r.cost)}</span> : <span className={s.hidden}>Hidden</span>}
+                  </ViewTransition>
+                </td>
                 <td>
-                  {by ? (
-                    <span className={s.badge}>Approved</span>
-                  ) : allowed ? (
-                    <button type="button" className={base.ghost} onClick={() => approve(r.id)}>
-                      Approve
-                    </button>
-                  ) : (
-                    <span className={s.locked}>{role.id === "staff" ? "View only" : "Needs owner"}</span>
-                  )}
+                  <ViewTransition key={action} name={vtName(uid, "act", r.id)} share={asMorph} default="none">
+                    {action === "approved" ? (
+                      <span className={s.badge}>Approved</span>
+                    ) : action === "approve" ? (
+                      <button type="button" className={base.ghost} onClick={() => approve(r.id)}>
+                        Approve
+                      </button>
+                    ) : (
+                      <span className={s.locked}>{action === "view" ? "View only" : "Needs owner"}</span>
+                    )}
+                  </ViewTransition>
                 </td>
               </tr>
             );
@@ -103,8 +111,11 @@ export function RolesWidget() {
       <div className={s.audit}>
         <p className={base.kicker}>Audit trail</p>
         <ol aria-live="polite">
+          {/* New entries go on top, so count from the bottom to keep each one's key. */}
           {log.map((l, i) => (
-            <li key={l + i}>{l}</li>
+            <ViewTransition key={`${log.length - i}-${l}`} enter={asFade} update={asMorph} default="none">
+              <li>{l}</li>
+            </ViewTransition>
           ))}
         </ol>
         {Object.keys(approved).length > 0 && (

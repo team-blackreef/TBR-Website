@@ -430,3 +430,67 @@ select {
 .rise-mask > span {
   display: inline-block;
 }
+
+/* Morphs between widget views (components/widgets/morph.ts). Only the parts a
+   widget names take part; the rest of the page is not captured, so it never
+   freezes or fades. */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.morph),
+::view-transition-group(.reflow) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Frames, pictures and buttons stretch with their box as it changes shape. */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+}
+
+/* Copy keeps its own size and is cropped to the moving box. */
+::view-transition-group(.reflow) {
+  overflow: clip;
+}
+
+::view-transition-old(.reflow),
+::view-transition-new(.reflow) {
+  width: auto;
+  height: auto;
+}
+
+/* Morphs crossfade over the whole move (the browser's default, with no dip in
+   the middle); things that simply appear or leave fade on their own. */
+::view-transition-old(.fade) {
+  animation: 0.25s ease both vt-out;
+}
+
+::view-transition-new(.fade) {
+  animation: 0.35s ease 0.1s both vt-in;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

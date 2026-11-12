@@ -205,6 +205,45 @@
   box-shadow: none;
 }
 
+/* A row of options whose dark pill slides to the chosen one (Segmented.tsx). */
+.segmented {
+  position: relative;
+}
+
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 12px;
+  background: var(--w-dark);
+  pointer-events: none;
+}
+
+.pill[data-ready] {
+  transition:
+    transform 0.45s var(--ease-out),
+    width 0.45s var(--ease-out),
+    height 0.45s var(--ease-out);
+}
+
+.segment {
+  position: relative;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.3s ease;
+}
+
+.segmented[data-pill] .segment[aria-pressed="true"] {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill[data-ready] {
+    transition: none;
+  }
+}
+
 /* App: a light phone */
 
 .phone {

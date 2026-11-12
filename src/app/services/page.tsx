@@ -34,12 +34,13 @@ export default function ServicesPage() {
       <PageMotion />
 
       <section className={s.hero} aria-labelledby="services-title">
-        <div className={`container ${s.heroGrid}`}>
+        <Door className={s.door} />
+        <div className={`container ${s.heroInner}`}>
           <div className={s.heroCopy}>
             <h1 id="services-title" className="h1">
               Everything it takes to ship.
             </h1>
-            <p className={`body2 ${s.soft} ${s.heroText}`}>
+            <p className={`body1 ${s.soft} ${s.heroText}`}>
               Design, engineering and support under one roof. Pick one service or all six: either way you
               get one team, one plan and one price agreed before we begin.
             </p>
@@ -51,7 +52,6 @@ export default function ServicesPage() {
               <span className="caption">Fixed price, agreed before we begin</span>
             </div>
           </div>
-          <Door className={s.heroArt} />
         </div>
       </section>
 

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState, ViewTransition } from "react";
 import { useMounted } from "../hooks";
+import { asFade, asMorph, asReflow, morph, vtName } from "../morph";
 import base from "../widgets.module.css";
 import s from "./stage.module.css";
 
@@ -17,17 +18,23 @@ export function UptimeWidget() {
   const [incidents, setIncidents] = useState(["12 Oct · Database slow for 6 min · resolved"]);
   const [used, setUsed] = useState(false);
   const mounted = useMounted();
+  const uid = useId();
 
+  // Each step morphs into the next: the alert, the incident list and the button.
   useEffect(() => {
     if (phase === "down") {
-      const id = window.setTimeout(() => setPhase("fixing"), 1600);
+      const id = window.setTimeout(() => morph(() => setPhase("fixing")), 1600);
       return () => window.clearTimeout(id);
     }
     if (phase === "fixing") {
-      const id = window.setTimeout(() => {
-        setPhase("resolved");
-        setIncidents((l) => ["Today · Booking API down 4 min · restarted, cause fixed", ...l].slice(0, 3));
-      }, 2000);
+      const id = window.setTimeout(
+        () =>
+          morph(() => {
+            setPhase("resolved");
+            setIncidents((l) => ["Today · Booking API down 4 min · restarted, cause fixed", ...l].slice(0, 3));
+          }),
+        2000,
+      );
       return () => window.clearTimeout(id);
     }
   }, [phase]);
@@ -66,33 +73,42 @@ export function UptimeWidget() {
         })}
       </ul>
 
-      {alert && (
-        <p className={s.alert} role="status" aria-live="polite">
-          {alert}
-        </p>
-      )}
-
-      <div className={s.incidents}>
-        <p className={base.kicker}>Incident history</p>
-        <ul>
-          {incidents.map((i) => (
-            <li key={i}>{i}</li>
-          ))}
-        </ul>
+      <div role="status" aria-live="polite">
+        {alert && (
+          <ViewTransition key={phase} name={vtName(uid, "alert")} share={asMorph} enter={asFade} exit={asFade} default="none">
+            <p className={s.alert}>{alert}</p>
+          </ViewTransition>
+        )}
       </div>
 
+      {/* The history slides down as a whole to make room for the alert. */}
+      <ViewTransition update={asReflow} default="none">
+        <div className={s.incidents}>
+          <p className={base.kicker}>Incident history</p>
+          <ul>
+            {incidents.map((i) => (
+              <ViewTransition key={i} enter={asFade} update={asMorph} default="none">
+                <li>{i}</li>
+              </ViewTransition>
+            ))}
+          </ul>
+        </div>
+      </ViewTransition>
+
       <div className={s.actions}>
-        <button
-          type="button"
-          className={base.primary}
-          disabled={phase === "down" || phase === "fixing"}
-          onClick={() => {
-            setPhase("down");
-            setUsed(true);
-          }}
-        >
-          {phase === "down" || phase === "fixing" ? "Handling it…" : "Simulate an outage"}
-        </button>
+        <ViewTransition update={asMorph} default="none">
+          <button
+            type="button"
+            className={base.primary}
+            disabled={phase === "down" || phase === "fixing"}
+            onClick={() => {
+              setUsed(true);
+              morph(() => setPhase("down"));
+            }}
+          >
+            {phase === "down" || phase === "fixing" ? "Handling it…" : "Simulate an outage"}
+          </button>
+        </ViewTransition>
       </div>
 
       {mounted && (

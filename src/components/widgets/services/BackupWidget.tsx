@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState, ViewTransition } from "react";
 import { useMounted } from "../hooks";
+import { asFade, asMorph, asReflow, morph, vtName } from "../morph";
 import base from "../widgets.module.css";
 import s from "./stage.module.css";
 
@@ -14,10 +15,13 @@ export function BackupWidget() {
   const [phase, setPhase] = useState<Phase>("safe");
   const [used, setUsed] = useState(false);
   const mounted = useMounted();
+  const uid = useId();
+  // Each step morphs into the next: the badge, the status line and the button.
+  const go = (next: Phase) => morph(() => setPhase(next));
 
   useEffect(() => {
     if (phase !== "restoring") return;
-    const id = window.setTimeout(() => setPhase("restored"), 1800);
+    const id = window.setTimeout(() => go("restored"), 1800);
     return () => window.clearTimeout(id);
   }, [phase]);
 
@@ -34,9 +38,11 @@ export function BackupWidget() {
     <div className={`${base.widget} ${s.card}`} data-phase={phase}>
       <div className={s.toolbar}>
         <p className={base.kicker}>Clinic file server · \\FS01</p>
-        <span className={s.badge} data-tone={locked ? "bad" : undefined}>
-          {locked ? "Under attack" : "Protected"}
-        </span>
+        <ViewTransition key={locked ? "bad" : "ok"} name={vtName(uid, "badge")} share={asMorph} default="none">
+          <span className={s.badge} data-tone={locked ? "bad" : undefined}>
+            {locked ? "Under attack" : "Protected"}
+          </span>
+        </ViewTransition>
       </div>
 
       <ul className={s.files}>
@@ -53,31 +59,35 @@ export function BackupWidget() {
         <span data-run={phase === "restoring" || phase === "restored" || undefined} />
       </div>
       <p className={s.statusLine} role="status" aria-live="polite">
-        {status}
+        <ViewTransition key={phase} name={vtName(uid, "status")} share={asReflow} default="none">
+          <span>{status}</span>
+        </ViewTransition>
       </p>
 
       <div className={s.actions}>
-        {phase === "safe" && (
-          <button
-            type="button"
-            className={base.primary}
-            onClick={() => {
-              setPhase("hit");
-              setUsed(true);
-            }}
-          >
-            Simulate a ransomware attack
-          </button>
-        )}
-        {phase === "hit" && (
-          <button type="button" className={base.primary} onClick={() => setPhase("restoring")}>
-            Restore from backup
-          </button>
-        )}
-        {phase === "restored" && (
-          <button type="button" className={base.ghost} onClick={() => setPhase("safe")}>
-            Run the drill again
-          </button>
+        {phase !== "restoring" && (
+          <ViewTransition key={phase} name={vtName(uid, "action")} share={asMorph} enter={asFade} exit={asFade} default="none">
+            {phase === "safe" ? (
+              <button
+                type="button"
+                className={base.primary}
+                onClick={() => {
+                  setUsed(true);
+                  go("hit");
+                }}
+              >
+                Simulate a ransomware attack
+              </button>
+            ) : phase === "hit" ? (
+              <button type="button" className={base.primary} onClick={() => go("restoring")}>
+                Restore from backup
+              </button>
+            ) : (
+              <button type="button" className={base.ghost} onClick={() => go("safe")}>
+                Run the drill again
+              </button>
+            )}
+          </ViewTransition>
         )}
       </div>
 
