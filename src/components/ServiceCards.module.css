@@ -1,0 +1,626 @@
+/* Service cards on Home, matched to the Framer design. */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* The hairline edge sits above everything, as in Framer, so the fade never covers it. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.visual {
+  position: relative;
+  flex: none;
+  height: 340px;
+  overflow: hidden;
+}
+
+.fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 56px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), #000);
+  pointer-events: none;
+}
+
+.text {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 4px 28px 30px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title svg {
+  flex: none;
+}
+
+/* The whole text block opens the service page. */
+.title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The product screens */
+
+.ui {
+  position: absolute;
+  top: 36px;
+  left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 380px;
+  color: var(--fg);
+}
+
+.uiSoftware {
+  height: 250px;
+}
+
+.uiDesign {
+  top: 24px;
+}
+
+.uiSecurity {
+  left: 40px;
+  width: 300px;
+  gap: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--raised);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.cap {
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rowGap10 {
+  gap: 10px;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.divider {
+  flex: none;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--line);
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.chipStrong {
+  border-color: var(--fg);
+}
+
+.key {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--line-soft);
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+}
+
+/* Websites: visitors dashboard */
+
+.dashboard {
+  gap: 10px;
+  padding: 18px 16px 14px;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  color: rgb(214, 214, 214);
+}
+
+.chart {
+  position: relative;
+  height: 110px;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(1);
+}
+
+.point {
+  position: absolute;
+  top: 30px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #fff;
+  animation: pulse 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.6;
+    transform: scale(1.5);
+  }
+}
+
+/* Mobile apps: notifications */
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 16px;
+}
+
+.noteFresh {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.noteAvatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgb(30, 30, 30);
+}
+
+.noteIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--line-soft);
+}
+
+.noteBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.unread {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* Custom software: team access */
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 16px;
+}
+
+.memberOpen {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.memberName {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.menu {
+  position: absolute;
+  top: 126px;
+  right: 12px;
+  gap: 2px;
+  width: 150px;
+  padding: 5px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+
+.optionOn {
+  background: var(--line-soft);
+}
+
+/* Product design: review thread */
+
+.presence {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-right: 40px;
+}
+
+.faces {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.face,
+.face26 {
+  flex: none;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.face {
+  width: 22px;
+  height: 22px;
+}
+
+.face26 {
+  width: 26px;
+  height: 26px;
+}
+
+.thread {
+  gap: 14px;
+  padding: 16px;
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+}
+
+.messageBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.messageBody .line {
+  gap: 6px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mention {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.reactions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 5px;
+}
+
+.reply {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--line-soft);
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--fg-muted);
+  animation: dim 0.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dim {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* Cybersecurity: an automation */
+
+.step {
+  flex-direction: row;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+}
+
+.stepLast {
+  border-color: var(--fg);
+}
+
+.stepIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--line-soft);
+}
+
+.stepLabel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.connector {
+  position: relative;
+  flex: none;
+  height: 26px;
+}
+
+.connector::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 27px;
+  width: 1px;
+  height: 100%;
+  background: var(--line);
+}
+
+.connector:last-child::before {
+  content: none;
+}
+
+/* Care and support: command menu */
+
+.search {
+  padding-bottom: 6px;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 16px;
+}
+
+.query {
+  gap: 1px;
+}
+
+.caret {
+  width: 1.5px;
+  height: 15px;
+  background: #fff;
+  animation: blink 0.5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.group {
+  padding: 10px 16px 4px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 6px;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+
+.resultOn {
+  border-color: var(--line);
+  background: var(--line-soft);
+}
+
+/* Entrances, played by the carousel the first time a card comes into view.
+   Hiding is instant; only the reveal is animated. */
+[data-armed] :not([data-seen]) > .card [data-appear] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+[data-armed] :not([data-seen]) > .card [data-appear="drop"] {
+  transform: translateY(-8px);
+}
+
+[data-armed] :not([data-seen]) > .card .menu[data-appear="drop"] {
+  transform: translateY(-6px);
+}
+
+[data-armed] :not([data-seen]) > .card [data-appear="rise"] {
+  transform: translateY(10px);
+}
+
+[data-armed] [data-seen] > .card [data-appear] {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+
+[data-armed] [data-seen] > .card [data-appear="drop"] {
+  transition-delay: 0.5s;
+}
+
+[data-armed] [data-seen] > .card .menu[data-appear="drop"],
+[data-armed] [data-seen] > .card [data-appear="rise"] {
+  transition-delay: 0.6s;
+}
+
+@media (max-width: 1199.98px) {
+  .title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .cap,
+  .key,
+  .count {
+    font-size: 12px;
+  }
+
+  .text p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point,
+  .typing span,
+  .caret {
+    animation: none;
+  }
+}
