@@ -11,6 +11,15 @@ gsap.registerPlugin(ScrollTrigger);
 // re-measuring every scene then makes scrubbed animations jump.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+// The session's smooth scroller, so components can scroll the page with it.
+let lenis: Lenis | null = null;
+
+/** Scroll the page to y (px from the top), smoothly unless motion is reduced. */
+export function scrollToY(y: number) {
+  if (lenis) lenis.scrollTo(y);
+  else window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
 /**
  * Site-wide scroll choreography. Pages opt in with data attributes, so the
  * section components stay free of animation code. Every element is fully
@@ -32,16 +41,18 @@ export function SiteMotion() {
   // Smooth scrolling lives for the whole session.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -104 } });
-    lenisRef.current = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
+    const smooth = new Lenis({ lerp: 0.12, anchors: { offset: -104 } });
+    lenisRef.current = smooth;
+    lenis = smooth;
+    smooth.on("scroll", ScrollTrigger.update);
+    const tick = (time: number) => smooth.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
     return () => {
       gsap.ticker.remove(tick);
-      lenis.destroy();
+      smooth.destroy();
       lenisRef.current = null;
+      lenis = null;
     };
   }, []);
 
