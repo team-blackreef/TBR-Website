@@ -19,6 +19,7 @@ Copy `.env.example` to `.env.local` and fill it in (see the file for what each v
 - `src/components/widgets/`: the interactive demos in the home page service cards and on each service page.
 - `src/components/ReefField.tsx`: the particle reef on the 404 page.
 - `public/`: brand marks, team portraits, the origin and hackathon photos, and the grayscale reef and ocean photos (`public/media/reef.webp`, `waves.webp`, `water.webp`, from Unsplash).
+- `public/team/avatar/`: square head-and-shoulders crops of the portraits in `public/team/color/`, used wherever a founder appears in a circle. When a portrait is added or changed, measure where its head sits, update the list in `scripts/avatars.mjs`, and run `node scripts/avatars.mjs`.
 - `Assets/`: original source media, not served.
 
 ## NFC business cards

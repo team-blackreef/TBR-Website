@@ -169,23 +169,27 @@ function Origin() {
     <section className="section" aria-labelledby="origin-title">
       <div className={`container ${s.origin}`}>
         <figure className={s.photoCard} data-reveal>
-          <Image
-            src="/media/finnovate-team.webp"
-            alt="Four Team BlackReef founders at their laptops at a hackathon table, smiling at the camera."
-            fill
-            sizes="(max-width: 810px) 100vw, 50vw"
-            className={s.photoCardImg}
-          />
-          <span className={s.badge}>
-            <span aria-hidden="true" />
-            Where we started
-          </span>
+          <div className={s.photoCardShot}>
+            <Image
+              src="/media/finnovate-team.webp"
+              alt="Four Team BlackReef founders at their laptops at a hackathon table, smiling at the camera."
+              fill
+              sizes="(max-width: 1200px) 100vw, 560px"
+              className={s.photoCardImg}
+            />
+            <span className={s.badge}>
+              <span aria-hidden="true" />
+              Where we started
+            </span>
+          </div>
           <figcaption className={s.photoCardText}>
             <p className={s.big}>6</p>
-            <p className="h3">hackathons and tech competitions, with an award at every one</p>
-            <p className={`body2 ${s.soft}`}>
-              From capture-the-flag security challenges to product builds against the clock, always as one team.
-            </p>
+            <div>
+              <p className="h3">hackathons and tech competitions, with an award at every one</p>
+              <p className={`body2 ${s.soft}`}>
+                From capture-the-flag security challenges to product builds against the clock, always as one team.
+              </p>
+            </div>
           </figcaption>
         </figure>
         <div className={s.statsCard} data-reveal>

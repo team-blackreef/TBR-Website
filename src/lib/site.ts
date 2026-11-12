@@ -248,6 +248,14 @@ export type Member = {
   animatedCard?: boolean;
 };
 
+/**
+ * The member's square head-and-shoulders crop, for anywhere they appear in a
+ * circle. Made from their photo by scripts/avatars.mjs, under the same name.
+ */
+export function avatarOf(m: Member) {
+  return m.photo.replace("/team/color/", "/team/avatar/");
+}
+
 export const team: readonly Member[] = [
   {
     slug: "kshitij",
