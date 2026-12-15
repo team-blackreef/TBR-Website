@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "19 October 2026";
+const UPDATED = "15 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
 
             <h2>Who we are</h2>
             <p>
-              {site.legalName} (&ldquo;Team BlackReef&rdquo;, &ldquo;we&rdquo;) is a software studio based
+              {site.legalName} (&ldquo;we&rdquo;) is a software studio based
               in {site.location}. We are the controller of the personal data described here, under
               the Mauritius Data Protection Act 2017. You can reach us about anything in this policy
               at <a href={`mailto:${site.email}`}>{site.email}</a>.
@@ -66,8 +66,9 @@ export default function PrivacyPage() {
 
             <h2>Who else sees it</h2>
             <p>
-              Enquiries are delivered to our inbox by an email delivery provider, and the site is
-              served by a hosting provider. These processors handle data only on our instructions and
+              Enquiries are delivered to our inbox by an email delivery provider. A copy is posted to a
+              private channel on Discord, the messaging service our team uses, which only the
+              founders can see. The site is served by a hosting provider. These processors handle data only on our instructions and
               may store it outside Mauritius. Where they do, we rely on safeguards that the Data
               Protection Act 2017 allows, such as contractual commitments.
             </p>

@@ -1,8 +1,10 @@
+import { after } from "next/server";
 import { validateEnquiry } from "@/lib/contact";
+import { notifyDiscord } from "@/lib/discord";
 
 /**
- * Receives a project enquiry and emails it to the team through Resend.
- * Nothing is stored. Configure with RESEND_API_KEY, CONTACT_TO_EMAIL and
+ * Receives a project enquiry, emails it to the team through Resend, then posts
+ * it to their private Discord channel if one is set up. Nothing is stored here. Configure with RESEND_API_KEY, CONTACT_TO_EMAIL and
  * CONTACT_FROM_EMAIL; without them the route answers 503 and the form falls
  * back to opening the visitor's email app.
  */
@@ -108,6 +110,9 @@ export async function POST(request: Request) {
     console.error("contact: email provider unreachable", err instanceof Error ? err.name : "unknown");
     return json({ error: "send_failed" }, 502);
   }
+
+  // After the reply, so the visitor never waits on Discord.
+  after(() => notifyDiscord(e));
 
   return json({ ok: true }, 200);
 }
