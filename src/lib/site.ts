@@ -1,10 +1,15 @@
 // Company details and shared copy. Edit here; every page reads from this file.
 
+// The live address is the production default, so a missing setting can't publish
+// localhost links in the sitemap, canonical tags and link previews again.
+const defaultUrl =
+  process.env.NODE_ENV === "production" ? "https://www.teamblackreef.com" : "http://localhost:3000";
+
 export const site = {
   name: "Team BlackReef",
-  legalName: "Team BlackReef Ltd",
+  legalName: "Team BlackReef", // TODO: add "Ltd" once the company is registered
   brn: "", // TODO: Business Registration Number, shown in the footer once issued
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || defaultUrl,
   email: "contact@teamblackreef.com",
   instagram: "https://www.instagram.com/teamblackreef",
   instagramHandle: "@teamblackreef",

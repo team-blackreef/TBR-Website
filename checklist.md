@@ -16,8 +16,9 @@ The site is static apart from one endpoint, `POST /api/contact`, which takes
 untrusted input from the public form.
 
 - [x] **No secrets in source**: the only secrets (`RESEND_API_KEY`,
-      `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) are read from `process.env` in
-      `src/app/api/contact/route.ts`. `.env*` is gitignored. A grep of `src/`,
+      `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `DISCORD_ENQUIRY_WEBHOOK_URL`)
+      are read from `process.env` in `src/app/api/contact/route.ts` and
+      `src/lib/discord.ts`. `.env*` is gitignored. A grep of `src/`,
       `next.config.ts` and `public/` for common key prefixes finds nothing.
       Last verified 2026-10-09.
 - [x] **Git history is clean**: one commit (the create-next-app scaffold), no
@@ -90,7 +91,9 @@ contact form.
       Last verified 2026-10-09.
 - [x] **Data minimisation**: the form asks for name, email and message;
       company is optional; there is no budget field, since price is discussed
-      on the first call. Enquiries are emailed, not stored. The
+      on the first call. Enquiries are emailed and copied to a private Discord
+      channel; the site itself stores nothing. Delete them from Discord as well
+      as the inbox after 24 months, or when someone asks. The
       IP address is held in memory for rate limiting only. Last verified in
       code 2026-10-09.
 - [x] **No cookies, analytics or trackers**: no cookies are set, no
@@ -101,8 +104,8 @@ contact form.
       have someone qualified confirm it before launch, and confirm the 24-month
       retention period and the email provider's transfer safeguards.
 - [ ] **Company details in the footer**: `src/lib/site.ts` holds `legalName`
-      ("Team BlackReef Ltd") and an empty `brn`. Once the company is
-      registered, fill in the Business Registration Number; the footer then
+      ("Team BlackReef") and an empty `brn`. Once the company is
+      registered, add "Ltd" and fill in the Business Registration Number; the footer then
       switches from "Based in Mauritius" to "Registered in Mauritius, BRN …".
 - [ ] **Register with the Data Protection Office** if the company is required
       to as a controller. Confirm with the DPO guidance.
@@ -135,9 +138,10 @@ contact form.
       `/services`, `/about`, `/contact`, `/privacy`. Last verified 2026-10-09.
 - [x] **Canonical tags**: each page sets `alternates.canonical`, resolved
       against `metadataBase`.
-- [x] **`NEXT_PUBLIC_SITE_URL` set**: `https://www.teamblackreef.com` in
-      Vercel (production). Canonical links, `og:url`, sitemap and robots on the
-      live site use it. Last verified 2026-10-11.
+- [ ] **`NEXT_PUBLIC_SITE_URL` set**: it was set in Vercel on 2026-10-11, but on
+      2026-12-15 the live sitemap listed `http://localhost:3000`. Production
+      builds now default to `https://www.teamblackreef.com`. Check the sitemap
+      and the other Vercel settings after the next deploy.
 - [x] **`llms.txt`**: `public/llms.txt`. Last verified 2026-10-09.
 - [x] **`robots.txt`**: allows everything except `/api/`, points to the
       sitemap. Last verified 2026-10-09.
@@ -234,7 +238,8 @@ contact form.
       and confirm a test email arrives.
 - [ ] **Contact form email**: Resend account created, `teamblackreef.com`
       verified, and `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and
-      `CONTACT_FROM_EMAIL` set in Vercel production (2026-10-11). Remaining:
+      `CONTACT_FROM_EMAIL` set in Vercel production (2026-10-11). Recheck they
+      are still set, since `NEXT_PUBLIC_SITE_URL` was missing on 2026-12-15, then
       send one real test enquiry through `/contact` and confirm it arrives.
 - [ ] Confirm team roles. Everyone is listed as "Co-founder" in
       `src/lib/site.ts`; replace with real titles if wanted.

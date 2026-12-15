@@ -12,7 +12,7 @@ export const lastModified = {
   "/services": "2026-11-12",
   "/about": "2026-11-12",
   "/contact": "2026-11-12",
-  "/privacy": "2026-10-19",
+  "/privacy": "2026-12-15",
   "/services/websites": "2026-11-12",
   "/services/apps": "2026-11-12",
   "/services/software": "2026-11-12",
